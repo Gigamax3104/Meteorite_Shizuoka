@@ -106,6 +106,7 @@ void System::Update() {
 		}
 	}
 
+
 	// --- 2. 隕石の更新と描画 ---
 	// 異常な delta_time で隕石がワープしないよう、更新時のみ上限を設ける
 	const double savedDeltaTime = Time::delta_time;
