@@ -64,7 +64,7 @@ void System::CreateStageMeteors() {
 
 void System::Init() {
 	Time::Update();
-	limitTime = 30.0;
+	limitTime = 300.0;
 	isTimeUp = false;
 	hasInitialized = true;
 	CreateStageMeteors();
