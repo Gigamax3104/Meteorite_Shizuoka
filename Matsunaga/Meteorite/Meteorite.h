@@ -5,10 +5,10 @@ class Meteorite
 {
 public:
 	Meteorite(Vector2 pos, double speed, int radius, Vector2 earthPosition);
-	//~Meteorite();
+	~Meteorite();
 	void Update();
 	void Draw();
-	//void Destroy();
+	void Destroy();
 
 	//追加・変更部分
 	int Radius() const { return radius; } /*半径の取得*/
@@ -22,4 +22,5 @@ private:
 	double speed;
 	int radius;
 	int attackDamage = 1;
+	int hp = 1;
 };

@@ -166,6 +166,7 @@
     <ClCompile Include="Kihara\earth-master\Earth.cpp" />
     <ClCompile Include="Matsunaga\Debug\Debug.cpp" />
     <ClCompile Include="Matsunaga\Input\Input.cpp" />
+    <ClCompile Include="Matsunaga\Meteorite\Effect\MeteoriteEffect.cpp" />
     <ClCompile Include="Matsunaga\Meteorite\Meteorite.cpp" />
     <ClCompile Include="Matsunaga\Vector\Vector.cpp" />
   </ItemGroup>
@@ -188,8 +189,12 @@
     <ClInclude Include="Kihara\earth-master\Earth.h" />
     <ClInclude Include="Matsunaga\Debug\Debug.h" />
     <ClInclude Include="Matsunaga\Input\Input.h" />
+    <ClInclude Include="Matsunaga\Meteorite\Effect\MeteoriteEffect.h" />
     <ClInclude Include="Matsunaga\Meteorite\Meteorite.h" />
     <ClInclude Include="Matsunaga\Vector\Vector.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="world_map.jpg" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
