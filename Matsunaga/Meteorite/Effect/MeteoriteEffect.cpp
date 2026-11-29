@@ -3,7 +3,7 @@
 #include <cmath>
 #include <algorithm>
 
-namespace MEffect
+namespace MeteoriteEffect
 {
     std::vector<Particle> particles;
     int imgRockFragment = -1;
@@ -17,8 +17,8 @@ namespace MEffect
 
         // 1. 衝撃波の生成
         Particle wave{};
-        wave.pos = centerPos;
-        wave.vel = Vector3::zero;
+        wave.position = centerPos;
+        wave.velocity = Vector3::zero;
         wave.size = 10.0f;
         wave.angle = 0.0f;
         wave.rotSpeed = 0.0f;
@@ -29,23 +29,25 @@ namespace MEffect
         particles.push_back(wave);
 
         // 2. 岩の破片を20個生成
-        for (int i = 0; i < 20; ++i) {
+        for (int i = 0; i < 20; ++i)
+        {
             Particle p{};
-            p.pos = centerPos;
+            p.position = centerPos;
 
-            float theta = GetRand(360) * DX_PI_F / 180.0f;
-            float phi = (GetRand(180) - 90) * DX_PI_F / 180.0f;
-            float speed = 3.0f + GetRand(50) * 0.1f;
+            double theta = GetRand(360) * DX_PI_F / 180.0f; // 水平方向の飛び散り角度(0〜360度)をラジアンに変換
+            double phi = (GetRand(180) - 90) * DX_PI_F / 180.0f; // 垂直方向の飛び散り角度(-90〜90度)をラジアンに変換
+            double speed = 3.0f + GetRand(50) * 0.1f; // 飛び散る初速を 3.0 〜 8.0 の間でランダム決定
 
-            p.vel.x = std::cosf(phi) * std::cosf(theta) * speed;
-            p.vel.y = std::sinf(phi) * speed - 4.0f; // 2D基準なのでマイナスで上へ跳ねる
+            p.velocity.x = std::cosf(phi) * std::cosf(theta) * speed;
+            p.velocity.y = std::sinf(phi) * speed - 4.0f; // 2D基準なのでマイナスで上へ跳ねる
 
             // UpdateParticles 内（岩の破片の重力）
-            if (p.type == 0) {
-                p.vel.y += 0.25f; // 2D基準なのでプラスで下へ落ちる
+            if (p.type == 0) 
+            {
+                p.velocity.y += 0.25f; // 2D基準なのでプラスで下へ落ちる
                 p.angle += p.rotSpeed;
             }
-            p.vel.z = std::cosf(phi) * std::sinf(theta) * speed;
+            p.velocity.z = std::cosf(phi) * std::sinf(theta) * speed;
 
             p.size = 15.0f + static_cast<float>(GetRand(15));
             p.angle = GetRand(360) * DX_PI_F / 180.0f;
@@ -58,20 +60,21 @@ namespace MEffect
         }
 
         // 3. 火花（加算ブレンド用）を30個生成
-        for (int i = 0; i < 30; ++i) {
+        for (int i = 0; i < 30; ++i)
+        {
             Particle s{};
-            s.pos = centerPos;
+            s.position = centerPos;
 
-            float theta = GetRand(360) * DX_PI_F / 180.0f;
-            float phi = (GetRand(180) - 90) * DX_PI_F / 180.0f;
-            float speed = 5.0f + GetRand(80) * 0.1f;
+            double theta = GetRand(360) * DX_PI_F / 180.0f;
+            double phi = (GetRand(180) - 90) * DX_PI_F / 180.0f;
+            double speed = 5.0f + GetRand(80) * 0.1f;
 
-            s.vel = Vector3(
+            s.velocity = Vector3(
                 std::cosf(phi) * std::cosf(theta) * speed,
                 std::sinf(phi) * speed,
                 std::cosf(phi) * std::sinf(theta) * speed
             );
-            s.size = 8.0f + static_cast<float>(GetRand(8));
+            s.size = 8.0f + (double)(GetRand(8));
             s.angle = 0.0f;
             s.rotSpeed = 0.0f;
             s.alpha = 255;
@@ -84,32 +87,38 @@ namespace MEffect
 
     void UpdateParticles()
     {
-        for (auto& p : particles) {
+        for (auto& p : particles) 
+        {
             if (!p.isActive) continue;
 
             --p.life;
-            if (p.life <= 0) {
+            if (p.life <= 0) 
+            {
                 p.isActive = false;
                 continue;
             }
 
-            if (p.type == 1) {
+            if (p.type == 1) 
+            {
                 // 衝撃波は急拡大してフェードアウト
                 p.size += 12.0f;
-                p.alpha = static_cast<int>(255.0f * (static_cast<float>(p.life) / p.maxLife));
+                p.alpha = (255.0f * (((float)p.life) / p.maxLife));
             }
-            else {
-                p.pos += p.vel;
-                if (p.type == 0) {
-                    p.vel.y += 0.25f; // 重力落下
+            else 
+            {
+                p.position += p.velocity;
+                if (p.type == 0) 
+                {
+                    p.velocity.y += 0.25f; // 重力落下
                     p.angle += p.rotSpeed;
                 }
                 else {
-                    p.vel *= 0.98f; // floatで空気抵抗減速
+                    p.velocity *= 0.98f; // floatで空気抵抗減速
                 }
 
-                if (p.life < 15) {
-                    p.alpha = static_cast<int>(255.0f * (static_cast<float>(p.life) / 15.0f));
+                if (p.life < 15) 
+                {
+                    p.alpha = 255.0f * p.life / 15.0f;
                 }
             }
         }
@@ -127,7 +136,8 @@ namespace MEffect
         if (particles.empty()) return;
 
         // 初回のみ仮画像を生成
-        if (imgRockFragment == -1) {
+        if (imgRockFragment == -1)
+        {
             int prevScreen = GetDrawScreen();
             imgRockFragment = MakeScreen(32, 32, TRUE);
             SetDrawScreen(imgRockFragment);
@@ -159,18 +169,26 @@ namespace MEffect
             };
 
         // 1. 岩の破片（通常ブレンド）
-        for (const auto& p : particles) {
-            if (!p.isActive || p.type != 0) continue;
+        for (const auto& p : particles)
+        {
+            if (!p.isActive || p.type != 0)
+            {
+                continue;
+            }
             SetDrawBlendMode(DX_BLENDMODE_ALPHA, p.alpha);
-            DrawBillboard3D(ToWorldPos(p.pos), 0.5f, 0.5f, p.size, p.angle, imgRockFragment, TRUE);
+            DrawBillboard3D(ToWorldPos(p.position), 0.5f, 0.5f, p.size, p.angle, imgRockFragment, TRUE);
         }
 
         // 2. 衝撃波・火花（加算ブレンド）
-        for (const auto& p : particles) {
-            if (!p.isActive || p.type == 0) continue;
+        for (const auto& p : particles) 
+        {
+            if (!p.isActive || p.type == 0)
+            {
+                continue;
+            }
             int img = (p.type == 1) ? imgShockwave : imgSpark;
             SetDrawBlendMode(DX_BLENDMODE_ADD, p.alpha);
-            DrawBillboard3D(ToWorldPos(p.pos), 0.5f, 0.5f, p.size, 0.0f, img, TRUE);
+            DrawBillboard3D(ToWorldPos(p.position), 0.5f, 0.5f, p.size, 0.0f, img, TRUE);
         }
 
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);

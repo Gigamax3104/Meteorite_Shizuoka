@@ -4,13 +4,13 @@
 #include <cmath>
 
 // フルAI(仮実装、自作で作るために勉強中)
-namespace MEffect
+namespace MeteoriteEffect
 {
     // パーティクル（破片・煙・衝撃波）の構造体
     struct Particle
     {
-        Vector3 pos;      // 3D座標 (X, Y, Z)
-        Vector3 vel;      // 速度ベクトル
+        Vector3 position;      // 3D座標 (X, Y, Z)
+        Vector3 velocity;      // 速度ベクトル
         float size;      // 描画サイズ
         float angle;     // 回転角
         float rotSpeed;  // 回転速度
@@ -27,7 +27,7 @@ namespace MEffect
     extern int imgSpark;
 
 
-	void SpawnMeteorExplosion(Vector3 centerPos);
-	void UpdateParticles();
-	void DrawParticles();
+	void SpawnMeteorExplosion(Vector3 centerPos); // 隕石が破壊されたときに呼び出す関数
+	void UpdateParticles(); // ゲーム中に毎フレーム呼び出す関数
+	void DrawParticles();  // 表示用関数(これも毎フレーム)
 }
