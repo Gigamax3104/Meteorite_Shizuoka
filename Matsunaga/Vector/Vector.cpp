@@ -296,11 +296,18 @@ Vector3 Cross(const Vector3& a, const Vector3& b)
 	return Vector3(((a.y * b.z) - (a.z * b.y)), ((a.z * b.x) - (a.x * b.z)), ((a.x * b.y) - (a.y * b.x)));
 }
 
-Vector3 Convert2DTo3D(Vector2 pos2d) 
+Vector3 Convert2DTo3DSimple(const Vector2 value2d) 
 {
 	int screenW, screenH;
 	GetDrawScreenSize(&screenW, &screenH);
-	return Vector3(pos2d.x, screenH - pos2d.y, 0.0f);
+	return Vector3(value2d.x, screenH - value2d.y, 0.0f);
+}
+
+Vector2 Convert3DTo2DSimple(const Vector3 value3d)
+{
+	int screenW, screenH;
+	GetDrawScreenSize(&screenW, &screenH);
+	return Vector2(value3d.x, screenH - value3d.y);
 }
 const Vector3 Vector3::zero(0.0, 0.0,0.0);
 const Vector3 Vector3::one(1.0, 1.0, 1.0);

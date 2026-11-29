@@ -98,4 +98,5 @@ double Vector3DistanceSq(const Vector3& a, const Vector3& b); // 二点間の距
 
 double Dot(const Vector3& a, const Vector3& b); // 内積の計算
 Vector3 Cross(const Vector3& a, const Vector3& b); // 外積の計算
-Vector3 Convert2DTo3D(Vector2 value2D);
+Vector3 Convert2DTo3D(const Vector2 value2D);
+Vector2 Convert3DTo2D(const Vector3 value3d);
