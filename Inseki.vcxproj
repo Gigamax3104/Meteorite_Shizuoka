@@ -194,7 +194,11 @@
     <ClInclude Include="Matsunaga\Vector\Vector.h" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="Matsunaga\Meteorite\Meteorite.png" />
     <Image Include="world_map.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Matsunaga\Meteorite\Meteorite.mv1" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

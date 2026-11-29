@@ -139,5 +139,11 @@
     <Image Include="world_map.jpg">
       <Filter>リソース ファイル</Filter>
     </Image>
+    <Image Include="Matsunaga\Meteorite\Meteorite.png">
+      <Filter>リソース ファイル</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Matsunaga\Meteorite\Meteorite.mv1" />
   </ItemGroup>
 </Project>
