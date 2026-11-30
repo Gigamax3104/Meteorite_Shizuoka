@@ -30,7 +30,7 @@ Meteorite::Meteorite(Vector2 pos, double speed, int radius, Vector2 earthPositio
 	Vector2 distance = earthPosition - position;
 	direction = distance.Normalized();
 
-	// 1. まずモデルの読み込みと複製を行う
+	// まずモデルの読み込みと複製を行う
 	if (baseModelHandle == -1)
 	{
 		LoadModel();
@@ -42,7 +42,7 @@ Meteorite::Meteorite(Vector2 pos, double speed, int radius, Vector2 earthPositio
 		double scale = radius * 0.01f;
 		MV1SetScale(modelHandle, VGet(scale, scale, scale));
 
-		// 2. モデル複製後に回転を計算・適用する
+		// モデル複製後に回転を計算・適用する
 		double dx = earthPosition.x - position.x;
 		double dy = earthPosition.y - position.y;
 
@@ -50,7 +50,7 @@ Meteorite::Meteorite(Vector2 pos, double speed, int radius, Vector2 earthPositio
 
 		angle.z = atan2f(dx, dy) + (offset * (DX_PI / 180.0f));
 
-		// モデルの回転を設定（Z軸回転）
+		// モデルの回転を設定
 		MV1SetRotationXYZ(modelHandle, VGet(0.0f, 0.0f, angle.z));
 	}
 }
@@ -72,11 +72,11 @@ void Meteorite::Update()
 	//移動処理
 	position += direction * speed * Time::delta_time;
 
-	// 回転速度（例：1秒間に180度 = DX_PI_F ラジアン回転させる場合）
+	// 回転速度
 	double spinSpeed = 90 * DX_PI / 180.0f;
 	angle.x += spinSpeed * Time::delta_time;
 
-	// 2πを超えたら戻す（オーバーフロー防止）
+	// 2πを超えたら戻す
 	if (angle.x > DX_TWO_PI)
 	{
 		angle.x -= DX_TWO_PI;
@@ -90,22 +90,21 @@ void Meteorite::Draw()
 
 	if (modelHandle != -1)
 	{
-		// ① まず元の位置に赤い球体を出して、座標が画面内にあるか再確認
 		DrawSphere3D(VGet(drawPos3D.x, drawPos3D.y, drawPos3D.z), radius, 16, GetColor(255, 0, 0), GetColor(50, 0, 0), true);
 
-		// ② モデルのポリゴン数を取得（0なら空のデータ）
+		// モデルのポリゴン数を取得（0なら空のデータ）
 		int meshNum = MV1GetMeshNum(modelHandle);
 
-		// ③ ポリゴンの裏表を無視して両面描画にする（裏返って見えない現象の対策）
+		// ポリゴンの裏表を無視して両面描画にする（裏返って見えない現象の対策）
 		for (int i = 0; i < meshNum; i++)
 		{
 			MV1SetMeshBackCulling(modelHandle, i, DX_CULLING_NONE);
 		}
 
-		// ④ 不透明度を強制的に100%にする（透明設定になっている現象の対策）
+		// 不透明度を強制的に100%にする（透明設定になっている現象の対策）
 		MV1SetOpacityRate(modelHandle, 1.0f);
 
-		// ⑤ ライティングを切って真っ黒になるのを防ぐ
+		// ライティングを切って真っ黒になるのを防ぐ
 		SetUseLighting(FALSE);
 
 		MV1SetPosition(modelHandle, VGet(drawPos3D.x, drawPos3D.y, drawPos3D.z));
