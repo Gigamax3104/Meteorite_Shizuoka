@@ -23,6 +23,7 @@ private:
 	
 	Vector2 position;
 	Vector2 direction;
+	Vector3 angle;
 	double speed;
 	int radius;
 	int attackDamage = 1;

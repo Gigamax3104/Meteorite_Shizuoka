@@ -21,6 +21,7 @@ void Meteorite::DeleteBaseModel()
 
 	}
 }
+
 Meteorite::Meteorite(Vector2 pos, double speed, int radius, Vector2 earthPosition)
 {
 	position = pos;
@@ -29,7 +30,7 @@ Meteorite::Meteorite(Vector2 pos, double speed, int radius, Vector2 earthPositio
 	Vector2 distance = earthPosition - position;
 	direction = distance.Normalized();
 
-	// ベースモデルが未読み込みなら念のため読み込む
+	// 1. まずモデルの読み込みと複製を行う
 	if (baseModelHandle == -1)
 	{
 		LoadModel();
@@ -38,8 +39,19 @@ Meteorite::Meteorite(Vector2 pos, double speed, int radius, Vector2 earthPositio
 	if (baseModelHandle != -1)
 	{
 		modelHandle = MV1DuplicateModel(baseModelHandle);
-		float scale = static_cast<float>(radius) * 50.0f;
+		double scale = radius * 0.01f;
 		MV1SetScale(modelHandle, VGet(scale, scale, scale));
+
+		// 2. モデル複製後に回転を計算・適用する
+		double dx = earthPosition.x - position.x;
+		double dy = earthPosition.y - position.y;
+
+		double offset = -90.0f;
+
+		angle.z = atan2f(dx, dy) + (offset * (DX_PI / 180.0f));
+
+		// モデルの回転を設定（Z軸回転）
+		MV1SetRotationXYZ(modelHandle, VGet(0.0f, 0.0f, angle.z));
 	}
 }
 
@@ -54,10 +66,22 @@ Meteorite::~Meteorite()
 }
 
 
+
 void Meteorite::Update()
 {
 	//移動処理
 	position += direction * speed * Time::delta_time;
+
+	// 回転速度（例：1秒間に180度 = DX_PI_F ラジアン回転させる場合）
+	double spinSpeed = 90 * DX_PI / 180.0f;
+	angle.x += spinSpeed * Time::delta_time;
+
+	// 2πを超えたら戻す（オーバーフロー防止）
+	if (angle.x > DX_TWO_PI)
+	{
+		angle.x -= DX_TWO_PI;
+	}
+	MV1SetRotationXYZ(modelHandle, VGet(angle.x, 0.0f, angle.z));
 }
 
 void Meteorite::Draw()
@@ -84,7 +108,6 @@ void Meteorite::Draw()
 		// ⑤ ライティングを切って真っ黒になるのを防ぐ
 		SetUseLighting(FALSE);
 
-		MV1SetScale(modelHandle, VGet(1.0f, 1.0f, 1.0f)); // 一旦等倍に戻す
 		MV1SetPosition(modelHandle, VGet(drawPos3D.x, drawPos3D.y, drawPos3D.z));
 		MV1DrawModel(modelHandle);
 
