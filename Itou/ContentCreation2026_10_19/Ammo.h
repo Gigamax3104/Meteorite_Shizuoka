@@ -14,6 +14,8 @@ private:
 	double summon_span_;
 	double radius_;
 	int last_summon_ammo_id_;
+	//2026/11/30追加分
+	int ammo_graphic_handle;
 public:
 	Ammo();
 	Ammo(Vector2 position, double degree);
@@ -23,7 +25,7 @@ public:
 	//弾の座標を更新する
 	void SetAmmoPosition();
 	//弾の描画
-	void RenderAmmo();
+	//void RenderAmmo();
 	//弾の諸元情報を渡す
 	void GiveAmmoInfo(double* x, double* y, double* radius, bool* flag);
 	void GiveAmmoInfo(Vector2* position, double* radius, bool* flag);
@@ -36,6 +38,11 @@ public:
 	bool Flag() const { return flag_; } //オブジェクトアクティブフラグの取得
 	Vector2 Position() const { return position_; } //位置の取得
 
-	void AmmoAreaDestroy(const Window& window);
+	void AmmoAreaDestroy();
+
+	//以下2026/11/29追加分
+	void InitAmmoGraphicHandle();
+	void RenderAmmo();
+	//以上2026/11/29追加分
 };
 
