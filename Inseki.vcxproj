@@ -202,7 +202,6 @@
     <Image Include="Lose.png" />
     <Image Include="Star-transparent.png" />
     <Image Include="Win.png" />
-    <Image Include="world_map.jpg" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Matsunaga\Meteorite\Meteorite.png" />
