@@ -14,8 +14,16 @@ void HPBar::Init(const Vector2& pos, const Vector2& scale) {
 }
 
 void HPBar::Update(double hp_rate) {
+	//後ろ部分は、
+	//X⇒後ろ部分の画像のXのサイズ×大きさの半分を今の位置のXから引いたもの
+	//の、変更を加えた位置と大きさを与えて描画
 	m_image[HP::BACK].ExDraw_Scale(Vector2(m_pos.x -(m_image[HP::BACK].Get_H_ImageGraphSize().x * m_scale.x) / 2, m_pos.y), m_scale);
 
+	//前部分は、
+	//X⇒(後ろ部分の画像のXのサイズ×大きさの半分を今の位置のXから引いたもの) ÷ 前部分の画像のXのサイズ × HPの割合
+	//Y⇒(後ろ部分の画像のYのサイズ×大きさの半分を今の位置のYから引いたもの) ÷ 前部分の画像のYのサイズ
+	//を、大きさとして考え、
+	//後ろ部分と同じ位置と、考えた大きさを与えて描画
 	Vector2 size
 	 = Vector2((m_image[HP::BACK].Get_ImageGraphSize().x * m_scale.x) / m_image[HP::MAIN].Get_ImageGraphSize().x * hp_rate,
 		(m_image[HP::BACK].Get_ImageGraphSize().y * m_scale.y) / m_image[HP::MAIN].Get_ImageGraphSize().y);
