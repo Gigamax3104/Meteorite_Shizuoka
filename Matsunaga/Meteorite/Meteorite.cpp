@@ -15,7 +15,7 @@ Meteorite::Meteorite(Vector2 pos, double speed, int radius, Vector2 earthPositio
 
 void Meteorite::Update()
 {
-	// ˆÚ“®ˆ—
+	//ç§»å‹•å‡¦ç†
 	position += direction * speed * Time::delta_time;
 }
 
