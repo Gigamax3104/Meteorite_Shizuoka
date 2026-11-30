@@ -5,20 +5,27 @@ class Meteorite
 {
 public:
 	Meteorite(Vector2 pos, double speed, int radius, Vector2 earthPosition);
-	//~Meteorite();
+	~Meteorite();
 	void Update();
 	void Draw();
-	//void Destroy();
-
+	void Destroy();
+	// ゲーム開始時などに1回だけ呼ぶ初期化・解放関数
+	static void LoadModel();
+	static void DeleteBaseModel();
 	//追加・変更部分
 	int Radius() const { return radius; } /*半径の取得*/
 	Vector2 Position() const { return position; } /*位置の取得*/
 	int GetDamage() const;
 
 private:
+	static int baseModelHandle;
+	int modelHandle = -1;
+	
 	Vector2 position;
 	Vector2 direction;
+	Vector3 angle;
 	double speed;
 	int radius;
 	int attackDamage = 1;
+	int hp = 1;
 };

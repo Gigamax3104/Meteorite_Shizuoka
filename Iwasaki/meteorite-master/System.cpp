@@ -32,6 +32,29 @@ System::System() {
 	limitTime = 60.0;
 	isTimeUp = false;
 	hasInitialized = false;
+	bgHandle = -1;
+}
+
+// デストラクタ
+System::~System() {
+	ReleaseBackground();
+}
+
+void System::LoadBackground() {
+	if (bgHandle == -1) {
+		
+		bgHandle = LoadGraph("Starry-sky-in-space3.jpg");
+	}
+	if (bgHandle == -1) {
+		DrawFormatString(50, 140, GetColor(255, 80, 80), "背景読み込み失敗 (bgHandle == -1)");
+	}
+}
+
+void System::ReleaseBackground() {
+	if (bgHandle != -1) {
+		DeleteGraph(bgHandle);
+		bgHandle = -1;
+	}
 }
 
 void System::CreateStageMeteors() {
@@ -57,16 +80,16 @@ void System::CreateStageMeteors() {
 			debugInitPos0 = spawnPos;
 		}
 
-		Meteorite meteor(spawnPos, fixedSpeed, meteorRadius, centerPos);
-		meteors.push_back(meteor);
+		meteors.push_back(std::make_unique<Meteorite>(spawnPos, fixedSpeed, meteorRadius, centerPos));
 	}
 }
 
 void System::Init() {
 	Time::Update();
-	limitTime = 30.0;
+	limitTime = 300.0;
 	isTimeUp = false;
 	hasInitialized = true;
+	LoadBackground();
 	CreateStageMeteors();
 }
 
@@ -75,6 +98,7 @@ void System::LoadStage() {
 	limitTime = 60.0;
 	isTimeUp = false;
 	hasInitialized = true;
+	LoadBackground();
 	CreateStageMeteors();
 }
 
@@ -84,7 +108,14 @@ void System::Update() {
 		limitTime = 60.0;
 		isTimeUp = false;
 		hasInitialized = true;
+		LoadBackground();
 		CreateStageMeteors();
+	}
+
+	// --- 0. 背景の描画（一番奥） ---
+	if (bgHandle != -1) {
+		// 画面サイズに合わせて描画（必要なら実際の画面サイズに調整）
+		DrawExtendGraph(0, 0, 1024, 720, bgHandle, FALSE);
 	}
 
 	// --- 1. 時間管理の処理 ---
@@ -119,8 +150,8 @@ void System::Update() {
 	Time::delta_time = safeMeteorDelta;
 
 	for (auto meteoriteIt = meteors.begin(); meteoriteIt != meteors.end(); ++meteoriteIt) {
-		meteoriteIt->Update();
-		meteoriteIt->Draw();
+		(*meteoriteIt)->Update();
+		(*meteoriteIt)->Draw();
 	}
 
 	Time::delta_time = savedDeltaTime;

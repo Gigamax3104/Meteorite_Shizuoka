@@ -10,10 +10,10 @@
 /////////////////////////////////////////////////////////////////////
 //コンストラクタ
 Ammo::Ammo() : position_(0.0, 0.0), degree_(0.0), flag_(true),
-last_summon_ammo_id_(0), speed_(1.0), summon_span_(14.0), radius_(10.0) {}
+last_summon_ammo_id_(0), speed_(1.0), summon_span_(14.0), radius_(10.0) ,ammo_graphic_handle(0){}
 
 Ammo::Ammo(Vector2 position, double degree) : position_(position), degree_(degree), flag_(true),
-last_summon_ammo_id_(0), speed_(50.0), summon_span_(14.0), radius_(10.0) {}
+last_summon_ammo_id_(0), speed_(50.0), summon_span_(14.0), radius_(10.0),ammo_graphic_handle(0) {}
 /////////////////////////////////////////////////////////////////////
 
 //弾の座標を更新する
@@ -26,10 +26,10 @@ void Ammo::SetAmmoPosition() {
 	}
 }
 
-void Ammo::RenderAmmo() {
-	//弾の描画
-	if (flag_) DrawCircle(position_.x, position_.y, radius_, 0x0000ff, true);
-}
+//void Ammo::RenderAmmo() {
+//	//弾の描画
+//	if (flag_) DrawCircle(position_.x, position_.y, radius_, 0x0000ff, true);
+//}
 
 void Ammo::GiveAmmoInfo(double* x, double* y, double* radius, bool* flag) {
 	*x = position_.x;
@@ -49,4 +49,12 @@ void Ammo::AmmoAreaDestroy() {
 		|| position_.y < 0 || position_.y > Window::GetSize().y) {
 		flag_ = false;
 	}
+}
+
+void Ammo::InitAmmoGraphicHandle() {
+	ammo_graphic_handle = LoadGraph("Ammo.png");
+}
+
+void Ammo::RenderAmmo() {
+	DrawRotaGraph(position_.x, position_.y, 0.2, (-degree_ + 90) / 180 * 3.141592, ammo_graphic_handle, TRUE, FALSE);
 }

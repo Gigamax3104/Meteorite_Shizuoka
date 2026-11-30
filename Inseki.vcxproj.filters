@@ -57,7 +57,11 @@
     <ClCompile Include="Iwasaki\meteorite-master\System.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Matsunaga\Vector\Vector.cpp">
+
+    <ClCompile Include="Iwasaki\Window.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Itou\ContentCreation2026_10_19\Itou_Attention.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Iwasaki\Time\Time.cpp">
@@ -67,6 +71,9 @@
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Matsunaga\Debug\Debug.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Matsunaga\Meteorite\Effect\MeteoriteEffect.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
   </ItemGroup>
@@ -116,7 +123,7 @@
     <ClInclude Include="Matsunaga\Input\Input.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Matsunaga\Debug.h">
+    <ClInclude Include="Matsunaga\Vector\Vector.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Iwasaki\Collision\Collision.h">
@@ -128,8 +135,22 @@
     <ClInclude Include="Iwasaki\Window.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Matsunaga\Vector\Vector.h">
+    <ClInclude Include="Matsunaga\Debug\Debug.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
+    <ClInclude Include="Matsunaga\Meteorite\Effect\MeteoriteEffect.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="world_map.jpg">
+      <Filter>リソース ファイル</Filter>
+    </Image>
+    <Image Include="Matsunaga\Meteorite\Meteorite.png">
+      <Filter>リソース ファイル</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Matsunaga\Meteorite\Meteorite.mv1" />
   </ItemGroup>
 </Project>

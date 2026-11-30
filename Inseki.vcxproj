@@ -160,14 +160,15 @@
     <ClCompile Include="cpp\TitleState.cpp" />
     <ClCompile Include="Cpp\Main.cpp" />
     <ClCompile Include="Itou\ContentCreation2026_10_19\Ammo.cpp" />
+    <ClCompile Include="Itou\ContentCreation2026_10_19\Itou_Attention.cpp" />
     <ClCompile Include="Itou\ContentCreation2026_10_19\Turret.cpp" />
     <ClCompile Include="Iwasaki\Collision\Collision.cpp" />
     <ClCompile Include="Iwasaki\meteorite-master\System.cpp" />
     <ClCompile Include="Iwasaki\Time\Time.cpp" />
     <ClCompile Include="Iwasaki\Window.cpp" />
     <ClCompile Include="Kihara\earth-master\Earth.cpp" />
-    <ClCompile Include="Matsunaga\Debug\Debug.cpp" />
     <ClCompile Include="Matsunaga\Input\Input.cpp" />
+    <ClCompile Include="Matsunaga\Meteorite\Effect\MeteoriteEffect.cpp" />
     <ClCompile Include="Matsunaga\Meteorite\Meteorite.cpp" />
     <ClCompile Include="Matsunaga\Vector\Vector.cpp" />
   </ItemGroup>
@@ -190,8 +191,8 @@
     <ClInclude Include="Iwasaki\Time\Time.h" />
     <ClInclude Include="Iwasaki\Window.h" />
     <ClInclude Include="Kihara\earth-master\Earth.h" />
-    <ClInclude Include="Matsunaga\Debug\Debug.h" />
     <ClInclude Include="Matsunaga\Input\Input.h" />
+    <ClInclude Include="Matsunaga\Meteorite\Effect\MeteoriteEffect.h" />
     <ClInclude Include="Matsunaga\Meteorite\Meteorite.h" />
     <ClInclude Include="Matsunaga\Vector\Vector.h" />
   </ItemGroup>
@@ -202,6 +203,12 @@
     <Image Include="Star-transparent.png" />
     <Image Include="Win.png" />
     <Image Include="world_map.jpg" />
+  </ItemGroup>
+    <Image Include="Matsunaga\Meteorite\Meteorite.png" />
+    <Image Include="world_map.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Matsunaga\Meteorite\Meteorite.mv1" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
