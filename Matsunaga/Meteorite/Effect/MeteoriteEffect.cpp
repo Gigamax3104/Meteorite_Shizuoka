@@ -10,7 +10,7 @@ namespace MeteoriteEffect
     int imgShockwave = -1;
     int imgSpark = -1;
 
-    void SpawnMeteorExplosion(Vector3 centerPos)
+    void SpawnMeteoriteExplosion(Vector3 centerPos)
     {
         // メモリ再確保を減らすため事前予約（1回の爆発で51個追加）
         particles.reserve(particles.size() + 51);

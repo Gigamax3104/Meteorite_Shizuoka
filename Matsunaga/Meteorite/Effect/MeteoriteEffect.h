@@ -3,7 +3,7 @@
 #include <vector>
 #include <cmath>
 
-// フルAI(仮実装、自作で作るために勉強中)
+// AI使用(仮実装、自作で作るために勉強中)
 namespace MeteoriteEffect
 {
     // パーティクル（破片・煙・衝撃波）の構造体
@@ -27,7 +27,7 @@ namespace MeteoriteEffect
     extern int imgSpark;
 
 
-	void SpawnMeteorExplosion(Vector3 centerPos); // 隕石が破壊されたときに呼び出す関数
+	void SpawnMeteoriteExplosion(Vector3 centerPos); // 隕石が破壊されたときに呼び出す関数
 	void UpdateParticles(); // ゲーム中に毎フレーム呼び出す関数
 	void DrawParticles();  // 表示用関数(これも毎フレーム)
 }

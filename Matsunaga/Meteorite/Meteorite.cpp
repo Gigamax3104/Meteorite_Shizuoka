@@ -103,5 +103,5 @@ int Meteorite::GetDamage() const
 void Meteorite::Destroy()
 {
 	Vector3 drawPos3D = Convert2DTo3DSimple(position);
-	MeteoriteEffect::SpawnMeteorExplosion(drawPos3D);
+	MeteoriteEffect::SpawnMeteoriteExplosion(drawPos3D);
 }
