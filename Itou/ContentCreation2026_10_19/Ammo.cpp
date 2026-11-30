@@ -55,5 +55,5 @@ void Ammo::InitAmmoGraphicHandle() {
 }
 
 void Ammo::RenderAmmo() {
-	DrawRotaGraph(position_.x, position_.y, 0.2, (-degree_ + 90) / 180 * 3.141592, ammo_graphic_handle, TRUE, FALSE);
+	DrawRotaGraph(position_.x, position_.y, 0.5, (-degree_ + 90) / 180 * 3.141592, ammo_graphic_handle, TRUE, FALSE);
 }

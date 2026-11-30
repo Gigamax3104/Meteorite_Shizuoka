@@ -188,6 +188,6 @@ void Turret::InitTurretGraphicHandle() {
 }
 
 void Turret::RenderTurret() {
-	DrawRotaGraph(position_.x, position_.y, 0.2, ( - degree_  + 90)/ 180 * 3.141592, turret_graphic_handle, TRUE, FALSE);
+	DrawRotaGraph(position_.x, position_.y, 0.8, ( - degree_  + 90)/ 180 * 3.141592, turret_graphic_handle, TRUE, FALSE);
 }
 //以上2026/11/28追加分
