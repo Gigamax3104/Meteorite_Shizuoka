@@ -24,9 +24,6 @@ void GameState::Enter() {
 	m_turret.InitTurretPosition(Window::GetSize() / 2); //砲台の位置の初期化
 	m_earth.Initialize(Vector2(Window::GetSize() / 2), 50.0, 8);
 	m_hp.Init(Vector2(m_earth.GetPos().x, m_earth.GetPos().y - 80), Vector2(0.3, 0.3));
-
-	//Debug::AddString("Turret_Pos", [this]() { return m_turret.GiveTurretPosition(); }, 0xffffff, 0, "Turret", 1, true, true);
-	//Debug::AddString("Window_Pos", [this]() { return Window::GetSize();}, 0xffffff, 0, "Window", 0, true, true);
 }
 
 StateBase* GameState::Loop() {
