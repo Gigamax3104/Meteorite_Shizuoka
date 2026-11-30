@@ -6,7 +6,8 @@
 #include	"../Iwasaki/Collision/Collision.h"
 #include	"../Iwasaki/Window.h"
 
-#include	"../Matsunaga/Debug/Debug.h"
+//2026/11/28修正部分
+//#include	"../Matsunaga/Debug/Debug.h"
 
 using namespace std;
 
@@ -19,12 +20,19 @@ void GameState::Enter() {
 	m_turret.InitTurretPosition(m_window.GetSize() / 2); //砲台の位置の初期化
 	m_earth.Initialize(Vector2(m_window.GetSize() / 2), 50.0, 5);
 
-	Debug::AddString("Turret_Pos", [this]() { return m_turret.GiveTurretPosition(); }, 0xffffff, 0, "Turret", 1, true, true);
-	Debug::AddString("Window_Pos", [this]() { return m_window.GetSize();}, 0xffffff, 0, "Window", 0, true, true);
+	//2026/11/28修正部分
+	//Debug::AddString("Turret_Pos", [this]() { return m_turret.GiveTurretPosition(); }, 0xffffff, 0, "Turret", 1, true, true);
+	//2026/11/28修正部分
+	//Debug::AddString("Window_Pos", [this]() { return m_window.GetSize();}, 0xffffff, 0, "Window", 0, true, true);
+
+	//2026/11/28追加部分
+	m_turret.InitTurretGraphicHandle();
+	
 }
 
 StateBase* GameState::Loop() {
-	Debug::Draw(Input::GetDebugValue());
+	//2026/11/28修正部分
+	//Debug::Draw(Input::GetDebugValue());
 
 	Time::Update();
 
@@ -67,7 +75,8 @@ StateBase* GameState::Loop() {
 	m_turret.InputTurretShoot(); //プレイヤーの入力処理による弾発射
 	m_turret.UpdateTurretPosition(m_window.GetSize()); //砲台と弾の移動更新
 	m_turret.RenderTurretAndTurretCenterPoint(); //砲台と弾の描画処理
-
+	//2026/11/28追加部分
+	m_turret.RenderTurret();
 	std::vector<Ammo>& ammos = m_turret.GiveAmmo(); //弾の取得
 
 	for (auto ammo = ammos.begin(); ammo != ammos.end(); )
@@ -104,6 +113,8 @@ StateBase* GameState::Loop() {
 	}
 
 	if (m_turret.GiveInput().GetKeyDown(KEY_INPUT_RETURN)) return new ResultState(false);
+
+	
 
 	return this;
 }

@@ -158,6 +158,7 @@
     <ClCompile Include="cpp\TitleState.cpp" />
     <ClCompile Include="Cpp\Main.cpp" />
     <ClCompile Include="Itou\ContentCreation2026_10_19\Ammo.cpp" />
+    <ClCompile Include="Itou\ContentCreation2026_10_19\Itou_Attention.cpp" />
     <ClCompile Include="Itou\ContentCreation2026_10_19\Turret.cpp" />
     <ClCompile Include="Iwasaki\Collision\Collision.cpp" />
     <ClCompile Include="Iwasaki\meteorite-master\System.cpp" />
