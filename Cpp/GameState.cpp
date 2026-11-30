@@ -19,8 +19,8 @@ void GameState::Enter() {
 
 	m_hps.resize(m_system.GetMeteorite().size());
 	for (int i = 0; i < m_hps.size(); i++) {
-		Vector2 p = m_system.GetMeteorite()[i].Position();
-		m_hps[i].Init(Vector2(p.x, p.y - m_system.GetMeteorite()[i].Radius() * 2), Vector2(0.2, 0.2));
+		Vector2 p = m_system.GetMeteorite()[i]->Position();
+		m_hps[i].Init(Vector2(p.x, p.y - m_system.GetMeteorite()[i]->Radius() * 2), Vector2(0.2, 0.2));
 	}
   
 	m_turret.InitTurretPosition(Window::GetSize() / 2); //砲台の位置の初期化
@@ -43,7 +43,7 @@ StateBase* GameState::Loop() {
 
 	m_system.Update(); //システムの更新
 	if (m_system.IsTimeUp()) return new ResultState(true);
-	m_time.Update((30.0 - m_system.GetLimitTime()) / 30.0);
+	m_time.Update((300.0 - m_system.GetLimitTime()) / 300.0);
 
 	m_earth.Update();
 	m_hp.Update(double(m_earth.GetHp()) / 8.0);
@@ -67,7 +67,7 @@ StateBase* GameState::Loop() {
 			if (index == 0) {
 				int a = 0;
 			}
-			m_hps[index].Set(Vector2(meteoriteIt->Position().x, meteoriteIt->Position().y - meteoriteIt->Radius() * 2));
+			m_hps[index].Set(Vector2((*meteoriteIt)->Position().x, (*meteoriteIt)->Position().y - (*meteoriteIt)->Radius() * 2));
 
 			m_hps[index].Update(1.0);
 
