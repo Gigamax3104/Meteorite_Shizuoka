@@ -8,7 +8,6 @@
 #include	"../Iwasaki/Collision/Collision.h"
 #include	"../Iwasaki/Window.h"
 
-//2026/11/28修正部分
 //#include	"../Matsunaga/Debug/Debug.h"
 
 using namespace std;
