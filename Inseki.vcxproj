@@ -204,6 +204,7 @@
     <Image Include="Win.png" />
     <Image Include="world_map.jpg" />
   </ItemGroup>
+  <ItemGroup>
     <Image Include="Matsunaga\Meteorite\Meteorite.png" />
     <Image Include="world_map.jpg" />
   </ItemGroup>
