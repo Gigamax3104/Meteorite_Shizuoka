@@ -3,12 +3,13 @@
 #include "../../Matsunaga/Meteorite/Meteorite.h"
 #include "../Time/Time.h"
 #include <vector>
+#include    <memory>
 
 class Turret; // 前方宣言
 
 class System {
 private:
-    std::vector<Meteorite> meteors;  // 隕石の保管
+    std::vector<std::unique_ptr<Meteorite>> meteors;  // 隕石の保管
     Turret* turret;                  // 砲台のポインタ
     double limitTime = 60.0;         // 制限時間（初期値60）
     bool isTimeUp = false;           // タイムアップしたかどうかのフラグ
@@ -28,7 +29,7 @@ public:
     void LoadStage();                // ステージ読み込み
 
     // 隕石全体を取得するゲッター
-    std::vector<Meteorite>& GetMeteorite() { return meteors; }
+    std::vector<std::unique_ptr<Meteorite>>& GetMeteorite() { return meteors; }
 
     // 砲台をセットするセッター
     void SetTurret(Turret* t) { turret = t; }

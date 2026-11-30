@@ -1,8 +1,9 @@
 #include	"../h/ResultState.h"
 #include	"../h/GameState.h"
 
-#include	"../Iwasaki/Time/Time.h"
+#include	"../Matsunaga/Meteorite/Effect/MeteoriteEffect.h"
 
+#include	"../Iwasaki/Time/Time.h"
 #include	"../Iwasaki/Collision/Collision.h"
 #include	"../Iwasaki/Window.h"
 
@@ -43,11 +44,11 @@ StateBase* GameState::Loop() {
 
 	m_earth.Update();
 
-	std::vector<Meteorite>& meteorites = m_system.GetMeteorite(); //隕石の取得
+	std::vector<std::unique_ptr<Meteorite>>& meteorites = m_system.GetMeteorite(); //隕石の取得
 
 	for (auto meteoriteIt = meteorites.begin(); meteoriteIt != meteorites.end(); ) {
-		if (Collision::CircleAndCircle(m_earth.GetPos(), m_earth.GetSize(), meteoriteIt->Position(), meteoriteIt->Radius())) {
-			m_earth.OnHit(meteoriteIt->GetDamage());
+		if (Collision::CircleAndCircle(m_earth.GetPos(), m_earth.GetSize(), (*meteoriteIt)->Position(), (*meteoriteIt)->Radius())) {
+			m_earth.OnHit((*meteoriteIt)->GetDamage());
 			meteoriteIt = meteorites.erase(meteoriteIt);
 
 			if (m_earth.IsDestroyed()) return new ResultState(false);
@@ -60,7 +61,7 @@ StateBase* GameState::Loop() {
 	m_turret.InputTurretPosition(); //プレイヤーの入力処理による移動
 
 	for (auto meteoriteIt = meteorites.begin(); meteoriteIt != meteorites.end(); ) {
-		if (Collision::CircleAndCircle(m_turret.GiveTurretPosition(), m_turret.GetTurretHitRadius(), meteoriteIt->Position(), meteoriteIt->Radius())) {
+		if (Collision::CircleAndCircle(m_turret.GiveTurretPosition(), m_turret.GetTurretHitRadius(), (*meteoriteIt)->Position(), (*meteoriteIt)->Radius())) {
 			m_turret.SetTurretBroken(); break;
 		}
 		else
@@ -86,8 +87,9 @@ StateBase* GameState::Loop() {
 		for (auto meteoriteIt = meteorites.begin(); meteoriteIt != meteorites.end(); )
 		{
 			//弾と隕石の当たり判定
-			if (Collision::CircleAndCircle((ammo)->Position(), (ammo)->Radius(), (meteoriteIt)->Position(), (meteoriteIt)->Radius()))
+			if (Collision::CircleAndCircle((ammo)->Position(), (ammo)->Radius(), (*meteoriteIt)->Position(), (*meteoriteIt)->Radius()))
 			{
+				(*meteoriteIt)->Destroy();
 				meteoriteIt = meteorites.erase(meteoriteIt);
 
 				ammo->DestroyAmmo();
@@ -111,10 +113,11 @@ StateBase* GameState::Loop() {
 			ammo++;
 		}
 	}
+	
+	MeteoriteEffect::UpdateParticles();
+	MeteoriteEffect::DrawParticles();
 
 	if (m_turret.GiveInput().GetKeyDown(KEY_INPUT_RETURN)) return new ResultState(false);
-
-	
 
 	return this;
 }

@@ -80,8 +80,7 @@ void System::CreateStageMeteors() {
 			debugInitPos0 = spawnPos;
 		}
 
-		Meteorite meteor(spawnPos, fixedSpeed, meteorRadius, centerPos);
-		meteors.push_back(meteor);
+		meteors.push_back(std::make_unique<Meteorite>(spawnPos, fixedSpeed, meteorRadius, centerPos));
 	}
 }
 
@@ -151,8 +150,8 @@ void System::Update() {
 	Time::delta_time = safeMeteorDelta;
 
 	for (auto meteoriteIt = meteors.begin(); meteoriteIt != meteors.end(); ++meteoriteIt) {
-		meteoriteIt->Update();
-		meteoriteIt->Draw();
+		(*meteoriteIt)->Update();
+		(*meteoriteIt)->Draw();
 	}
 
 	Time::delta_time = savedDeltaTime;
