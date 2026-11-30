@@ -44,7 +44,7 @@ namespace MeteoriteEffect
             // UpdateParticles 内（岩の破片の重力）
             if (p.type == 0) 
             {
-                p.velocity.y += 0.25f; // 2D基準なのでプラスで下へ落ちる
+                //p.velocity.y += 0.25f; // 2D基準なのでプラスで下へ落ちる
                 p.angle += p.rotSpeed;
             }
             p.velocity.z = std::cosf(phi) * std::sinf(theta) * speed;
@@ -109,7 +109,7 @@ namespace MeteoriteEffect
                 p.position += p.velocity;
                 if (p.type == 0) 
                 {
-                    p.velocity.y += 0.25f; // 重力落下
+                    //p.velocity.y += 0.25f; // 重力落下
                     p.angle += p.rotSpeed;
                 }
                 else {
@@ -176,7 +176,8 @@ namespace MeteoriteEffect
                 continue;
             }
             SetDrawBlendMode(DX_BLENDMODE_ALPHA, p.alpha);
-            DrawBillboard3D(ToWorldPos(p.position), 0.5f, 0.5f, p.size, p.angle, imgRockFragment, TRUE);
+            VECTOR pos = VGet(p.position.x, p.position.y, p.position.z);
+            DrawBillboard3D(pos, 0.5f, 0.5f, p.size, p.angle, imgRockFragment, TRUE);
         }
 
         // 2. 衝撃波・火花（加算ブレンド）
@@ -188,7 +189,8 @@ namespace MeteoriteEffect
             }
             int img = (p.type == 1) ? imgShockwave : imgSpark;
             SetDrawBlendMode(DX_BLENDMODE_ADD, p.alpha);
-            DrawBillboard3D(ToWorldPos(p.position), 0.5f, 0.5f, p.size, 0.0f, img, TRUE);
+            VECTOR pos = VGet(p.position.x, p.position.y, p.position.z);
+            DrawBillboard3D(pos, 0.5f, 0.5f, p.size, 0.0f, img, TRUE);
         }
 
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
