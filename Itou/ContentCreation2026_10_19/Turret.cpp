@@ -113,6 +113,8 @@ void Turret::InputTurretShoot() {
 	if (m_input.GetKeyDown(KEY_INPUT_SPACE) == 1 && is_turret_broken_ == false && is_turret_reloaded_ == true) {
 		is_turret_reloaded_ = false;
 		Ammo ammo(position_, degree_);
+		//2026/11/29追加分
+		ammo.InitAmmoGraphicHandle();
 		ammoes_.push_back(ammo);
 	}
 }

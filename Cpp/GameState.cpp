@@ -27,6 +27,7 @@ void GameState::Enter() {
 
 	//2026/11/28追加部分
 	m_turret.InitTurretGraphicHandle();
+	
 }
 
 StateBase* GameState::Loop() {
