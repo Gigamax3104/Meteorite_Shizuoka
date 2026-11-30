@@ -13,15 +13,19 @@ private:
     double limitTime = 60.0;         // 制限時間（初期値60）
     bool isTimeUp = false;           // タイムアップしたかどうかのフラグ
     bool hasInitialized = false;     // 初期化済みフラグ
+    int bgHandle = -1;               // 背景画像ハンドル
 
     void CreateStageMeteors();       // ステージ開始時の固定隕石生成
+    void LoadBackground();           // 背景画像の読み込み
+    void ReleaseBackground();        // 背景画像の解放
 
 public:
-    System(); // コンストラクタ
+    System();                        // コンストラクタ
+    ~System();                       // デストラクタ
 
-    void Init(); // 初期化
-    void Update();                                   // アップデート
-    void LoadStage();                                // ステージ読み込み
+    void Init();                     // 初期化
+    void Update();                   // アップデート
+    void LoadStage();                // ステージ読み込み
 
     // 隕石全体を取得するゲッター
     std::vector<Meteorite>& GetMeteorite() { return meteors; }

@@ -46,6 +46,11 @@ private:
 	double turret_shoot_span_;
 	//タレットが装填済みかを管理する変数、発射検知も兼ねる
 	bool is_turret_reloaded_;
+
+	//以下2026/11/28追加分
+	//タレット画像はItou\ContentCreation2026_10_19\Turret.pngとなるように配置すること
+	int turret_graphic_handle;
+	//以上2026/11/28追加分
 public:
 	//コンストラクタ
 	Turret();
@@ -83,4 +88,11 @@ public:
 	double GetTurretHitRadius();
 	//タレットが再装填を開始してからの経過時間を計算する関数
 	void TurretReloadProcessTime();
+
+	//以下2026/11/28追加分
+	//タレット画像はslnxがあるフォルダと同じ階層に配置すること
+	//InitTurretGraphicHandleは初期化のときに呼ぶこと
+	void InitTurretGraphicHandle();
+	void RenderTurret();
+	//以上2026/11/28追加分
 };
