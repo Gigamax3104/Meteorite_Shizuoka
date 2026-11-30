@@ -37,6 +37,6 @@ public:
     // 制限時間が0になったかどうかを外に教えるゲッター
     bool IsTimeUp() const { return isTimeUp; }
 
-    //制限時間の取得
-    double GetLimitTime() const { return limitTime; }
+
+    double GetLimitTime() const{ return limitTime; }
 };
