@@ -38,7 +38,7 @@ public:
 	bool Flag() const { return flag_; } //オブジェクトアクティブフラグの取得
 	Vector2 Position() const { return position_; } //位置の取得
 
-	void AmmoAreaDestroy(const Window& window);
+	void AmmoAreaDestroy();
 	//以下2026/11/29追加分
 	void InitAmmoGraphicHandle();
 	void RenderAmmo();

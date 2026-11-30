@@ -1,6 +1,7 @@
 ﻿#include "Ammo.h"
 #include "Turret.h"
 #include	"../../Iwasaki/Time/Time.h"
+#include	"../../Iwasaki/Window.h"
 #include <cmath>
 #include "Dxlib.h"
 //クラス名、関数名はアッパーキャメルケース、変数名はローワースネークケース、ただし、グローバル変数はアッパースネークケース
@@ -43,9 +44,9 @@ void Ammo::GiveAmmoInfo(Vector2* position, double* radius, bool* flag) {
 	*flag = flag_;
 }
 
-void Ammo::AmmoAreaDestroy(const Window& window) {
-	if (position_.x < 0 || position_.x > window.GetSize().x
-		|| position_.y < 0 || position_.y > window.GetSize().y) {
+void Ammo::AmmoAreaDestroy() {
+	if (position_.x < 0 || position_.x > Window::GetSize().x
+		|| position_.y < 0 || position_.y > Window::GetSize().y) {
 		flag_ = false;
 	}
 }
