@@ -71,6 +71,9 @@ public:
 	void ExDraw_Limit(const Vector2& pos, const Vector2 limit);
 	void ExDraw_Scale(const Vector2& pos, const Vector2 scale);
 
+	void ExDraw_Limit_Angle(const Vector2& pos, const Vector2 limit, double angle);
+	void ExDraw_Scale_Angle(const Vector2& pos, const Vector2 scale, double angle);
+
 	void SetImage(const std::string& file_name);
 
 	bool CheckImageData() const { return m_image.CheckSetImageFile(); }

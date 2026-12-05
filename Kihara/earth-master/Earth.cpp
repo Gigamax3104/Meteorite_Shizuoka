@@ -18,7 +18,7 @@ void Earth::Initialize(Vector2 pos, double size, int hp) {
 
 	// 地球の表面に貼り付ける画像を読み込む
 	// 読み込みに成功すると画像ハンドルが返される
-	m_earthTex = LoadGraph("../Inseki/world_map.jpg");
+	m_earthTex = LoadGraph("world_map.jpg");
 
 	// 画像の読み込みに失敗した場合はメッセージを表示
 	if (m_earthTex == -1) {

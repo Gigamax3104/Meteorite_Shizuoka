@@ -88,6 +88,18 @@ void Image::ExDraw_Scale(const Vector2& pos, const Vector2 scale) {
 	DrawExtendGraph(int(pos.x), int(pos.y), int(pos.x) + int(r.x), int(pos.y) + int(r.y), m_image.GetImageFile(), TRUE);
 }
 
+void Image::ExDraw_Limit_Angle(const Vector2& pos, const Vector2 limit, double angle) {
+
+}
+
+void Image::ExDraw_Scale_Angle(const Vector2& pos, const Vector2 scale, double angle) {
+	if (!m_image.CheckSetImageFile()) throw ErrorMassage("画像が設定されてないため、描画することができませんでした。");
+
+	Vector2 r = { m_image_graphSize.x * scale.x / 2, m_image_graphSize.y * scale.y / 2 }; //倍率に合わせてサイズを変える
+
+	DrawRotaGraph3(int(pos.x), int(pos.y), int(pos.x), int(pos.y), r.x, r.y, angle, m_image.GetImageFile(), TRUE);
+}
+
 void Image::SetImage(const std::string& file_name) {
 	m_image.Destroy();
 
