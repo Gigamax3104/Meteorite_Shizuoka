@@ -22,11 +22,13 @@ void Meteorite::DeleteBaseModel()
 	}
 }
 
-Meteorite::Meteorite(Vector2 pos, double speed, int radius, Vector2 earthPosition)
+Meteorite::Meteorite(Vector2 pos, int radius, Vector2 earthPosition, SpeedType type, int hp)
 {
 	position = pos;
-	this->speed = speed;
 	this->radius = radius;
+	this->type = type;
+	this->hp = hp;
+	speed = (type * 1.5) * 5;
 	Vector2 distance = earthPosition - position;
 	direction = distance.Normalized();
 
@@ -113,7 +115,7 @@ void Meteorite::Draw()
 		SetUseLighting(TRUE);
 
 		// 画面左上にデバッグ情報を表示
-		DrawFormatString(10, 10, GetColor(255, 255, 255), "MeshNum: %d / Pos: %.1f, %.1f, %.1f", meshNum, drawPos3D.x, drawPos3D.y, drawPos3D.z);
+		//DrawFormatString(10, 10, GetColor(255, 255, 255), "MeshNum: %d / Pos: %.1f, %.1f, %.1f", meshNum, drawPos3D.x, drawPos3D.y, drawPos3D.z);
 	}
 }
 

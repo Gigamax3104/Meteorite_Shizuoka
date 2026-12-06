@@ -3,8 +3,18 @@
 
 class Meteorite
 {
+
+	
 public:
-	Meteorite(Vector2 pos, double speed, int radius, Vector2 earthPosition);
+	enum SpeedType
+	{
+		Slow = 1,
+		Normal,
+		Fast
+	};
+
+
+	Meteorite(Vector2 pos, int radius, Vector2 earthPosition, SpeedType type, int hp);
 	~Meteorite();
 	void Update();
 	void Draw();
@@ -24,6 +34,7 @@ private:
 	Vector2 position;
 	Vector2 direction;
 	Vector3 angle;
+	SpeedType type;
 	double speed;
 	int radius;
 	int attackDamage = 1;
