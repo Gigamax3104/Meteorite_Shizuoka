@@ -125,6 +125,10 @@ double Earth::GetSize() const {
     return m_size;
 }
 
+double Earth::GetBarrierRadius() const {
+    return m_size + m_barrierOffset;
+}
+
 int Earth::GetHp() const {
     return m_hp;
 }

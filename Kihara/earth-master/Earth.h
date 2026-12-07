@@ -751,6 +751,9 @@ public:
 
     double GetSize() const;
 
+    // バリアの当たり判定半径を取得
+    double GetBarrierRadius() const;
+
     int GetHp() const;
 
     // ========================================
