@@ -22,14 +22,19 @@ void Meteorite::DeleteBaseModel()
 	}
 }
 
-Meteorite::Meteorite(Vector2 pos, int radius, Vector2 earthPosition, SpeedType type, int hp)
+Meteorite::Meteorite(double angle, int radius, Vector2 earthPosition, SpeedType type, int hp)
 {
-	position = pos;
+	this->angleFromEarth = angle;
 	this->radius = radius;
 	this->type = type;
 	this->hp = hp;
 	maxHp = hp;
 	speed = (type * 1.5) * 5;
+
+	double angleRadian = angleFromEarth * (DX_PI / 180.0);
+	position.x = earthPosition.x + std::cos(angleRadian) * 300;
+	position.y = earthPosition.y + std::sin(angleRadian) * 300;
+
 	Vector2 distance = earthPosition - position;
 	direction = distance.Normalized();
 
@@ -51,10 +56,10 @@ Meteorite::Meteorite(Vector2 pos, int radius, Vector2 earthPosition, SpeedType t
 
 		double offset = -90.0f;
 
-		angle.z = atan2f(dx, dy) + (offset * (DX_PI / 180.0f));
+		rotation.z = atan2f(dx, dy) + (offset * (DX_PI / 180.0f));
 
 		// モデルの回転を設定
-		MV1SetRotationXYZ(modelHandle, VGet(0.0f, 0.0f, angle.z));
+		MV1SetRotationXYZ(modelHandle, VGet(0.0f, 0.0f, rotation.z));
 	}
 }
 
@@ -77,14 +82,14 @@ void Meteorite::Update()
 
 	// 回転速度
 	double spinSpeed = 90 * DX_PI / 180.0f;
-	angle.x += spinSpeed * Time::delta_time;
+	rotation.x += spinSpeed * Time::delta_time;
 
 	// 2πを超えたら戻す
-	if (angle.x > DX_TWO_PI)
+	if (rotation.x > DX_TWO_PI)
 	{
-		angle.x -= DX_TWO_PI;
+		rotation.x -= DX_TWO_PI;
 	}
-	MV1SetRotationXYZ(modelHandle, VGet(angle.x, 0.0f, angle.z));
+	MV1SetRotationXYZ(modelHandle, VGet(rotation.x, 0.0f, rotation.z));
 }
 
 void Meteorite::Draw()
@@ -128,5 +133,5 @@ int Meteorite::GetDamage() const
 void Meteorite::Destroy()
 {
 	Vector3 drawPos3D = Convert2DTo3DSimple(position);
-	MeteoriteEffect::SpawnMeteoriteExplosion(drawPos3D);
+	MeteoriteEffect::SpawnMeteoriteExplosion(drawPos3D, 1, type);
 }
