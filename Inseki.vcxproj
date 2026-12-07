@@ -168,8 +168,10 @@
     <ClCompile Include="Iwasaki\Window.cpp" />
     <ClCompile Include="Kihara\earth-master\Earth.cpp" />
     <ClCompile Include="Matsunaga\Input\Input.cpp" />
+    <ClCompile Include="Matsunaga\Matrix\Matrix.cpp" />
     <ClCompile Include="Matsunaga\Meteorite\Effect\MeteoriteEffect.cpp" />
     <ClCompile Include="Matsunaga\Meteorite\Meteorite.cpp" />
+    <ClCompile Include="Matsunaga\Transform\Transform.cpp" />
     <ClCompile Include="Matsunaga\Vector\Vector.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -192,6 +194,7 @@
     <ClInclude Include="Iwasaki\Window.h" />
     <ClInclude Include="Kihara\earth-master\Earth.h" />
     <ClInclude Include="Matsunaga\Input\Input.h" />
+    <ClInclude Include="Matsunaga\Matrix\Matrix.h" />
     <ClInclude Include="Matsunaga\Meteorite\Effect\MeteoriteEffect.h" />
     <ClInclude Include="Matsunaga\Meteorite\Meteorite.h" />
     <ClInclude Include="Matsunaga\Transform\Transform.h" />
