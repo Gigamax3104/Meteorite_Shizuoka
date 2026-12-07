@@ -28,6 +28,7 @@ Meteorite::Meteorite(Vector2 pos, int radius, Vector2 earthPosition, SpeedType t
 	this->radius = radius;
 	this->type = type;
 	this->hp = hp;
+	maxHp = hp;
 	speed = (type * 1.5) * 5;
 	Vector2 distance = earthPosition - position;
 	direction = distance.Normalized();

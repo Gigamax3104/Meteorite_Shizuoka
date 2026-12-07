@@ -25,6 +25,14 @@ public:
 	//追加・変更部分
 	int Radius() const { return radius; } /*半径の取得*/
 	Vector2 Position() const { return position; } /*位置の取得*/
+	int GetHp() const
+	{
+		return hp;
+	}
+	int GetMaxHp() const
+	{
+		return maxHp;
+	}
 	int GetDamage() const;
 
 private:
@@ -39,4 +47,5 @@ private:
 	int radius;
 	int attackDamage = 1;
 	int hp = 1;
+	int maxHp;
 };
