@@ -9,8 +9,8 @@ void HPBar::Init(const Vector2& pos, const Vector2& scale) {
 	m_pos = pos;
 	m_scale = scale;
 
-	m_image[HP::BACK].SetImage("../HPBar_Window-transparent.png");
-	m_image[HP::MAIN].SetImage("../HPBar-transparent.png");
+	m_image[HP::BACK].SetImage("../Image/HPBar_Window-transparent.png");
+	m_image[HP::MAIN].SetImage("../Image/HPBar-transparent.png");
 }
 
 void HPBar::Update(double hp_rate) {

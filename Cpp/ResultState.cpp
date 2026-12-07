@@ -2,7 +2,7 @@
 #include	"../h/TitleState.h"
 
 void ResultState::Enter() {
-	m_images[0].SetImage("Lose.png"); m_images[1].SetImage("Win.png");
+	m_images[0].SetImage("../Image/Lose.png"); m_images[1].SetImage("../Image/Win.png");
 }
 
 StateBase* ResultState::Loop() {

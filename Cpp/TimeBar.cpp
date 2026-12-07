@@ -4,9 +4,9 @@ void TimeBar::Init(const Vector2& pos, const Vector2& scale) {
 	m_pos = pos;
 	m_scale = scale;
 
-	m_image[TIME::BACK].SetImage("../HPBar_Window-transparent.png");
-	m_image[TIME::MAIN].SetImage("../HPBar-transparent.png");
-	m_image[TIME::STAR].SetImage("../Star-transparent.png");
+	m_image[TIME::BACK].SetImage("../Image/HPBar_Window-transparent.png");
+	m_image[TIME::MAIN].SetImage("../Image/HPBar-transparent.png");
+	m_image[TIME::STAR].SetImage("../Image/Star-transparent.png");
 }
 
 void TimeBar::Update(double elapsed_time) {

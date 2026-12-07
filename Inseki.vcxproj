@@ -197,11 +197,19 @@
     <ClInclude Include="Matsunaga\Vector\Vector.h" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="HPBar-transparent.png" />
-    <Image Include="HPBar_Window-transparent.png" />
-    <Image Include="Lose.png" />
-    <Image Include="Star-transparent.png" />
-    <Image Include="Win.png" />
+    <Image Include="Ammo.png" />
+    <Image Include="Image\HPBar-transparent.png" />
+    <Image Include="Image\HPBar_Window-transparent.png" />
+    <Image Include="Image\Lose.png" />
+    <Image Include="Image\Star-transparent.png" />
+    <Image Include="Image\Win.png" />
+    <Image Include="Starry-sky-in-space3.jpg" />
+    <Image Include="Turret.png" />
+    <Image Include="画像\HPBar-transparent.png" />
+    <Image Include="画像\HPBar_Window-transparent.png" />
+    <Image Include="画像\Lose.png" />
+    <Image Include="画像\Star-transparent.png" />
+    <Image Include="画像\Win.png" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Matsunaga\Meteorite\Meteorite.png" />
