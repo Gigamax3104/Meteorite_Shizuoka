@@ -29,7 +29,7 @@ namespace MeteoriteEffect
     extern int imgSpark;
 
 
-	void SpawnMeteoriteExplosion(Vector3 pos, double scale, Meteorite::SpeedType speedType); // 隕石が破壊されたときに呼び出す関数
+	void SpawnMeteoriteExplosion(Vector3 pos, Meteorite::SpeedType speedType); // 隕石が破壊されたときに呼び出す関数
 	void UpdateParticles(); // ゲーム中に毎フレーム呼び出す関数
 	void DrawParticles();  // 表示用関数(これも毎フレーム)
     void ClearAll();
