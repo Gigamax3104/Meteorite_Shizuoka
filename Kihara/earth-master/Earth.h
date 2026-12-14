@@ -10,13 +10,14 @@ private:
 	int m_hp;      // 体力（地球の耐久状況の管理）
 	int m_earthTex = -1; // 地球のテクスチャ
 	float m_rotation = 0.0f; // 地球の回転角度
+	float m_rot = 0.0f;
 
 public:
 	// コンストラクタ
 	Earth();
 
 	// 初期化（位置・大きさ、体力の初期化）
-	void Initialize(Vector2 pos, double size, int hp = 5);
+	void Initialize(Vector2 pos, double size, int hp = 5, float rot = 0.01f);
 
 	// アップデート（毎フレームの処理：地球の描画処理など）
 	void Update();

@@ -57,7 +57,6 @@
     <ClCompile Include="Iwasaki\meteorite-master\System.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-
     <ClCompile Include="Iwasaki\Window.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
@@ -70,10 +69,16 @@
     <ClCompile Include="Iwasaki\Window.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Matsunaga\Debug\Debug.cpp">
+    <ClCompile Include="Matsunaga\Meteorite\Effect\MeteoriteEffect.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Matsunaga\Meteorite\Effect\MeteoriteEffect.cpp">
+    <ClCompile Include="Cpp\HpBar.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Cpp\TimeBar.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Cpp\ChoiceStageState.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
   </ItemGroup>
@@ -135,10 +140,16 @@
     <ClInclude Include="Iwasaki\Window.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Matsunaga\Debug\Debug.h">
+    <ClInclude Include="Matsunaga\Meteorite\Effect\MeteoriteEffect.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Matsunaga\Meteorite\Effect\MeteoriteEffect.h">
+    <ClInclude Include="h\HPBar.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="h\TimeBar.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="h\ChoiceStageState.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
   </ItemGroup>
@@ -147,6 +158,45 @@
       <Filter>リソース ファイル</Filter>
     </Image>
     <Image Include="Matsunaga\Meteorite\Meteorite.png">
+      <Filter>リソース ファイル</Filter>
+    </Image>
+    <Image Include="Ammo.png">
+      <Filter>リソース ファイル</Filter>
+    </Image>
+    <Image Include="Image\HPBar-transparent.png">
+      <Filter>リソース ファイル</Filter>
+    </Image>
+    <Image Include="Image\HPBar_Window-transparent.png">
+      <Filter>リソース ファイル</Filter>
+    </Image>
+    <Image Include="Image\Lose.png">
+      <Filter>リソース ファイル</Filter>
+    </Image>
+    <Image Include="Image\Star-transparent.png">
+      <Filter>リソース ファイル</Filter>
+    </Image>
+    <Image Include="Image\Win.png">
+      <Filter>リソース ファイル</Filter>
+    </Image>
+    <Image Include="Starry-sky-in-space3.jpg">
+      <Filter>リソース ファイル</Filter>
+    </Image>
+    <Image Include="Turret.png">
+      <Filter>リソース ファイル</Filter>
+    </Image>
+    <Image Include="画像\HPBar-transparent.png">
+      <Filter>リソース ファイル</Filter>
+    </Image>
+    <Image Include="画像\HPBar_Window-transparent.png">
+      <Filter>リソース ファイル</Filter>
+    </Image>
+    <Image Include="画像\Lose.png">
+      <Filter>リソース ファイル</Filter>
+    </Image>
+    <Image Include="画像\Star-transparent.png">
+      <Filter>リソース ファイル</Filter>
+    </Image>
+    <Image Include="画像\Win.png">
       <Filter>リソース ファイル</Filter>
     </Image>
   </ItemGroup>

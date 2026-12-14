@@ -4,6 +4,9 @@
 
 #include	<fstream>
 
+#define PIVOT_LEFT 0x0000
+#define PIVOT_MIDDLE 0x0001
+
 template<typename T> class Font {
 public:
 	Font() : m_font(CreateFontToHandle(NULL, 10, 3)){}
@@ -68,8 +71,10 @@ public:
 
 	void Draw(const Vector2& pos);
 
-	void ExDraw_Limit(const Vector2& pos, const Vector2 limit);
-	void ExDraw_Scale(const Vector2& pos, const Vector2 scale);
+	void ExDraw_Limit(const Vector2& pos, const Vector2 limit, int state = PIVOT_MIDDLE);
+	void ExDraw_Scale(const Vector2& pos, const Vector2 scale, int state = PIVOT_MIDDLE);
+
+	void ExDraw_LimitAndScale(const Vector2& pos, const Vector2 limit, const Vector2 scale);
 
 	void ExDraw_Limit_Angle(const Vector2& pos, const Vector2 limit, double angle);
 	void ExDraw_Scale_Angle(const Vector2& pos, const Vector2 scale, double angle);

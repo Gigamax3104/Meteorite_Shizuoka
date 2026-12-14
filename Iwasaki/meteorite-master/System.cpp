@@ -1,7 +1,9 @@
 ﻿#include "DxLib.h"
 #include "System.h"
+
 #include "../../Itou/ContentCreation2026_10_19/Ammo.h"
 #include "../../Itou/ContentCreation2026_10_19/Turret.h"
+
 #include <cmath>
 
 namespace {
@@ -86,7 +88,7 @@ void System::CreateStageMeteors() {
 
 void System::Init() {
 	Time::Update();
-	limitTime = 300.0;
+	limitTime = 15.0;
 	isTimeUp = false;
 	hasInitialized = true;
 	LoadBackground();
@@ -115,7 +117,7 @@ void System::Update() {
 	// --- 0. 背景の描画（一番奥） ---
 	if (bgHandle != -1) {
 		// 画面サイズに合わせて描画（必要なら実際の画面サイズに調整）
-		DrawExtendGraph(0, 0, 1024, 720, bgHandle, FALSE);
+		DrawExtendGraph(0, 0, Window::GetSize().x, Window::GetSize().y, bgHandle, FALSE);
 	}
 
 	// --- 1. 時間管理の処理 ---

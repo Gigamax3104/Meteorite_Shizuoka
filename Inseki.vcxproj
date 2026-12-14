@@ -151,6 +151,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Cpp\ChoiceStageState.cpp" />
     <ClCompile Include="Cpp\File.cpp" />
     <ClCompile Include="cpp\GameState.cpp" />
     <ClCompile Include="Cpp\GraphicData.cpp" />
@@ -173,6 +174,7 @@
     <ClCompile Include="Matsunaga\Vector\Vector.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="h\ChoiceStageState.h" />
     <ClInclude Include="h\Color.h" />
     <ClInclude Include="h\ErrorMessage.h" />
     <ClInclude Include="h\File.h" />

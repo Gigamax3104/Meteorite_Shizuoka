@@ -10,11 +10,12 @@ Earth::Earth() : m_pos{ 0.0, 0.0 }, m_size(0.0), m_hp(5) {
 
 // 初期化
 // 地球の位置・大きさ・HPを設定し、画像を読み込む
-void Earth::Initialize(Vector2 pos, double size, int hp) {
+void Earth::Initialize(Vector2 pos, double size, int hp, float rot) {
 	// 引数で受け取った地球の情報を保存する
 	m_pos = pos;
 	m_size = size;
 	m_hp = hp;
+	m_rot = rot;
 
 	// 地球の表面に貼り付ける画像を読み込む
 	// 読み込みに成功すると画像ハンドルが返される
@@ -33,7 +34,7 @@ void Earth::Initialize(Vector2 pos, double size, int hp) {
 // 毎フレーム地球を回転させて描画する
 void Earth::Update() {
 	// 回転角度を少しずつ減らして地球を回転させる
-	m_rotation -= 0.01f;
+	m_rotation -= m_rot;
 
 	// 3D描画で奥行きの判定を有効にする
 	SetUseZBuffer3D(TRUE);
