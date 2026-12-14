@@ -10,10 +10,38 @@
 
 //#include	"../Matsunaga/Debug/Debug.h"
 
+
+
+
+
 using namespace std;
 
 void GameState::Enter() {
 	m_system.Init(); //システムの初期化
+
+
+
+	/////////////////////////////////////////////
+
+
+	m_hps.clear();
+	m_hps.reserve(64);
+
+
+	m_system.SetOnStageChanged([this](size_t meteorCount) {
+		const size_t oldSize = m_hps.size();
+		m_hps.resize(meteorCount);
+
+		auto& currentMeteors = m_system.GetMeteorite();
+		for (size_t i = oldSize; i < m_hps.size() && i < currentMeteors.size(); ++i) {
+			Vector2 p = currentMeteors[i]->Position();
+			m_hps[i].Init(Vector2(p.x, p.y - currentMeteors[i]->Radius() * 2), Vector2(0.2, 0.2));
+		}
+		});
+	
+
+	/////////////////////////////////////////////////////////////
+	
 	m_time.Init(Vector2(Window::GetSize().x / 2, 100), Vector2(1.5, 0.8)); //時間のUIの初期化
 
 	//隕石のHPのUIの数を確保
@@ -34,6 +62,9 @@ void GameState::Enter() {
 
 StateBase* GameState::Loop() {
 	Time::Update(); //プレイ中の時間の更新
+
+	
+
 
 	m_system.Update(); //システムの更新
 	if (m_system.IsTimeUp()) return new ResultState(true); //この時に制限時間が0秒になったらクリアとなる
