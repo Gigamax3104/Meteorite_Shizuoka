@@ -14,7 +14,7 @@ public:
 	};
 
 
-	Meteorite(double angle, int radius, Vector2 earthPosition, SpeedType type, int hp);
+	Meteorite(double angle, int radius, SpeedType type, int hp, Vector2 earthPosition);
 	~Meteorite();
 	void Update();
 	void Draw();

@@ -29,7 +29,7 @@ namespace MeteoriteEffect
         particles.push_back(flash);
 
         // 爆炎
-        for (int i = 0; i < 8; ++i)
+        for (int i = 0; i < 8; i++)
         {
             Particle fire{};
             fire.position = pos;
@@ -55,7 +55,7 @@ namespace MeteoriteEffect
         }
 
         // 追加の火花
-        for (int i = 0; i < 15; ++i)
+        for (int i = 0; i < 15; i++)
         {
             Particle s{};
             s.position = pos;
@@ -81,6 +81,10 @@ namespace MeteoriteEffect
 
     void SpawnMeteoriteExplosion(Vector3 centerPos, Meteorite::SpeedType speedType)
     {
+        if (particles.size() > 800)
+        {
+            return;
+        }
         particles.reserve(particles.size() + 350);
 
         // 0. 画面を覆う超巨大閃光（フラッシュ）＋十字レンズフレア
@@ -123,7 +127,7 @@ namespace MeteoriteEffect
         }
 
         // 2. 黒煙の土台（色は共通）
-        for (int i = 0; i < 35; ++i)
+        for (int i = 0; i < 40; ++i)
         {
             Particle smoke{};
             smoke.position = centerPos;
@@ -149,7 +153,7 @@ namespace MeteoriteEffect
         }
 
         // 3. 爆炎
-        for (int i = 0; i < 45; ++i)
+        for (int i = 0; i < 60; ++i)
         {
             Particle fire{};
             fire.position = centerPos;
@@ -175,7 +179,7 @@ namespace MeteoriteEffect
         }
 
         // 4. 岩の破片
-        for (int i = 0; i < 45; ++i)
+        for (int i = 0; i < 20; ++i)
         {
             Particle p{};
             p.position = centerPos;
@@ -290,7 +294,7 @@ namespace MeteoriteEffect
                 p.velocity *= 0.93f;
                 p.size += 2.2f;
                 p.angle += p.rotSpeed;
-                p.alpha = 200.0f * lifeRatio;
+                p.alpha = 230.0f * lifeRatio;
             }
             else // 岩(0) と 火花(2)
             {
@@ -300,13 +304,13 @@ namespace MeteoriteEffect
                     p.velocity.y -= 0.40f;
                     p.angle += p.rotSpeed;
 
-                    if (p.size > 22.0f && p.life % 3 == 0)
+                    if (p.size > 30.0f && p.life % 6 == 0)
                     {
                         Particle trail{};
                         trail.position = p.position;
                         trail.size = p.size * 0.7f;
                         trail.alpha = 140;
-                        trail.life = trail.maxLife = 15;
+                        trail.life = trail.maxLife = 10;
                         trail.type = 5;
                         trail.speedType = p.speedType;
                         trail.isActive = true;
@@ -346,14 +350,14 @@ namespace MeteoriteEffect
             DrawTriangle(16, 1, 3, 24, 5, 7, GetColor(160, 120, 95), TRUE);
             DrawTriangle(14, 8, 22, 14, 16, 20, GetColor(255, 140, 50), TRUE);
             // 2. 衝撃波（白ベース）
-            imgShockwave = MakeScreen(256, 256, TRUE);
+            imgShockwave = MakeScreen(128, 128, TRUE);
             SetDrawScreen(imgShockwave);
             ClearDrawScreen();
-            for (int r = 90; r <= 125; r += 2)
+            for (int r = 45; r <= 62; r += 2)
             {
                 int bright = 255 - std::abs(108 - r) * 14;
                 bright = (bright < 0) ? 0 : bright;
-                DrawCircle(128, 128, r, GetColor(bright, bright, bright), FALSE, 3);
+                DrawCircle(64, 64, r, GetColor(bright, bright, bright), FALSE, 3);
             }
             // 3. 火花（白ベース）
             imgSpark = MakeScreen(32, 32, TRUE);
@@ -363,7 +367,7 @@ namespace MeteoriteEffect
             DrawCircle(16, 16, 10, GetColor(210, 210, 210), TRUE);
             DrawCircle(16, 16, 5, GetColor(255, 255, 255), TRUE);
             // 4. 爆炎（白ベース）
-            imgExplosionFire = MakeScreen(64, 64, TRUE);
+            imgExplosionFire = MakeScreen(32, 32, TRUE);
             SetDrawScreen(imgExplosionFire);
             ClearDrawScreen();
             for (int r = 30; r > 0; r -= 2)
@@ -375,7 +379,7 @@ namespace MeteoriteEffect
             }
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
             // 5. 閃光（白ベース）
-            imgFlash = MakeScreen(128, 128, TRUE);
+            imgFlash = MakeScreen(64, 64, TRUE);
             SetDrawScreen(imgFlash);
             ClearDrawScreen();
             for (int r = 62; r > 0; r -= 2)
@@ -395,7 +399,7 @@ namespace MeteoriteEffect
             }
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
             // 7. 十字レンズフレア（白ベース）
-            imgCrossFlare = MakeScreen(256, 256, TRUE);
+            imgCrossFlare = MakeScreen(128, 128, TRUE);
             SetDrawScreen(imgCrossFlare);
             ClearDrawScreen();
             for (int i = 0; i < 12; ++i)
@@ -427,23 +431,33 @@ namespace MeteoriteEffect
             DrawBillboard3D(pos, 0.5f, 0.5f, p.size, p.angle, imgRockFragment, TRUE);
         }
         // 【描画順3】爆炎・衝撃波・火花・閃光・十字フレア（種類ごとに色分け）
+        Meteorite::SpeedType currentSpeedType = static_cast<Meteorite::SpeedType>(-1);
+        int currentAlpha = -1;
+
         for (const auto& p : particles)
         {
             if (!p.isActive || p.type == 0 || p.type == 5 || p.type == 6) continue;
-            // 3種類の色設定（今のやつ と 赤 がしっかり区別できるように調整）
-            switch (p.speedType)
+
+            // 色が変わった時だけ SetDrawBright を呼ぶ
+            if (p.speedType != currentSpeedType)
             {
-            case Meteorite::SpeedType::Slow:
-                SetDrawBright(255, 45, 35);
-                break;
-            case Meteorite::SpeedType::Normal:
-                SetDrawBright(255, 165, 50);
-                break;  
-            case Meteorite::SpeedType::Fast:
-                SetDrawBright(50, 175, 255);
-                break;
-                
+                currentSpeedType = p.speedType;
+                switch (p.speedType)
+                {
+                case Meteorite::SpeedType::Slow:   SetDrawBright(255, 45, 35);  break;
+                case Meteorite::SpeedType::Normal: SetDrawBright(255, 165, 50); break;
+                case Meteorite::SpeedType::Fast:   SetDrawBright(50, 175, 255); break;
+                }
             }
+
+            // 透明度が変わった時だけ SetDrawBlendMode を呼ぶ
+            int alpha = static_cast<int>(p.alpha);
+            if (alpha != currentAlpha)
+            {
+                currentAlpha = alpha;
+                SetDrawBlendMode(DX_BLENDMODE_ADD, alpha);
+            }
+
             int img = imgSpark;
             double drawAngle = p.angle;
             if (p.type == 1)
