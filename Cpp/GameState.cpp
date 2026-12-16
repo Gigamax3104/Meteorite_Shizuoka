@@ -124,24 +124,29 @@ StateBase* GameState::Loop() {
 			//弾と隕石の当たり判定
 			if (Collision::CircleAndCircle((ammo)->Position(), (ammo)->Radius(), (*meteoriteIt)->Position(), (*meteoriteIt)->Radius()))
 			{
-				//隕石の数を減らすため、HPの位置を一時的に移動
-				size_t index = size_t(std::distance(meteorites.begin(), meteoriteIt));
-				for (int i = index; i < m_hps.size() - 1; i++) m_hps[i].Set(m_hps[i + 1].GetPos());
+				if ((*meteoriteIt)->GetHp() > 0) {
 
-				//隕石の消滅
-				(*meteoriteIt)->Destroy();
-				meteoriteIt = meteorites.erase(meteoriteIt);
+				}
+				else {
+					//隕石の数を減らすため、HPの位置を一時的に移動
+					size_t index = size_t(std::distance(meteorites.begin(), meteoriteIt));
+					for (int i = index; i < m_hps.size() - 1; i++) m_hps[i].Set(m_hps[i + 1].GetPos());
 
-				//隕石のHPの数を減らす
-				m_hps.resize(meteorites.size());
+					//隕石の消滅
+					(*meteoriteIt)->Destroy();
+					meteoriteIt = meteorites.erase(meteoriteIt);
 
-				//弾の消滅
-				ammo->DestroyAmmo();
-				ammo = ammos.erase(ammo);
+					//隕石のHPの数を減らす
+					m_hps.resize(meteorites.size());
 
-				isCollision = true;
+					//弾の消滅
+					ammo->DestroyAmmo();
+					ammo = ammos.erase(ammo);
 
-				break;
+					isCollision = true;
+
+					break;
+				}
 			}
 			else
 			{

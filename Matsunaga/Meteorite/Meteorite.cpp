@@ -32,8 +32,8 @@ Meteorite::Meteorite(double angle, int radius, SpeedType type, int hp, Vector2 e
 	speed = (type * 1.5) * 5;
 
 	double angleRadian = angleFromEarth * (DX_PI / 180.0);
-	position.x = earthPosition.x + std::cos(angleRadian) * 300;
-	position.y = earthPosition.y + std::sin(angleRadian) * 300;
+	position.x = earthPosition.x + std::cos(angleRadian) * 700;
+	position.y = earthPosition.y + std::sin(angleRadian) * 700;
 
 	Vector2 distance = earthPosition - position;
 	direction = distance.Normalized();
