@@ -35,6 +35,8 @@ public:
 	}
 	int GetDamage() const;
 
+	void TakeDamage(int value = 1);
+
 private:
 	static int baseModelHandle;
 	int modelHandle = -1;

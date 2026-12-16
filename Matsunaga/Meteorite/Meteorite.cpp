@@ -130,6 +130,15 @@ int Meteorite::GetDamage() const
 	return attackDamage;
 }
 
+void Meteorite::TakeDamage(int value)
+{
+	hp -= value;
+	if (hp < 0)
+	{
+		hp = 0;
+	}
+}
+
 void Meteorite::Destroy()
 {
 	Vector3 drawPos3D = Convert2DTo3DSimple(position);
