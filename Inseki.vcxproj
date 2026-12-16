@@ -194,6 +194,7 @@
     <ClInclude Include="Matsunaga\Input\Input.h" />
     <ClInclude Include="Matsunaga\Meteorite\Effect\MeteoriteEffect.h" />
     <ClInclude Include="Matsunaga\Meteorite\Meteorite.h" />
+    <ClInclude Include="Matsunaga\Transform\Transform.h" />
     <ClInclude Include="Matsunaga\Vector\Vector.h" />
   </ItemGroup>
   <ItemGroup>
