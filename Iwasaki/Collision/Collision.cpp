@@ -12,7 +12,7 @@ bool Collision::PointAndRect(Vector2 pointPos, Vector2 rectanglePos, Vector2 rec
 	double right = rectanglePos.x + (rectangleSize.x / 2);
 	double top = rectanglePos.y - (rectangleSize.y / 2);
 	double bottom = rectanglePos.y + (rectangleSize.y / 2);
-	return pointPos.x <= left && pointPos.x >= right && pointPos.y >= top && pointPos.y <= bottom;
+	return pointPos.x >= left && pointPos.x <= right && pointPos.y >= top && pointPos.y <= bottom;
 }
 
 bool Collision::CircleAndCircle(Vector2 circlePos1, double circleRadius1, Vector2 circlePos2, double circleRadius2)

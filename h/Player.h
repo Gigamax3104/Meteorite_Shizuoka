@@ -12,7 +12,9 @@ public:
 
 	void Init(double speed, Vector2 pos);
 
-	void Update();
+	void Update() { int x, y;  GetMousePoint(&x, &y); m_pos = Vector2(x, y); }
+
+	Vector2 GetPos() const { return m_pos; }
 
 	Input& GetInput() { return m_input; }
 

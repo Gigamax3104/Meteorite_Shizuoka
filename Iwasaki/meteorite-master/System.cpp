@@ -1,7 +1,9 @@
 ﻿#include "DxLib.h"
 #include "System.h"
+
 #include "../../Itou/ContentCreation2026_10_19/Ammo.h"
 #include "../../Itou/ContentCreation2026_10_19/Turret.h"
+
 #include <cmath>
 #include <fstream>
 #include <sstream>
@@ -435,6 +437,8 @@ void System::ApplyPendingStageTransition() {
 
 void System::Init() {
 	Time::Update();
+	limitTime = 15.0;
+	isTimeUp = false;
 	LoadProgress(progressFilePath);
 	hasInitialized = true;
 	prevKeyL = false;
@@ -472,7 +476,8 @@ void System::Update() {
 
 	// --- 0. 背景の描画（一番奥） ---
 	if (bgHandle != -1) {
-		DrawExtendGraph(0, 0, 1024, 720, bgHandle, FALSE);
+		// 画面サイズに合わせて描画（必要なら実際の画面サイズに調整）
+		DrawExtendGraph(0, 0, Window::GetSize().x, Window::GetSize().y, bgHandle, FALSE);
 	}
 
 	// 確認用表示（不要になったら消してください）

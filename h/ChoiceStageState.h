@@ -1,0 +1,23 @@
+#pragma once
+#include	"StateBase.h"
+#include	"GraphicData.h"
+
+class ChoiceStageState : public StateBase{
+public:
+	ChoiceStageState(int title_screen = NULL);
+
+	void Enter() override;
+	StateBase* Loop() override;
+	void Exit() override { if (m_screen != -1 && m_screen != NULL) DeleteGraph(m_screen); }
+
+private:
+	int m_screen = NULL;
+
+	enum STAGE { BACKGROUND, STAGE_1, STAGE_2, STAGE_3, STAGE_4, STAGE_5, STAGE_SIZE };
+
+	Vector2 m_image_scale[STAGE::STAGE_SIZE] { Vector2(0.5, 0.36), Vector2(0.1, 0.1), Vector2(0.1, 0.1), Vector2(0.1, 0.1), Vector2(0.1, 0.1), Vector2(0.1, 0.1) };
+
+	Vector2 m_image_pos[STAGE::STAGE_SIZE]{};
+
+	Image m_image[STAGE_SIZE];
+};

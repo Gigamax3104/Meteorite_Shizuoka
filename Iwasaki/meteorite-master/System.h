@@ -1,7 +1,10 @@
 ﻿#pragma once
 #include "../../Matsunaga/Vector/Vector.h"
 #include "../../Matsunaga/Meteorite/Meteorite.h"
+
+#include    "../Window.h"
 #include "../Time/Time.h"
+
 #include <vector>
 #include    <memory>
 #include <string>
@@ -87,6 +90,8 @@ public:
 	// 隕石全体を取得するゲッター
 	std::vector<std::unique_ptr<Meteorite>>& GetMeteorite() { return meteors; }
 
+    void LoadBackground();           // 背景画像の読み込み
+    void ReleaseBackground();        // 背景画像の解放
 	// 砲台をセットするセッター
 	void SetTurret(Turret* t) { turret = t; }
 
@@ -96,6 +101,10 @@ public:
 	// 残り制限時間を取得するゲッター
 	double GetLimitTime() const { return limitTime; }
 
+    void BackGround_Show() {
+        if (bgHandle != -1) DrawExtendGraph(0, 0, Window::GetSize().x, Window::GetSize().y, bgHandle, FALSE);
+    }
+  
 	// 最大制限時間を取得するゲッター
 	double GetMaxLimitTime() const { return maxLimitTime; }
 

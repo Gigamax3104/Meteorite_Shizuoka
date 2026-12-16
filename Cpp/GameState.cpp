@@ -8,12 +8,6 @@
 #include	"../Iwasaki/Collision/Collision.h"
 #include	"../Iwasaki/Window.h"
 
-//#include	"../Matsunaga/Debug/Debug.h"
-
-
-
-
-
 using namespace std;
 
 void GameState::Enter() {
@@ -35,7 +29,7 @@ void GameState::Enter() {
 		});
 	m_turret.InitTurretPosition(Window::GetSize() / 2); //砲台の位置の初期化
 
-	m_earth.Initialize(Vector2(Window::GetSize() / 2), 50.0, 8); //地球の初期化
+	m_earth.Initialize(Window::GetSize() / 2, 50.0, 8); //地球の初期化
 	m_hp.Init(Vector2(m_earth.GetPos().x, m_earth.GetPos().y - 80), Vector2(0.3, 0.3)); //地球のHPのUIの初期化
 
 	m_turret.InitTurretGraphicHandle();
@@ -54,9 +48,14 @@ StateBase* GameState::Loop() {
 	}
 
 	m_system.Update(); //システムの更新
-	if (m_system.IsTimeUp()) return new ResultState(true); //この時に制限時間が0秒になったらクリアとなる
+	if (m_system.IsTimeUp()) {
+		int scene = 0;
+		scene = MakeGraph(Window::GetSize().x, Window::GetSize().y);
+		GetDrawScreenGraph(0, 0, Window::GetSize().x, Window::GetSize().y, scene);
+		return new ResultState(true, scene); //この時に制限時間が0秒になったらクリアとなる
+	}
 
-	m_time.Update((300.0 - m_system.GetLimitTime()) / 300.0); //時間のUIの更新
+	m_time.Update((15.0 - m_system.GetLimitTime()) / 15.0); //時間のUIの更新
 
 	m_earth.Update(); //地球の更新
 	m_hp.Update(double(m_earth.GetHp()) / 8.0); //地球のHPのUIの更新
@@ -154,22 +153,15 @@ StateBase* GameState::Loop() {
 			}
 		}
 
-		if (!isCollision)
-		{
-			//画面外の弾の消滅
-			ammo->AmmoAreaDestroy();
-			if (!ammo->Flag()) { ammo = ammos.erase(ammo); continue; }
+		if (!isCollision) ammo++;
 
-			ammo++;
-		}
 	}
 	
 	//隕石を破壊した時のエフェクトの描画
 	MeteoriteEffect::UpdateParticles();
 	MeteoriteEffect::DrawParticles();
 
-	if (m_turret.GiveInput().GetKeyDown(KEY_INPUT_RETURN)) return new ResultState(false);
-	else if (m_turret.GiveInput().GetKeyDown(KEY_INPUT_ESCAPE)) exit(EXIT_FAILURE);
+	if (m_turret.GiveInput().GetKeyDown(KEY_INPUT_ESCAPE)) exit(EXIT_FAILURE);
 
 	return this;
 }
