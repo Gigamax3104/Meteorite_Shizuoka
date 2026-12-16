@@ -22,11 +22,19 @@ void Meteorite::DeleteBaseModel()
 	}
 }
 
-Meteorite::Meteorite(Vector2 pos, double speed, int radius, Vector2 earthPosition)
+Meteorite::Meteorite(double angle, int radius, SpeedType type, int hp, Vector2 earthPosition)
 {
-	position = pos;
-	this->speed = speed;
+	this->angleFromEarth = angle;
 	this->radius = radius;
+	this->type = type;
+	this->hp = hp;
+	maxHp = hp;
+	speed = (type * 1.5) * 5;
+
+	double angleRadian = angleFromEarth * (DX_PI / 180.0);
+	position.x = earthPosition.x + std::cos(angleRadian) * 700;
+	position.y = earthPosition.y + std::sin(angleRadian) * 700;
+
 	Vector2 distance = earthPosition - position;
 	direction = distance.Normalized();
 
@@ -48,10 +56,10 @@ Meteorite::Meteorite(Vector2 pos, double speed, int radius, Vector2 earthPositio
 
 		double offset = -90.0f;
 
-		angle.z = atan2f(dx, dy) + (offset * (DX_PI / 180.0f));
+		rotation.z = atan2f(dx, dy) + (offset * (DX_PI / 180.0f));
 
 		// モデルの回転を設定
-		MV1SetRotationXYZ(modelHandle, VGet(0.0f, 0.0f, angle.z));
+		MV1SetRotationXYZ(modelHandle, VGet(0.0f, 0.0f, rotation.z));
 	}
 }
 
@@ -74,14 +82,14 @@ void Meteorite::Update()
 
 	// 回転速度
 	double spinSpeed = 90 * DX_PI / 180.0f;
-	angle.x += spinSpeed * Time::delta_time;
+	rotation.x += spinSpeed * Time::delta_time;
 
 	// 2πを超えたら戻す
-	if (angle.x > DX_TWO_PI)
+	if (rotation.x > DX_TWO_PI)
 	{
-		angle.x -= DX_TWO_PI;
+		rotation.x -= DX_TWO_PI;
 	}
-	MV1SetRotationXYZ(modelHandle, VGet(angle.x, 0.0f, angle.z));
+	MV1SetRotationXYZ(modelHandle, VGet(rotation.x, 0.0f, rotation.z));
 }
 
 void Meteorite::Draw()
@@ -113,7 +121,7 @@ void Meteorite::Draw()
 		SetUseLighting(TRUE);
 
 		// 画面左上にデバッグ情報を表示
-		DrawFormatString(10, 10, GetColor(255, 255, 255), "MeshNum: %d / Pos: %.1f, %.1f, %.1f", meshNum, drawPos3D.x, drawPos3D.y, drawPos3D.z);
+		//DrawFormatString(10, 10, GetColor(255, 255, 255), "MeshNum: %d / Pos: %.1f, %.1f, %.1f", meshNum, drawPos3D.x, drawPos3D.y, drawPos3D.z);
 	}
 }
 
@@ -125,5 +133,5 @@ int Meteorite::GetDamage() const
 void Meteorite::Destroy()
 {
 	Vector3 drawPos3D = Convert2DTo3DSimple(position);
-	MeteoriteEffect::SpawnMeteoriteExplosion(drawPos3D);
+	MeteoriteEffect::SpawnMeteoriteExplosion(drawPos3D, type);
 }
