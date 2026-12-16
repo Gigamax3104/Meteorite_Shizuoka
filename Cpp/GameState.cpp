@@ -18,15 +18,10 @@ using namespace std;
 
 void GameState::Enter() {
 	m_system.Init(); //システムの初期化
-
-
-
-	/////////////////////////////////////////////
-
+	m_time.Init(Vector2(Window::GetSize().x / 2, 100), Vector2(1.5, 0.8)); //時間のUIの初期化
 
 	m_hps.clear();
 	m_hps.reserve(64);
-
 
 	m_system.SetOnStageChanged([this](size_t meteorCount) {
 		const size_t oldSize = m_hps.size();
@@ -38,20 +33,6 @@ void GameState::Enter() {
 			m_hps[i].Init(Vector2(p.x, p.y - currentMeteors[i]->Radius() * 2), Vector2(0.2, 0.2));
 		}
 		});
-	
-
-	/////////////////////////////////////////////////////////////
-	
-	m_time.Init(Vector2(Window::GetSize().x / 2, 100), Vector2(1.5, 0.8)); //時間のUIの初期化
-
-	//隕石のHPのUIの数を確保
-	m_hps.resize(m_system.GetMeteorite().size());
-	for (int i = 0; i < m_hps.size(); i++) {
-		//隕石の位置を取得し、上にHPを表示するよう初期化
-		Vector2 p = m_system.GetMeteorite()[i]->Position();
-		m_hps[i].Init(Vector2(p.x, p.y - m_system.GetMeteorite()[i]->Radius() * 2), Vector2(0.2, 0.2));
-	}
-  
 	m_turret.InitTurretPosition(Window::GetSize() / 2); //砲台の位置の初期化
 
 	m_earth.Initialize(Vector2(Window::GetSize() / 2), 50.0, 8); //地球の初期化
@@ -63,8 +44,14 @@ void GameState::Enter() {
 StateBase* GameState::Loop() {
 	Time::Update(); //プレイ中の時間の更新
 
-	
+	//この時点で地球のHPが0であればゲームオーバーとなる
+	if (m_earth.GetHp() <= 0) {
+		m_earth.Update();
 
+		if (m_earth.IsDestroyed()) return new ResultState(false);
+
+		return this;
+	}
 
 	m_system.Update(); //システムの更新
 	if (m_system.IsTimeUp()) return new ResultState(true); //この時に制限時間が0秒になったらクリアとなる
@@ -78,22 +65,19 @@ StateBase* GameState::Loop() {
 
 	for (auto meteoriteIt = meteorites.begin(); meteoriteIt != meteorites.end(); ) {
 		//地球と隕石の当たり判定
-		if (Collision::CircleAndCircle(m_earth.GetPos(), m_earth.GetSize(), (*meteoriteIt)->Position(), (*meteoriteIt)->Radius())) {
+		if (Collision::CircleAndCircle(m_earth.GetPos(), m_earth.GetBarrierRadius(), (*meteoriteIt)->Position(), (*meteoriteIt)->Radius())) {
 			//隕石の数を減らすため、HPの位置を一時的に移動
 			size_t index = size_t(std::distance(meteorites.begin(), meteoriteIt));
 			for (int i = index; i < m_hps.size() - 1; i++) m_hps[i].Set(m_hps[i + 1].GetPos());
 
 			//地球に隕石が与えるダメージ分くらう
-			m_earth.OnHit((*meteoriteIt)->GetDamage());
+			m_earth.OnHit((*meteoriteIt)->GetDamage(), (*meteoriteIt)->Position());
 
 			//隕石の消滅
 			meteoriteIt = meteorites.erase(meteoriteIt);
 
 			//隕石のHPの数を減らす
 			m_hps.resize(meteorites.size());
-
-			//この時点で地球のHPが0であればゲームオーバーとなる
-			if (m_earth.IsDestroyed()) return new ResultState(false);
 		}
 		else
 		{

@@ -48,7 +48,7 @@ namespace {
 		spawnPos.x = CENTER_X + std::cos(radian) * info.distance;
 		spawnPos.y = CENTER_Y + std::sin(radian) * info.distance;
 		const Vector2 centerPos(CENTER_X, CENTER_Y);
-		return std::make_unique<Meteorite>(spawnPos, info.speed, info.radius, centerPos);
+		return std::make_unique<Meteorite>(spawnPos.x, info.radius, Meteorite::SpeedType::Normal, 1, centerPos);
 	}
 }
 
@@ -292,7 +292,7 @@ void System::CreateDefaultMeteors() {
 			debugInitPos0 = spawnPos;
 		}
 
-		meteors.push_back(std::make_unique<Meteorite>(spawnPos, fixedSpeed, meteorRadius, centerPos));
+		meteors.push_back(std::make_unique<Meteorite>(degree, meteorRadius, Meteorite::SpeedType::Normal, 1, centerPos));
 	}
 }
 
