@@ -1,7 +1,6 @@
-﻿#include "Turret.h"
-#include "Ammo.h"
+﻿#include "../header/Turret.h"
 #include "Dxlib.h"
-#include "../../Iwasaki/Time/Time.h"
+#include "../../../Iwasaki/Time/Time.h"
 
 #include <cmath>
 
@@ -15,14 +14,14 @@ Turret::Turret() :
 	position_(0.0, 0.0), center_position_(0.0, 0.0), move_radius_(100.0), move_clockwise_(false),
 	move_counter_clockwise_(false), degree_(0), speed_(1.0), input_shoot_(false), is_turret_broken_(false), turret_broken_process_time_(0.0),
 	turret_repair_time_(3.0), turret_hit_radius_(10), turret_reloading_process_time_(0.0), turret_shoot_span_(0.7), is_turret_reloaded_(true),
-	turret_graphic_handle(0){}
+	turret_graphic_handle(0),is_turret_shoot_success(false){}
 
 ////////////////////////////////////////////////////////////////////
 void Turret::InitTurretPosition(const Vector2& window_pos) {
 	center_position_ = Vector2(window_pos);
 	position_ = Vector2(center_position_.x, center_position_.y - move_radius_); //タレットの初期座標設定
-
-	degree_ = 90;
+	move_radius_ = 100.0;//地球とタレットの距離の決定する
+	degree_ = 90;//回転角度を設定する、最初の時は、上に位置して欲しいため90度(度数法)を設定する
 }
 
 //プレイヤーのインプットを受け取る
@@ -113,9 +112,9 @@ void Turret::InputTurretShoot() {
 	if (m_input.GetKeyDown(KEY_INPUT_SPACE) == 1 && is_turret_broken_ == false && is_turret_reloaded_ == true) {
 		is_turret_reloaded_ = false;
 		Ammo ammo(position_, degree_);
-		//2026/11/29追加分
 		ammo.InitAmmoGraphicHandle();
 		ammoes_.push_back(ammo);
+		is_turret_shoot_success = true;
 	}
 }
 
@@ -182,7 +181,6 @@ void Turret::TurretReloadProcessTime() {
 	}
 }
 
-//以下2026/11/28追加分
 void Turret::InitTurretGraphicHandle() {
 	turret_graphic_handle = LoadGraph("Turret.png");
 }
@@ -190,4 +188,11 @@ void Turret::InitTurretGraphicHandle() {
 void Turret::RenderTurret() {
 	DrawRotaGraph(position_.x, position_.y, 0.8, ( - degree_  + 90)/ 180 * 3.141592, turret_graphic_handle, TRUE, FALSE);
 }
-//以上2026/11/28追加分
+
+bool Turret::GetTurretShootSuccess() {
+	return is_turret_shoot_success;
+}
+
+void Turret::SetTurretShootSuccessFlagDown() {
+	is_turret_shoot_success = false;
+}

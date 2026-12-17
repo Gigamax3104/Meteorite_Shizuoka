@@ -1,7 +1,7 @@
-﻿#include "Ammo.h"
-#include "Turret.h"
-#include	"../../Iwasaki/Time/Time.h"
-#include	"../../Iwasaki/Window.h"
+﻿#include "../header/Ammo.h"
+#include "../header/Turret.h"
+#include	"../../../Iwasaki/Time/Time.h"
+#include	"../../../Iwasaki/Window.h"
 #include <cmath>
 #include "Dxlib.h"
 //クラス名、関数名はアッパーキャメルケース、変数名はローワースネークケース、ただし、グローバル変数はアッパースネークケース

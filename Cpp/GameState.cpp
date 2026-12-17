@@ -29,7 +29,8 @@ void GameState::Enter() {
 	m_earth.Initialize(Vector2(Window::GetSize() / 2), 50.0, 8); //地球の初期化
 	m_hp.Init(Vector2(m_earth.GetPos().x, m_earth.GetPos().y - 80), Vector2(0.3, 0.3)); //地球のHPのUIの初期化
 
-	m_turret.InitTurretGraphicHandle();
+	m_turret.InitTurretGraphicHandle();//タレットの画像読み込み
+	m_tutorial.LoadSupportUI();//プレイヤーの移動方向を示すUIの画像読み込み
 }
 
 StateBase* GameState::Loop() {
@@ -44,6 +45,9 @@ StateBase* GameState::Loop() {
 	m_hp.Update(double(m_earth.GetHp()) / 8.0); //地球のHPのUIの更新
 
 	std::vector<std::unique_ptr<Meteorite>>& meteorites = m_system.GetMeteorite(); //隕石の取得
+
+	m_tutorial.TutorialManager(m_turret);//チュートリアルのマネージャー
+	m_tutorial.SetSupportUIPosition(m_turret.GiveTurretPosition(),m_turret.GiveTurretDegree());//プレイヤーの移動方向を示すUIの位置を決定する
 
 	for (auto meteoriteIt = meteorites.begin(); meteoriteIt != meteorites.end(); ) {
 		//地球と隕石の当たり判定
@@ -147,6 +151,8 @@ StateBase* GameState::Loop() {
 	//隕石を破壊した時のエフェクトの描画
 	MeteoriteEffect::UpdateParticles();
 	MeteoriteEffect::DrawParticles();
+
+	m_tutorial.DrawUIMoveSupport(m_turret.GiveTurretDegree(),m_turret.GiveTurretPosition());//プレイヤーの移動方向を示すUIを描画する
 
 	if (m_turret.GiveInput().GetKeyDown(KEY_INPUT_RETURN)) return new ResultState(false);
 	else if (m_turret.GiveInput().GetKeyDown(KEY_INPUT_ESCAPE)) exit(EXIT_FAILURE);

@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include	<vector>
-#include	"../../Matsunaga/Input/Input.h"
+#include	"../../../Matsunaga/Input/Input.h"
 #include	"Ammo.h"
-#include	"../../Matsunaga/Vector/Vector.h"
+#include	"../../../Matsunaga/Vector/Vector.h"
 
 //クラス名、関数名はアッパーキャメルケース、変数名はローワースネークケース、ただし、グローバル変数はアッパースネークケース
 //プレイヤーに関するクラス宣言
@@ -47,10 +47,10 @@ private:
 	//タレットが装填済みかを管理する変数、発射検知も兼ねる
 	bool is_turret_reloaded_;
 
-	//以下2026/11/28追加分
 	//タレット画像はItou\ContentCreation2026_10_19\Turret.pngとなるように配置すること
 	int turret_graphic_handle;
-	//以上2026/11/28追加分
+
+	bool is_turret_shoot_success;
 public:
 	//コンストラクタ
 	Turret();
@@ -69,12 +69,10 @@ public:
 	//プレイヤーの偏角を渡す
 	double GiveTurretDegree();
 
-	//ここから追加・変更部分
 	const Ammo& GiveAmmo(int ID) { return ammoes_[ID]; } /*弾を取得する*/
 	std::vector<Ammo>& GiveAmmo() { return ammoes_; } /*弾全体を取得する*/
 
 	Input GiveInput() { return m_input; } /*入力処理を取得する*/
-	//ここまで
 
 	//プレイヤーの発射入力を検知する
 	void InputTurretShoot();
@@ -89,10 +87,10 @@ public:
 	//タレットが再装填を開始してからの経過時間を計算する関数
 	void TurretReloadProcessTime();
 
-	//以下2026/11/28追加分
 	//タレット画像はslnxがあるフォルダと同じ階層に配置すること
 	//InitTurretGraphicHandleは初期化のときに呼ぶこと
 	void InitTurretGraphicHandle();
 	void RenderTurret();
-	//以上2026/11/28追加分
+	bool GetTurretShootSuccess();//タレットの射撃成功を取得するゲッター
+	void SetTurretShootSuccessFlagDown();//タレットの射撃成功フラグを下ろすセッター
 };
