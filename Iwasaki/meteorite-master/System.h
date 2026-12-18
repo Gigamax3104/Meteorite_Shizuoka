@@ -90,8 +90,6 @@ public:
 	// 隕石全体を取得するゲッター
 	std::vector<std::unique_ptr<Meteorite>>& GetMeteorite() { return meteors; }
 
-    void LoadBackground();           // 背景画像の読み込み
-    void ReleaseBackground();        // 背景画像の解放
 	// 砲台をセットするセッター
 	void SetTurret(Turret* t) { turret = t; }
 

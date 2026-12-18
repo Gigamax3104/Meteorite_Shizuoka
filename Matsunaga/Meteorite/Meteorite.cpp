@@ -29,7 +29,7 @@ Meteorite::Meteorite(double angle, int radius, SpeedType type, int hp, Vector2 e
 	this->type = type;
 	this->hp = hp;
 	maxHp = hp;
-	speed = (type * 1.5) * 5;
+	speed = (type * 1.5) * 30;
 
 	double angleRadian = angleFromEarth * (DX_PI / 180.0);
 	position.x = earthPosition.x + std::cos(angleRadian) * 700;

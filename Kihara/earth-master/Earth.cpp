@@ -242,8 +242,10 @@ void Earth::DrawGlowingEarth() {
 // ========================================
 void Earth::DrawBarrier() {
 
-    int x = I(float(m_pos.x));
-    int y = I(float(m_pos.y));
+    VECTOR screenPos = ConvWorldPosToScreenPos(VGet(float(m_pos.x), float(m_pos.y), 0.0));
+    
+    int x = I(screenPos.x);
+    int y = I(screenPos.y);
 
     int radius = I(float(m_size) + m_barrierOffset);
 
