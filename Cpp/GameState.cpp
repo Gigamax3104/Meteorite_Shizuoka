@@ -14,9 +14,10 @@ void GameState::Enter() {
 	m_system.Init(); //システムの初期化
 	m_time.Init(Vector2(Window::GetSize().x / 2, 100), Vector2(1.5, 0.8)); //時間のUIの初期化
 
-	m_hps.clear();
-	m_hps.reserve(64);
+	m_hps.clear(); //隕石のHPを一旦削除
+	m_hps.reserve(64); 
 
+	//隕石の数によるHPの個数制限と初期化
 	m_system.SetOnStageChanged([this](size_t meteorCount) {
 		const size_t oldSize = m_hps.size();
 		m_hps.resize(meteorCount);
@@ -26,7 +27,7 @@ void GameState::Enter() {
 			Vector2 p = currentMeteors[i]->Position();
 			m_hps[i].Init(Vector2(p.x, p.y - currentMeteors[i]->Radius() * 2), Vector2(0.2, 0.2));
 		}
-		});
+	});
 	m_turret.InitTurretPosition(Window::GetSize() / 2); //砲台の位置の初期化
 
 	m_earth.Initialize(Window::GetSize() / 2, 50.0, 8); //地球の初期化
@@ -36,26 +37,33 @@ void GameState::Enter() {
 }
 
 StateBase* GameState::Loop() {
-	Time::Update(); //プレイ中の時間の更新
-
 	//この時点で地球のHPが0であればゲームオーバーとなる
 	if (m_earth.GetHp() <= 0) {
-		m_earth.Update();
+		m_system.BackGround_Show(); //背景描画
 
-		if (m_earth.IsDestroyed()) return new ResultState(false);
+		m_earth.Update(); //地球(破壊)の更新
+
+		if (m_earth.IsDestroyed()) {
+			int screen = MakeGraph(Window::GetSize().x, Window::GetSize().y); //リザルト画面で背景描画するための画面作成
+			GetDrawScreenGraph(0, 0, Window::GetSize().x, Window::GetSize().y, screen); //↑を実際にコピー
+			DrawBox(0, 0, Window::GetSize().x, Window::GetSize().y, 0x000000, TRUE); //フェードインするための疑似的な黒い画面
+			return new ResultState(false, screen, 0.4);
+		}
 
 		return this;
 	}
 
 	m_system.Update(); //システムの更新
+
+	//この時に制限時間が0秒になったらクリアとなる
 	if (m_system.IsTimeUp()) {
 		int scene = 0;
 		scene = MakeGraph(Window::GetSize().x, Window::GetSize().y);
 		GetDrawScreenGraph(0, 0, Window::GetSize().x, Window::GetSize().y, scene);
-		return new ResultState(true, scene); //この時に制限時間が0秒になったらクリアとなる
+		return new ResultState(true, scene, 3);
 	}
 
-	m_time.Update((15.0 - m_system.GetLimitTime()) / 15.0); //時間のUIの更新
+	m_time.Update((m_system.GetMaxLimitTime() - m_system.GetLimitTime()) / m_system.GetMaxLimitTime()); //時間のUIの更新
 
 	m_earth.Update(); //地球の更新
 	m_hp.Update(double(m_earth.GetHp()) / 8.0); //地球のHPのUIの更新
@@ -123,10 +131,9 @@ StateBase* GameState::Loop() {
 			//弾と隕石の当たり判定
 			if (Collision::CircleAndCircle((ammo)->Position(), (ammo)->Radius(), (*meteoriteIt)->Position(), (*meteoriteIt)->Radius()))
 			{
-				if ((*meteoriteIt)->GetHp() > 0) {
+				(*meteoriteIt)->TakeDamage();
 
-				}
-				else {
+				if ((*meteoriteIt)->GetHp() == 0) {
 					//隕石の数を減らすため、HPの位置を一時的に移動
 					size_t index = size_t(std::distance(meteorites.begin(), meteoriteIt));
 					for (int i = index; i < m_hps.size() - 1; i++) m_hps[i].Set(m_hps[i + 1].GetPos());
@@ -160,8 +167,6 @@ StateBase* GameState::Loop() {
 	//隕石を破壊した時のエフェクトの描画
 	MeteoriteEffect::UpdateParticles();
 	MeteoriteEffect::DrawParticles();
-
-	if (m_turret.GiveInput().GetKeyDown(KEY_INPUT_ESCAPE)) exit(EXIT_FAILURE);
 
 	return this;
 }

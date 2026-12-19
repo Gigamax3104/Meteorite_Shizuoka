@@ -1,7 +1,6 @@
-﻿#include "Turret.h"
-#include "Ammo.h"
+﻿#include "../header/Turret.h"
 #include "Dxlib.h"
-#include "../../Iwasaki/Time/Time.h"
+#include "../../../Iwasaki/Time/Time.h"
 
 #include <cmath>
 

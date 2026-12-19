@@ -2,6 +2,8 @@
 #include	"StateBase.h"
 #include	"GraphicData.h"
 
+#include	"../Iwasaki/meteorite-master/System.h"
+
 class ChoiceStageState : public StateBase{
 public:
 	ChoiceStageState(int title_screen = NULL);
@@ -20,4 +22,6 @@ private:
 	Vector2 m_image_pos[STAGE::STAGE_SIZE]{};
 
 	Image m_image[STAGE_SIZE];
+
+	System m_system;
 };

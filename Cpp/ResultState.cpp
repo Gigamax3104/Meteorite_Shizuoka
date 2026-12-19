@@ -4,22 +4,8 @@
 
 #include	"../Iwasaki/Collision/Collision.h"
 
-void ResultState::Enter() {
-	m_image[RESULT::WIN_BACKGROUND].SetImage("../Image/GameClear.png");
-	m_image_pos[RESULT::WIN_BACKGROUND] = Window::GetSize() / 2;
-
-	m_image[RESULT::LOSE_BACKGROUND].SetImage("../Image/GameOver.png");
-	m_image_pos[RESULT::LOSE_BACKGROUND] = Window::GetSize() / 2;
-
-	m_image[RESULT::CHOICESTAGE].SetImage("../Image/ChoiceStage.png");
-	m_image[RESULT::RETRY].SetImage("../Image/Retry.png");
-	m_image[RESULT::NEXTSTAGE].SetImage("../Image/NextStage.png");
-}
-
-StateBase* ResultState::Loop() {
-	m_player.Update();
-
-	DrawGraph(0, 0, m_screen, FALSE);
+StateBase* ResultState::Draw() {
+	if(m_alpha != 255) DrawGraph(0, 0, m_screen, FALSE);
 
 	if (m_resultFlag) {
 		m_image[RESULT::WIN_BACKGROUND].ExDraw_Scale(m_image_pos[RESULT::WIN_BACKGROUND], m_image_scale[RESULT::WIN_BACKGROUND]);
@@ -82,9 +68,35 @@ StateBase* ResultState::Loop() {
 
 			if (((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)) return new GameState;
 		}
+
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, m_alpha);
+		DrawBox(0, 0, Window::GetSize().x, Window::GetSize().y, 0x000000, TRUE);
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+		if (m_alpha > 0) {
+			m_alpha -= 255 / m_alpha_speed * Time::delta_time;
+			if (m_alpha < 0) m_alpha = 0;
+		}
 	}
 
 	return this;
+}
+
+void ResultState::Enter() {
+	m_image[RESULT::WIN_BACKGROUND].SetImage("../Image/GameClear.png");
+	m_image_pos[RESULT::WIN_BACKGROUND] = Window::GetSize() / 2;
+
+	m_image[RESULT::LOSE_BACKGROUND].SetImage("../Image/GameOver.png");
+	m_image_pos[RESULT::LOSE_BACKGROUND] = Window::GetSize() / 2;
+
+	m_image[RESULT::CHOICESTAGE].SetImage("../Image/ChoiceStage.png");
+	m_image[RESULT::RETRY].SetImage("../Image/Retry.png");
+	m_image[RESULT::NEXTSTAGE].SetImage("../Image/NextStage.png");
+}
+
+StateBase* ResultState::Loop() {
+	m_player.Update();
+
+	return Draw();
 }
 
 void ResultState::Exit() {

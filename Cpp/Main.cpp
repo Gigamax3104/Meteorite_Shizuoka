@@ -7,7 +7,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	Window::Init(Vector2(1024, 720));
 
 	SetGraphMode(Window::GetSize().x, Window::GetSize().y, Window::GetColorBitDepth());
-	SetBackgroundColor(0, 0, 190);
 	ChangeWindowMode(TRUE);
 
 	if (DxLib_Init() == -1) return -1;
@@ -17,6 +16,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		state->Enter();
 
 		while (1) {
+			Time::Update();
+
 			ClearDrawScreen();
 
 			StateBase* next = state->Loop();
@@ -31,7 +32,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 			ScreenFlip();
 			WaitTimer(16);
-			if (CheckHitKey(KEY_INPUT_0) == 1) break;
+			if (CheckHitKey(KEY_INPUT_ESCAPE) == 1) break;
 			if (ProcessMessage() == -1) break;
 		}
 	}
