@@ -6,15 +6,15 @@ class Meteorite
 
 	
 public:
-	enum SpeedType
+	enum Type
 	{
-		Slow = 1,
+		Hard = 1,
 		Normal,
 		Fast
 	};
 
 
-	Meteorite(double angle, int radius, SpeedType type, int hp, Vector2 earthPosition);
+	Meteorite(double angle, int radius, Type type, int hp, Vector2 earthPosition);
 	~Meteorite();
 	void Update();
 	void Draw();
@@ -45,7 +45,7 @@ private:
 	Vector3 rotation;
 	Vector2 direction;
 	double angleFromEarth;
-	SpeedType type;
+	Type type;
 	double speed;
 	int radius;
 	int attackDamage = 1;
