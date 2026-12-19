@@ -1,7 +1,7 @@
 ﻿#pragma once
-#include "../../Matsunaga/Vector/Vector.h"
+#include "../../../Matsunaga/Vector/Vector.h"
 
-#include	"../../Iwasaki/Window.h"
+#include	"../../../Iwasaki/Window.h"
 //クラス名、関数名はアッパーキャメルケース、変数名はローワースネークケース、ただし、グローバル変数はアッパースネークケース
 
 //弾に関するクラス宣言
@@ -14,7 +14,6 @@ private:
 	double summon_span_;
 	double radius_;
 	int last_summon_ammo_id_;
-	//2026/11/30追加分
 	int ammo_graphic_handle;
 public:
 	Ammo();
@@ -40,9 +39,6 @@ public:
 
 	void AmmoAreaDestroy();
 
-	//以下2026/11/29追加分
 	void InitAmmoGraphicHandle();
 	void RenderAmmo();
-	//以上2026/11/29追加分
 };
-
