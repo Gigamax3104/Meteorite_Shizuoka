@@ -14,7 +14,8 @@ Turret::Turret() :
 	position_(0.0, 0.0), center_position_(0.0, 0.0), move_radius_(100.0), move_clockwise_(false),
 	move_counter_clockwise_(false), degree_(0), speed_(1.0), input_shoot_(false), is_turret_broken_(false), turret_broken_process_time_(0.0),
 	turret_repair_time_(3.0), turret_hit_radius_(10), turret_reloading_process_time_(0.0), turret_shoot_span_(0.7), is_turret_reloaded_(true),
-	turret_graphic_handle(0),is_turret_shoot_success(false){}
+	turret_graphic_handle(0)
+{}
 
 ////////////////////////////////////////////////////////////////////
 void Turret::InitTurretPosition(const Vector2& window_pos) {
@@ -107,14 +108,14 @@ double Turret::GiveTurretDegree() {
 	return degree_;
 }
 
-void Turret::InputTurretShoot() {
+void Turret::InputTurretShoot(Tutorial* ptr_class_tutorial) {
 	//プレイヤーの発射入力を検知する
 	if (m_input.GetKeyDown(KEY_INPUT_SPACE) == 1 && is_turret_broken_ == false && is_turret_reloaded_ == true) {
 		is_turret_reloaded_ = false;
 		Ammo ammo(position_, degree_);
 		ammo.InitAmmoGraphicHandle();
 		ammoes_.push_back(ammo);
-		is_turret_shoot_success = true;
+		ptr_class_tutorial->SetShootSuccessNum();
 	}
 }
 
@@ -187,12 +188,4 @@ void Turret::InitTurretGraphicHandle() {
 
 void Turret::RenderTurret() {
 	DrawRotaGraph(position_.x, position_.y, 0.8, ( - degree_  + 90)/ 180 * 3.141592, turret_graphic_handle, TRUE, FALSE);
-}
-
-bool Turret::GetTurretShootSuccess() {
-	return is_turret_shoot_success;
-}
-
-void Turret::SetTurretShootSuccessFlagDown() {
-	is_turret_shoot_success = false;
 }

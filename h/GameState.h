@@ -28,4 +28,5 @@ private:
 	TimeBar m_time;
 
 	Tutorial m_tutorial;//チュートリアル
+	Tutorial* m_ptr_class_tutorial = &m_tutorial;//チュートリアルクラスのポインタ
 };

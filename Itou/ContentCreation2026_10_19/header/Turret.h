@@ -3,6 +3,7 @@
 #include	"../../../Matsunaga/Input/Input.h"
 #include	"Ammo.h"
 #include	"../../../Matsunaga/Vector/Vector.h"
+#include    "Tutorial.h"
 
 //クラス名、関数名はアッパーキャメルケース、変数名はローワースネークケース、ただし、グローバル変数はアッパースネークケース
 //プレイヤーに関するクラス宣言
@@ -49,8 +50,6 @@ private:
 
 	//タレット画像はItou\ContentCreation2026_10_19\Turret.pngとなるように配置すること
 	int turret_graphic_handle;
-
-	bool is_turret_shoot_success;
 public:
 	//コンストラクタ
 	Turret();
@@ -75,7 +74,7 @@ public:
 	Input GiveInput() { return m_input; } /*入力処理を取得する*/
 
 	//プレイヤーの発射入力を検知する
-	void InputTurretShoot();
+	void InputTurretShoot(Tutorial* ptr_class_turorial);
 	//プレイヤーとプレイヤーの移動の中心を表示する
 	void RenderTurretAndTurretCenterPoint();
 	//タレットが被弾したときに呼ぶ関数、タレットを発射不能にする
@@ -91,6 +90,4 @@ public:
 	//InitTurretGraphicHandleは初期化のときに呼ぶこと
 	void InitTurretGraphicHandle();
 	void RenderTurret();
-	bool GetTurretShootSuccess();//タレットの射撃成功を取得するゲッター
-	void SetTurretShootSuccessFlagDown();//タレットの射撃成功フラグを下ろすセッター
 };
