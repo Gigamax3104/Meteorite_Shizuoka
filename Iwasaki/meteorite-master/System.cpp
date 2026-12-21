@@ -9,7 +9,7 @@
 #include <sstream>
 #include<algorithm>
 
-
+int System::currentStage;
 
 
 namespace {
@@ -50,7 +50,7 @@ namespace {
 		spawnPos.x = CENTER_X + std::cos(radian) * info.distance;
 		spawnPos.y = CENTER_Y + std::sin(radian) * info.distance;
 		const Vector2 centerPos(CENTER_X, CENTER_Y);
-		return std::make_unique<Meteorite>(spawnPos.x, info.radius, Meteorite::SpeedType::Slow, 2, centerPos);
+		return std::make_unique<Meteorite>(spawnPos.x, info.radius, Meteorite::Type::Normal, centerPos);
 	}
 }
 
@@ -64,7 +64,6 @@ System::System() {
 	hasInitialized = false;
 	bgHandle = -1;
 	currentBgFileName.clear();
-	currentStage = 1;
 	prevKeyL = false;
 	pendingStage2 = false;
 	onStageChanged = nullptr;
@@ -294,7 +293,7 @@ void System::CreateDefaultMeteors() {
 			debugInitPos0 = spawnPos;
 		}
 
-		meteors.push_back(std::make_unique<Meteorite>(degree, meteorRadius, Meteorite::SpeedType::Slow, 1, centerPos));
+		meteors.push_back(std::make_unique<Meteorite>(degree, meteorRadius, Meteorite::Type::Normal, centerPos));
 	}
 }
 
@@ -443,7 +442,7 @@ void System::Init() {
 	hasInitialized = true;
 	prevKeyL = false;
 	pendingStage2 = false;
-	ApplyStageConfig(1, "stage1.txt", "Starry-sky-in-space3.jpg", 300.0, true);
+	ApplyStageConfig(currentStage, "stage" + std::to_string(currentStage) + ".txt", "Starry-sky-in-space3.jpg", 15.0, true);
 }
 
 void System::LoadStage() {
@@ -452,7 +451,7 @@ void System::LoadStage() {
 	hasInitialized = true;
 	prevKeyL = false;
 	pendingStage2 = false;
-	ApplyStageConfig(1, "stage1.txt", "Starry-sky-in-space3.jpg", 60.0, true);
+	ApplyStageConfig(currentStage, "stage" + std::to_string(currentStage) + ".txt", "Starry-sky-in-space3.jpg", 60.0, true);
 }
 
 void System::Update() {
@@ -462,7 +461,7 @@ void System::Update() {
 		hasInitialized = true;
 		currentStage = 1;
 		pendingStage2 = false;
-		ApplyStageConfig(1, "stage1.txt", "Starry-sky-in-space3.jpg", 60.0, true);
+		ApplyStageConfig(currentStage, "stage" + std::to_string(currentStage) + ".txt", "Starry-sky-in-space3.jpg", 60.0, true);
 	}
 
 	// --- Lキー押下は即座に配列を入れ替えず予約だけ立てる ---

@@ -4,6 +4,7 @@
 #include	"Ammo.h"
 #include	"../../../Matsunaga/Vector/Vector.h"
 
+#include    "Tutorial.h"
 //クラス名、関数名はアッパーキャメルケース、変数名はローワースネークケース、ただし、グローバル変数はアッパースネークケース
 //プレイヤーに関するクラス宣言
 
@@ -47,7 +48,7 @@ private:
 	//タレットが装填済みかを管理する変数、発射検知も兼ねる
 	bool is_turret_reloaded_;
 
-	bool is_turret_shoot_success;
+	bool is_turret_shoot_success = false;
 
 	//タレット画像はItou\ContentCreation2026_10_19\Turret.pngとなるように配置すること
 	int turret_graphic_handle;
@@ -55,7 +56,7 @@ public:
 	//コンストラクタ
 	Turret();
 	//砲台の初期座標設定
-	void InitTurretPosition(const Vector2& window_pos);
+	void InitTurretPosition(const Vector2& window_pos, double earth_radius = 100.0);
 	//プレイヤーのインプットを受け取る
 	void InputTurretPosition();
 	//プレイヤーの位置更新
@@ -77,7 +78,7 @@ public:
 	//ここまで
 
 	//プレイヤーの発射入力を検知する
-	void InputTurretShoot();
+	void InputTurretShoot(Tutorial* ptr_class_turorial);
 	//プレイヤーとプレイヤーの移動の中心を表示する
 	void RenderTurretAndTurretCenterPoint();
 	//タレットが被弾したときに呼ぶ関数、タレットを発射不能にする
@@ -94,6 +95,11 @@ public:
 	void InitTurretGraphicHandle();
 	void RenderTurret();
 
-	bool GetTurretShootSuccess() { return is_turret_shoot_success; }//タレットの射撃成功を取得するゲッター
+	bool GetTurretShootSuccess() {
+		if (is_turret_shoot_success) {
+			int a = 0;
+		}
+		return is_turret_shoot_success;
+	}//タレットの射撃成功を取得するゲッター
 	void SetTurretShootSuccessFlagDown() { is_turret_shoot_success = false; }//タレットの射撃成功フラグを下ろすセッター
 };

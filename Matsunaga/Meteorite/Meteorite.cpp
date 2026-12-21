@@ -1,5 +1,6 @@
-#include "DxLib.h"
+﻿#include "DxLib.h"
 #include "Meteorite.h"
+#include	"../SoundManager/SoundManager.h"
 #include "../../Iwasaki/Time/Time.h"
 #include "Effect/MeteoriteEffect.h"
 #include <vector>
@@ -27,7 +28,6 @@ Meteorite::Meteorite(double angle, int radius, Type type, Vector2 earthPosition,
 	this->angleFromEarth = angle;
 	this->radius = radius;
 	this->type = type;
-	maxHp = hp;
 	
 	if (hp == -1)
 	{
@@ -48,6 +48,8 @@ Meteorite::Meteorite(double angle, int radius, Type type, Vector2 earthPosition,
 		}
 	}
 
+	maxHp = this->hp;
+
 	double angleRadian = angleFromEarth * (DX_PI / 180.0);
 	position.x = earthPosition.x + std::cos(angleRadian) * 700;
 	position.y = earthPosition.y + std::sin(angleRadian) * 700;
@@ -55,13 +57,13 @@ Meteorite::Meteorite(double angle, int radius, Type type, Vector2 earthPosition,
 	Vector2 distance = earthPosition - position;
 	direction = distance.Normalized();
 
-	// まずモデルの読み込みと複製を行う
+	// 縺ｾ縺壹Δ繝・Ν縺ｮ隱ｭ縺ｿ霎ｼ縺ｿ縺ｨ隍・｣ｽ繧定｡後≧
 	if (baseModelHandle == -1)
 	{
 		LoadModel();
 	}
 
-	// 球体描画の色(デバッグ用)
+	// 逅・ｽ捺緒逕ｻ縺ｮ濶ｲ(繝・ヰ繝・げ逕ｨ)
 	switch (this->type)
 	{
 	case Hard:
@@ -79,7 +81,7 @@ Meteorite::Meteorite(double angle, int radius, Type type, Vector2 earthPosition,
 		double scale = radius * 0.01f;
 		MV1SetScale(modelHandle, VGet(scale, scale, scale));
 
-		// モデル複製後に回転を計算・適用する
+		// 繝｢繝・Ν隍・｣ｽ蠕後↓蝗櫁ｻ｢繧定ｨ育ｮ励・驕ｩ逕ｨ縺吶ｋ
 		double dx = earthPosition.x - position.x;
 		double dy = earthPosition.y - position.y;
 
@@ -87,14 +89,14 @@ Meteorite::Meteorite(double angle, int radius, Type type, Vector2 earthPosition,
 
 		rotation.z = atan2f(dx, dy) + (offset * (DX_PI / 180.0f));
 
-		// モデルの回転を設定
+		// 繝｢繝・Ν縺ｮ蝗櫁ｻ｢繧定ｨｭ螳・
 		MV1SetRotationXYZ(modelHandle, VGet(0.0f, 0.0f, rotation.z));
 	}
 }
 
 Meteorite::~Meteorite()
 {
-	// 複製した個体用モデルの解放
+	// 隍・｣ｽ縺励◆蛟倶ｽ鍋畑繝｢繝・Ν縺ｮ隗｣謾ｾ
 	if (modelHandle != -1)
 	{
 		MV1DeleteModel(modelHandle);
@@ -106,14 +108,14 @@ Meteorite::~Meteorite()
 
 void Meteorite::Update()
 {
-	//移動処理
+	//遘ｻ蜍募・逅・
 	position += direction * speed * Time::delta_time;
 
-	// 回転速度
+	// 蝗櫁ｻ｢騾溷ｺｦ
 	double spinSpeed = 90 * DX_PI / 180.0f;
 	rotation.x += spinSpeed * Time::delta_time;
 
-	// 2πを超えたら戻す
+	// 2ﾏ繧定ｶ・∴縺溘ｉ謌ｻ縺・
 	if (rotation.x > DX_TWO_PI)
 	{
 		rotation.x -= DX_TWO_PI;
@@ -129,19 +131,19 @@ void Meteorite::Draw()
 	{
 		DrawSphere3D(VGet(drawPos3D.x, drawPos3D.y, drawPos3D.z), radius, 16, sphereColor, GetColor(0, 0, 0), true);
 
-		// モデルのポリゴン数を取得（0なら空のデータ）
+		// 繝｢繝・Ν縺ｮ繝昴Μ繧ｴ繝ｳ謨ｰ繧貞叙蠕暦ｼ・縺ｪ繧臥ｩｺ縺ｮ繝・・繧ｿ・・
 		int meshNum = MV1GetMeshNum(modelHandle);
 
-		// ポリゴンの裏表を無視して両面描画にする（裏返って見えない現象の対策）
+		// 繝昴Μ繧ｴ繝ｳ縺ｮ陬剰｡ｨ繧堤┌隕悶＠縺ｦ荳｡髱｢謠冗判縺ｫ縺吶ｋ・郁｣剰ｿ斐▲縺ｦ隕九∴縺ｪ縺・樟雎｡縺ｮ蟇ｾ遲厄ｼ・
 		for (int i = 0; i < meshNum; i++)
 		{
 			MV1SetMeshBackCulling(modelHandle, i, DX_CULLING_NONE);
 		}
 
-		// 不透明度を強制的に100%にする（透明設定になっている現象の対策）
+		// 荳埼乗・蠎ｦ繧貞ｼｷ蛻ｶ逧・↓100%縺ｫ縺吶ｋ・磯乗・險ｭ螳壹↓縺ｪ縺｣縺ｦ縺・ｋ迴ｾ雎｡縺ｮ蟇ｾ遲厄ｼ・
 		MV1SetOpacityRate(modelHandle, 1.0f);
 
-		// ライティングを切って真っ黒になるのを防ぐ
+		// 繝ｩ繧､繝・ぅ繝ｳ繧ｰ繧貞・縺｣縺ｦ逵溘▲鮟偵↓縺ｪ繧九・繧帝亟縺・
 		SetUseLighting(FALSE);
 
 		MV1SetPosition(modelHandle, VGet(drawPos3D.x, drawPos3D.y, drawPos3D.z));
@@ -149,7 +151,7 @@ void Meteorite::Draw()
 
 		SetUseLighting(TRUE);
 
-		// 画面左上にデバッグ情報を表示
+		// 逕ｻ髱｢蟾ｦ荳翫↓繝・ヰ繝・げ諠・ｱ繧定｡ｨ遉ｺ
 		//DrawFormatString(10, 10, GetColor(255, 255, 255), "MeshNum: %d / Pos: %.1f, %.1f, %.1f", meshNum, drawPos3D.x, drawPos3D.y, drawPos3D.z);
 	}
 }
@@ -172,4 +174,6 @@ void Meteorite::Destroy()
 {
 	Vector3 drawPos3D = Convert2DTo3DSimple(position);
 	MeteoriteEffect::SpawnMeteoriteExplosion(drawPos3D, type);
+
+	SoundManager::PlaySE(SoundManager::SoundID::MeteoriteDestroy);
 }

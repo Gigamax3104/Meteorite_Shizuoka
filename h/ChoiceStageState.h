@@ -6,7 +6,7 @@
 
 class ChoiceStageState : public StateBase{
 public:
-	ChoiceStageState(int title_screen = NULL);
+	ChoiceStageState(int title_screen = NULL,StateBase* state = nullptr);
 
 	void Enter() override;
 	StateBase* Loop() override;
@@ -24,4 +24,6 @@ private:
 	Image m_image[STAGE_SIZE];
 
 	System m_system;
+
+	StateBase* m_before_state;
 };

@@ -1,10 +1,12 @@
-#pragma once
+﻿#pragma once
 namespace SoundManager
 {
 	enum class SoundID
 	{
 		// ここに音を入れていく
 		MeteoriteDestroy,
+		TurretShot,
+		EarthShieldBreak,
 		Count,
 	};
 

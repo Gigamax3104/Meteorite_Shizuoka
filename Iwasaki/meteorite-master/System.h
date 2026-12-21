@@ -45,7 +45,7 @@ private:
 	bool hasInitialized = false;     // 初期化済みフラグ
 	int bgHandle = -1;               // 現在の背景画像ハンドル
 	std::string currentBgFileName;   // 現在読み込んでいる背景ファイル名
-	int currentStage = 1;            // 現在のステージ番号
+	static int currentStage;            // 現在のステージ番号
 	bool prevKeyL = false;           // 前フレームのLキー押下状態
 	bool pendingStage2 = false;      // フレーム末尾でステージ2へ切り替える予約
 	std::function<void(size_t)> onStageChanged; // ステージ切替・隕石追加時に新しい隕石数を通知するコールバック
@@ -107,5 +107,7 @@ public:
 	double GetMaxLimitTime() const { return maxLimitTime; }
 
 	// 現在のステージ番号を取得するゲッター
-	int GetCurrentStage() const { return currentStage; }
+	static int GetCurrentStage(){ return currentStage; }
+
+	static void SetCurrentStage(int stage) { currentStage = stage; }
 };

@@ -1,4 +1,7 @@
 ﻿#include "Earth.h"
+
+#include    "../../Matsunaga/SoundManager/SoundManager.h"
+
 #include <cmath>
 #include <map>
 #include <utility>
@@ -131,6 +134,10 @@ double Earth::GetBarrierRadius() const {
 
 int Earth::GetHp() const {
     return m_hp;
+}
+
+int Earth::GetMaxHp() const {
+    return m_maxHp;
 }
 
 bool Earth::IsDestroyed() const {
@@ -557,6 +564,8 @@ void Earth::OnHit(
 
     m_barrierCollapseDirection = VGet(cosf(angle), sinf(angle), 0);
     CreateImpactEffects(angle, actualDamage, now);
+
+    SoundManager::PlaySE(SoundManager::SoundID::EarthShieldBreak);
 
     // HPが0になったら崩壊開始
     if (m_hp <= 0)

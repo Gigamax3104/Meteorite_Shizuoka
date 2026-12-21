@@ -3,6 +3,8 @@
 #include	"../h/ErrorMessage.h"
 #include	"../Iwasaki/Window.h"
 
+#include	"../Matsunaga/SoundManager/SoundManager.h"
+
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow) {
 	Window::Init(Vector2(1024, 720));
 
@@ -11,9 +13,13 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 	if (DxLib_Init() == -1) return -1;
 
+	SetDrawScreen(DX_SCREEN_BACK);
+
 	try {
 		StateBase* state = new TitleState;
 		state->Enter();
+
+		SoundManager::Init();
 
 		while (1) {
 			Time::Update();
@@ -30,8 +36,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 				state->Enter();
 			}
 
+			WaitTimer(1000 / 60);
 			ScreenFlip();
-			WaitTimer(16);
 			if (CheckHitKey(KEY_INPUT_ESCAPE) == 1) break;
 			if (ProcessMessage() == -1) break;
 		}
@@ -45,6 +51,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 		WaitKey();
 	}
+
+	InitSoundMem();
 
 	DxLib_End();
 	return 0;

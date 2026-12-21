@@ -5,7 +5,8 @@
 
 namespace
 {
-
+	int debugFontHandle = -1;
+	int debugFontSize = 20;
 	struct DebugItem
 	{
 		std::string tag;    // 文字列にタグを付ける
@@ -14,6 +15,7 @@ namespace
 		std::function<void()> drawFunc; // 図形
 		unsigned int color;
 		int priority;
+		Debug::Corner corner;
 		int mode;
 		bool isDrawPriority;
 		bool isDrawTag;
@@ -40,8 +42,13 @@ namespace
 		);
 	}
 
-	void DrawInternal(const int targetMode, const std::string& targetTag = "", bool onlyEmptyTag = false)
+	void DrawInternal(Vector2 screenSize, const int targetMode, const std::string& targetTag = "", bool onlyEmptyTag = false, bool isDrawBg = true, int bgAlpha = 150, unsigned int bgColor = 0x555555)
 	{
+		if (debugFontHandle == -1 || GetFontStateToHandle(nullptr, nullptr, nullptr, debugFontHandle) == -1)
+		{
+			debugFontHandle = CreateFontToHandle(nullptr, debugFontSize, -1);
+		}
+
 		if (isDirty)
 		{
 			std::sort(list.begin(), list.end(), [](const DebugItem& a, const DebugItem& b)
@@ -50,7 +57,7 @@ namespace
 				});
 			isDirty = false;
 		}
-		int y = 0;
+		int y[4] = { 0, (int)screenSize.y - debugFontSize, 0, (int)screenSize.y - debugFontSize };
 		// Draw関数内のループ
 		for (const auto& item : list)
 		{
@@ -79,27 +86,55 @@ namespace
 			// 2. 文字（またはgetter）が登録されていれば描画して改行する
 			if (!item.text.empty() || item.getter)
 			{
-				std::string prefix;
+				// 先に描画する文字列をすべて組み立てる
+				std::string fullStr;
 				if (item.isDrawPriority)
 				{
-					prefix += "[" + std::to_string(item.priority) + "]";
+					fullStr += "[" + std::to_string(item.priority) + "]";
 				}
 				if (item.isDrawTag && !item.tag.empty())
 				{
-					prefix += "[" + item.tag + "]";
+					fullStr += "[" + item.tag + "]";
 				}
+				fullStr += item.text;
 
 				if (item.getter)
 				{
-					std::string valStr = item.getter();
-					DrawFormatString(0, y, item.color, "%s%s : %s", prefix.c_str(), item.text.c_str(), valStr.c_str());
+					fullStr += " : " + item.getter();
+				}
+
+				int index = (int)(item.corner);
+				int x = 0;
+
+				int strWidth = GetDrawStringWidthToHandle(fullStr.c_str(), (int)fullStr.size(), debugFontHandle);
+				// 右揃えの場合は、画面幅から文字列の横幅を引く
+				if (item.corner == Debug::Corner::topRight || item.corner == Debug::Corner::bottomRight)
+				{
+					x = (int)screenSize.x - strWidth;
+				}
+
+
+				if (isDrawBg && bgAlpha > 0)
+				{
+					SetDrawBlendMode(DX_BLENDMODE_ALPHA, bgAlpha);
+					const int paddingX = 4;
+					DrawBox(x - paddingX, y[index], x + strWidth + paddingX, y[index] + debugFontSize, bgColor, true);
+					SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+				}
+				// 描画実行
+				DrawStringToHandle(x, y[index], fullStr.c_str(), item.color, debugFontHandle);
+
+
+
+				// 次の行へY座標を移動（上基準なら下へ、下基準なら上へ）
+				if (item.corner == Debug::Corner::topLeft || item.corner == Debug::Corner::topRight)
+				{
+					y[index] += debugFontSize;
 				}
 				else
 				{
-					DrawFormatString(0, y, item.color, "%s%s", prefix.c_str(), item.text.c_str());
+					y[index] -= debugFontSize;
 				}
-
-				y += 20; // 文字を描画したときだけY座標を下げる
 			}
 		}
 	}
@@ -108,24 +143,19 @@ namespace
 
 namespace Debug
 {
-	void AddInternal(const std::string& label, std::function<std::string()> getter, std::function<void()> drawFunc, unsigned int color, int priority, const std::string& tag, int mode, bool isDrawPriority, bool isDrawTag)
+	void AddInternal(const std::string& label, std::function<std::string()> getter, std::function<void()> drawFunc, unsigned int color, int priority, Corner cornerIndex, const std::string& tag, int mode, bool isDrawPriority, bool isDrawTag)
 	{
-		list.emplace_back(DebugItem{ tag, label, getter, drawFunc, color, priority, mode, isDrawPriority, isDrawTag });
+		list.emplace_back(DebugItem{ tag, label, getter, drawFunc, color, priority, cornerIndex, mode, isDrawPriority, isDrawTag });
 		isDirty = true;
 	}
 
-
-	void AddString(const std::string& label, std::function<std::string()> getter, unsigned int color, int priority, const std::string& tag, int mode, bool isDrawPriority, bool isDrawTag)
-	{
-		AddInternal(label, getter, nullptr, color, priority, tag, mode, isDrawPriority, isDrawTag);
-	}
-	void AddString(const std::string& label, unsigned int color, int priority, const std::string& tag, int mode, bool isDrawPriority, bool isDrawTag)
+	void AddString(const std::string& label, unsigned int color, int priority, Corner cornerIndex, const std::string& tag, int mode, bool isDrawPriority, bool isDrawTag)
 	{
 		// 値がない場合は空文字を返す関数を登録
-		AddInternal(label, nullptr, nullptr, color, priority, tag, mode, isDrawPriority, isDrawTag);
+		AddInternal(label, nullptr, nullptr, color, priority, cornerIndex, tag, mode, isDrawPriority, isDrawTag);
 	}
 
-	void AddString(const std::string& label, std::function<Vector2()> getter, unsigned int color, int priority, const std::string& tag, int mode, bool isDrawPriority, bool isDrawTag)
+	void AddString(const std::string& label, std::function<Vector2()> getter, unsigned int color, int priority, Corner cornerIndex, const std::string& tag, int mode, bool isDrawPriority, bool isDrawTag)
 	{
 		auto strGetter = [getter]() -> std::string
 			{
@@ -137,9 +167,9 @@ namespace Debug
 				return "(" + std::to_string(v.x) + ", " + std::to_string(v.y) + ")";
 			};
 
-		AddInternal(label, strGetter, nullptr, color, priority, tag, mode, isDrawPriority, isDrawTag);
+		AddInternal(label, strGetter, nullptr, color, priority, cornerIndex, tag, mode, isDrawPriority, isDrawTag);
 	}
-	void AddString(const std::string& label, std::function<Vector3()> getter, unsigned int color, int priority, const std::string& tag, int mode, bool isDrawPriority, bool isDrawTag)
+	void AddString(const std::string& label, std::function<Vector3()> getter, unsigned int color, int priority, Corner cornerIndex, const std::string& tag, int mode, bool isDrawPriority, bool isDrawTag)
 	{
 		auto strGetter = [getter]() -> std::string
 			{
@@ -151,8 +181,10 @@ namespace Debug
 				return "(" + std::to_string(v.x) + ", " + std::to_string(v.y) + ", " + std::to_string(v.z) + ")";
 			};
 
-		AddInternal(label, strGetter, nullptr, color, priority, tag, mode, isDrawPriority, isDrawTag);
+		AddInternal(label, strGetter, nullptr, color, priority, cornerIndex, tag, mode, isDrawPriority, isDrawTag);
 	}
+
+	// 図形のcornerIndexはダミーとしてtopLeftを渡す
 	void AddCircle(const Vector2* pos, const int* r, unsigned int color, bool fillFlag, const std::string& tag, int mode)
 	{
 		auto draw = [pos, r, color, fillFlag]()
@@ -163,7 +195,7 @@ namespace Debug
 				}
 
 			};
-		AddInternal("", nullptr, draw, color, 0, tag, mode, false, false);
+		AddInternal("", nullptr, draw, color, 0, topLeft, tag, mode, false, false);
 	}
 
 	void AddBox(const Vector2* pos, const Vector2* size, unsigned int color, bool fillFlag, const std::string& tag, int mode)
@@ -176,7 +208,7 @@ namespace Debug
 				}
 
 			};
-		AddInternal("", nullptr, draw, color, 0, tag, mode, false, false);
+		AddInternal("", nullptr, draw, color, 0, topLeft, tag, mode, false, false);
 	}
 
 	void AddLine(const Vector2* posA, const Vector2* posB, unsigned int color, const std::string& tag, int mode)
@@ -189,7 +221,7 @@ namespace Debug
 				}
 
 			};
-		AddInternal("", nullptr, draw, color, 0, tag, mode, false, false);
+		AddInternal("", nullptr, draw, color, 0, topLeft, tag, mode, false, false);
 	}
 
 
@@ -199,7 +231,7 @@ namespace Debug
 			{
 				DrawCircle((int)pos.x, (int)pos.y, r, color, fillFlag);
 			};
-		AddInternal("", nullptr, draw, color, 0, tag, mode, false, false);
+		AddInternal("", nullptr, draw, color, 0, topLeft, tag, mode, false, false);
 	}
 
 	void AddBox(const Vector2 pos, const Vector2 size, unsigned int color, bool fillFlag, const std::string& tag, int mode)
@@ -208,7 +240,7 @@ namespace Debug
 			{
 				DrawBox((int)pos.x - ((int)size.x / 2), (int)pos.y - ((int)size.y / 2), (int)pos.x + ((int)size.x / 2), (int)pos.y + ((int)size.y / 2), color, fillFlag);
 			};
-		AddInternal("", nullptr, draw, color, 0, tag, mode, false, false);
+		AddInternal("", nullptr, draw, color, 0, topLeft, tag, mode, false, false);
 	}
 
 	void AddLine(const Vector2 posA, const Vector2 posB, unsigned int color, const std::string& tag, int mode)
@@ -217,7 +249,7 @@ namespace Debug
 			{
 				DrawLine((int)posA.x, (int)posA.y, (int)posB.x, (int)posB.y, color);
 			};
-		AddInternal("", nullptr, draw, color, 0, tag, mode, false, false);
+		AddInternal("", nullptr, draw, color, 0, topLeft, tag, mode, false, false);
 	}
 
 	void AddCircle(std::function<Vector2()> posGetter, std::function<int()> rGetter, unsigned int color, bool fillFlag, const std::string& tag, int mode)
@@ -231,7 +263,7 @@ namespace Debug
 					DrawCircle((int)pos.x, (int)pos.y, r, color, fillFlag);
 				}
 			};
-		AddInternal("", nullptr, draw, color, 0, tag, mode, false, false);
+		AddInternal("", nullptr, draw, color, 0, topLeft, tag, mode, false, false);
 	}
 
 	void AddBox(std::function<Vector2()> posGetter, std::function<Vector2()> sizeGetter, unsigned int color, bool fillFlag, const std::string& tag, int mode)
@@ -245,12 +277,12 @@ namespace Debug
 					DrawBox((int)pos.x - ((int)size.x / 2), (int)pos.y - ((int)size.y / 2), (int)pos.x + ((int)size.x / 2), (int)pos.y + ((int)size.y / 2), color, fillFlag);
 				}
 			};
-		AddInternal("", nullptr, draw, color, 0, tag, mode, false, false);
+		AddInternal("", nullptr, draw, color, 0, topLeft, tag, mode, false, false);
 	}
 
-	void AddLine(std::function<Vector2()> posAGetter, std::function<Vector2()> posBGetter, unsigned int color, bool fillFlag, const std::string& tag, int mode)
+	void AddLine(std::function<Vector2()> posAGetter, std::function<Vector2()> posBGetter, unsigned int color, const std::string& tag, int mode)
 	{
-		auto draw = [posAGetter, posBGetter, color, fillFlag]()
+		auto draw = [posAGetter, posBGetter, color]()
 			{
 				if (posAGetter && posBGetter)
 				{
@@ -259,7 +291,7 @@ namespace Debug
 					DrawLine((int)posA.x, (int)posA.y, (int)posB.x, (int)posB.y, color);
 				}
 			};
-		AddInternal("", nullptr, draw, color, 0, tag, mode, false, false);
+		AddInternal("", nullptr, draw, color, 0, topLeft, tag, mode, false, false);
 	}
 	void Erase(const int targetMode)
 	{
@@ -290,36 +322,36 @@ namespace Debug
 	}
 
 
-	void Draw(const int targetMode)
+	void Draw(Vector2 screenSize, const int targetMode)
 	{
-		DrawInternal(targetMode, "");
+		DrawInternal(screenSize, targetMode, "");
 	}
 
-	void Draw(const std::string& targetTag)
+	void Draw(Vector2 screenSize, const std::string& targetTag)
 	{
 		if (targetTag.empty())
 		{
 			return;
 		}
-		DrawInternal(-1, targetTag);
+		DrawInternal(screenSize, -1, targetTag);
 	}
 
-	void Draw(const int targetMode, const std::string& targetTag)
+	void Draw(Vector2 screenSize, const int targetMode, const std::string& targetTag)
 	{
 		if (targetTag.empty())
 		{
 			return;
 		}
-		DrawInternal(targetMode, targetTag);
+		DrawInternal(screenSize, targetMode, targetTag);
 	}
 
-	void Draw()
+	void Draw(Vector2 screenSize)
 	{
-		DrawInternal(0, "", true);
+		DrawInternal(screenSize, 0, "", true);
 	}
 
-	void AllDraw()
+	void AllDraw(Vector2 screenSize)
 	{
-		DrawInternal(-1, "");
+		DrawInternal(screenSize, -1, "");
 	}
 }

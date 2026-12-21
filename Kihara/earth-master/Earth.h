@@ -755,6 +755,7 @@ public:
     double GetBarrierRadius() const;
 
     int GetHp() const;
+    int GetMaxHp() const;
 
     // ========================================
     // 被弾処理

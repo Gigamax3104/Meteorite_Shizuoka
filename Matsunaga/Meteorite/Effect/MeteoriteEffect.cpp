@@ -344,7 +344,7 @@ namespace MeteoriteEffect
             // 1. 岩の破片（固有色）
             imgRockFragment = MakeScreen(32, 32, TRUE);
             SetDrawScreen(imgRockFragment);
-            ClearDrawScreen();
+            //ClearDrawScreen();
             DrawTriangle(16, 1, 31, 14, 22, 31, GetColor(100, 75, 60), TRUE);
             DrawTriangle(16, 1, 22, 31, 3, 24, GetColor(70, 50, 40), TRUE);
             DrawTriangle(16, 1, 3, 24, 5, 7, GetColor(160, 120, 95), TRUE);
@@ -352,7 +352,7 @@ namespace MeteoriteEffect
             // 2. 衝撃波（白ベース）
             imgShockwave = MakeScreen(128, 128, TRUE);
             SetDrawScreen(imgShockwave);
-            ClearDrawScreen();
+            //ClearDrawScreen();
             for (int r = 45; r <= 62; r += 2)
             {
                 int bright = 255 - std::abs(108 - r) * 14;
@@ -362,14 +362,14 @@ namespace MeteoriteEffect
             // 3. 火花（白ベース）
             imgSpark = MakeScreen(32, 32, TRUE);
             SetDrawScreen(imgSpark);
-            ClearDrawScreen();
+            //ClearDrawScreen();
             DrawCircle(16, 16, 15, GetColor(130, 130, 130), TRUE);
             DrawCircle(16, 16, 10, GetColor(210, 210, 210), TRUE);
             DrawCircle(16, 16, 5, GetColor(255, 255, 255), TRUE);
             // 4. 爆炎（白ベース）
             imgExplosionFire = MakeScreen(32, 32, TRUE);
             SetDrawScreen(imgExplosionFire);
-            ClearDrawScreen();
+            //ClearDrawScreen();
             for (int r = 30; r > 0; r -= 2)
             {
                 int lum = 70 + (30 - r) * 6;
@@ -381,7 +381,7 @@ namespace MeteoriteEffect
             // 5. 閃光（白ベース）
             imgFlash = MakeScreen(64, 64, TRUE);
             SetDrawScreen(imgFlash);
-            ClearDrawScreen();
+            //ClearDrawScreen();
             for (int r = 62; r > 0; r -= 2)
             {
                 SetDrawBlendMode(DX_BLENDMODE_ALPHA, 35);
@@ -391,7 +391,7 @@ namespace MeteoriteEffect
             // 6. 黒煙（固有色）
             imgSmoke = MakeScreen(64, 64, TRUE);
             SetDrawScreen(imgSmoke);
-            ClearDrawScreen();
+            //ClearDrawScreen();
             for (int r = 30; r > 0; r -= 2)
             {
                 SetDrawBlendMode(DX_BLENDMODE_ALPHA, 30);
@@ -401,7 +401,7 @@ namespace MeteoriteEffect
             // 7. 十字レンズフレア（白ベース）
             imgCrossFlare = MakeScreen(128, 128, TRUE);
             SetDrawScreen(imgCrossFlare);
-            ClearDrawScreen();
+            //ClearDrawScreen();
             for (int i = 0; i < 12; ++i)
             {
                 SetDrawBlendMode(DX_BLENDMODE_ALPHA, 40);

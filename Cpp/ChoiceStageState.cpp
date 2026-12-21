@@ -7,9 +7,11 @@
 
 #include	"DxLib.h"
 
-ChoiceStageState::ChoiceStageState(int title_screen) { if (title_screen != NULL) m_screen = title_screen; }
+ChoiceStageState::ChoiceStageState(int title_screen, StateBase* state) : m_before_state(state){ if (title_screen != NULL) m_screen = title_screen; }
 
 void ChoiceStageState::Enter() {
+	m_system.Init();
+
 	m_image[STAGE::BACKGROUND].SetImage("../Image/Stage_BackGround.png");
 	m_image_pos[STAGE::BACKGROUND] = Window::GetSize() / 2; //後ろに表示するボックスを中央に配置
 
@@ -29,7 +31,9 @@ StateBase* ChoiceStageState::Loop() {
 
 	//Xキー or バックスペースキーを入力するとタイトル画面へ戻る。
 	if (m_player.GetInput().GetKeyDown(KEY_INPUT_X) || m_player.GetInput().GetKeyDown(KEY_INPUT_BACK))
-		return new TitleState;
+		return m_before_state;
+
+
 
 	//背景描画(ここでタイトル画面をそのまま表示するようにする)
 	DrawGraph(0, 0, m_screen, FALSE);
@@ -60,7 +64,11 @@ StateBase* ChoiceStageState::Loop() {
 			m_image[i].ExDraw_Scale(m_image_pos[i], m_image_scale[i]);
 			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 
-			if (((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)) return new GameState;
+			if (((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)) {
+				System::SetCurrentStage(i);
+				return new GameState;
+			}
+
 		}
 	}
 
