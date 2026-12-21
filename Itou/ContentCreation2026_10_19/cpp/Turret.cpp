@@ -13,8 +13,8 @@ using namespace std;
 Turret::Turret() :
 	position_(0.0, 0.0), center_position_(0.0, 0.0), move_radius_(100.0), move_clockwise_(false),
 	move_counter_clockwise_(false), degree_(0), speed_(1.0), input_shoot_(false), is_turret_broken_(false), turret_broken_process_time_(0.0),
-	turret_repair_time_(3.0), turret_hit_radius_(10), turret_reloading_process_time_(0.0), turret_shoot_span_(0.7), is_turret_reloaded_(true),
-	turret_graphic_handle(0)
+	turret_repair_time_(3.0), turret_hit_radius_(10), turret_reloading_process_time_(0.0), turret_shoot_span_(0.4), is_turret_reloaded_(true),
+	turret_graphic_handle(0),turret_right_moving_graphic_handle(0),turret_left_moveing_graphic_handle(0)
 {}
 
 ////////////////////////////////////////////////////////////////////
@@ -184,8 +184,21 @@ void Turret::TurretReloadProcessTime() {
 
 void Turret::InitTurretGraphicHandle() {
 	turret_graphic_handle = LoadGraph("Turret.png");
+	turret_right_moving_graphic_handle = LoadGraph("Turret_right_moving.png");
+	turret_left_moveing_graphic_handle = LoadGraph("Turret_left_moving.png");
 }
 
 void Turret::RenderTurret() {
-	DrawRotaGraph(position_.x, position_.y, 0.1, ( - degree_  + 90)/ 180 * 3.141592, turret_graphic_handle, TRUE, FALSE);
+	if (move_clockwise_ && move_counter_clockwise_) {
+		DrawRotaGraph(position_.x, position_.y, 0.1, (-degree_ + 90) / 180 * 3.141592, turret_graphic_handle, TRUE, FALSE);
+	}
+	else if (move_clockwise_) {
+		DrawRotaGraph(position_.x, position_.y, 0.1, (-degree_ + 90) / 180 * 3.141592, turret_right_moving_graphic_handle, TRUE, FALSE);
+	}
+	else if (move_counter_clockwise_) {
+		DrawRotaGraph(position_.x, position_.y, 0.1, (-degree_ + 90) / 180 * 3.141592, turret_left_moveing_graphic_handle, TRUE, FALSE);
+	}
+	else {
+		DrawRotaGraph(position_.x, position_.y, 0.1, (-degree_ + 90) / 180 * 3.141592, turret_graphic_handle, TRUE, FALSE);
+	}
 }

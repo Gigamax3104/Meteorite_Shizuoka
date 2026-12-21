@@ -182,10 +182,10 @@ void Tutorial::ShowMoveProgress() {
 	DrawFormatString(draw_position_progress_message.x, draw_position_progress_message.y + 15 * 2, 0xffffff, "%s", TUTORIAL_MESSAGE[0]);
 	draw_width_move_right_message = GetDrawFormatStringWidth("%s", TUTORIAL_MESSAGE[0]);
 	if (is_move_right_completed) {
-		DrawFormatString(draw_position_progress_message.x + draw_width_move_right_message + 15 * 2, draw_position_progress_message.y + 15, 0xffffff, "%s",TUTORIAL_MESSAGE[4]);
+		DrawFormatString(draw_position_progress_message.x + draw_width_move_right_message + 15, draw_position_progress_message.y + 15 * 2, 0xffffff, "%s",TUTORIAL_MESSAGE[4]);
 	}
 	else {
-		DrawFormatString(draw_position_progress_message.x + draw_width_move_right_message + 15 * 2, draw_position_progress_message.y + 15, 0xffffff, "%.1f s / %d s", check_move_right_time, move_complete_seconds);
+		DrawFormatString(draw_position_progress_message.x + draw_width_move_right_message + 15, draw_position_progress_message.y + 15 * 2, 0xffffff, "%.1f s / %d s", check_move_right_time, move_complete_seconds);
 	}
 
 	//左移動のチュートリアルの進捗を確認する
@@ -214,7 +214,7 @@ void Tutorial::InitTutorialValue() {
 	draw_position_progress_message = Vector2(150, 185);
 	how_much_hit_success_to_complete = 4;
 	hit_success_num = 0;
-	draw_tutorial_teach_position = Vector2(150, 450);
+	draw_tutorial_teach_position = Vector2(150, 525);
 	is_hit_tutorial_completed = false;
 }
 
@@ -224,7 +224,7 @@ void Tutorial::ShowShootProgress() {
 		draw_width_shoot_message = GetDrawFormatStringWidth("%s", TUTORIAL_MESSAGE[9]);
 		DrawFormatString(draw_position_progress_message.x + draw_width_shoot_message + 15, draw_position_progress_message.y, 0xffffff, "%s", TUTORIAL_MESSAGE[4]);
 	}
-	DrawFormatString(draw_position_progress_message.x, draw_position_progress_message.y + 15, 0xffffff, "%s", TUTORIAL_MESSAGE[2]);
+	DrawFormatString(draw_position_progress_message.x, draw_position_progress_message.y + 15 * 2, 0xffffff, "%s", TUTORIAL_MESSAGE[2]);
 	draw_width_shoot_progress_message = GetDrawFormatStringWidth("%s", TUTORIAL_MESSAGE[2]);
 	if (is_shoot_tutorial_completed) {
 		DrawFormatString(draw_position_progress_message.x + draw_width_shoot_progress_message + 15, draw_position_progress_message.y + 15 * 2, 0xffffff, "%s", TUTORIAL_MESSAGE[4]);

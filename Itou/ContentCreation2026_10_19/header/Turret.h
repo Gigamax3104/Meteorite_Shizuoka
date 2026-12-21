@@ -50,6 +50,8 @@ private:
 
 	//タレット画像はItou\ContentCreation2026_10_19\Turret.pngとなるように配置すること
 	int turret_graphic_handle;
+	int turret_right_moving_graphic_handle;
+	int turret_left_moveing_graphic_handle;
 public:
 	//コンストラクタ
 	Turret();
