@@ -20,7 +20,7 @@ namespace MeteoriteEffect
         int maxLife;     // 最大生存フレーム
         int type;        // 0:岩の破片, 1:衝撃波, 2:火花
         bool isActive;
-        Meteorite::SpeedType speedType;
+        Meteorite::Type effectType;
     };
 
     extern std::vector<Particle> particles;
@@ -29,7 +29,7 @@ namespace MeteoriteEffect
     extern int imgSpark;
 
 
-	void SpawnMeteoriteExplosion(Vector3 pos, Meteorite::SpeedType speedType); // 隕石が破壊されたときに呼び出す関数
+	void SpawnMeteoriteExplosion(Vector3 pos, Meteorite::Type effectType); // 隕石が破壊されたときに呼び出す関数
 	void UpdateParticles(); // ゲーム中に毎フレーム呼び出す関数
 	void DrawParticles();  // 表示用関数(これも毎フレーム)
     void ClearAll();
