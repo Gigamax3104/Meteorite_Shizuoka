@@ -11,6 +11,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 	if (DxLib_Init() == -1) return -1;
 
+	SetDrawScreen(DX_SCREEN_BACK);
+
 	try {
 		StateBase* state = new TitleState;
 		state->Enter();
@@ -30,8 +32,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 				state->Enter();
 			}
 
+			WaitTimer(1000 / 60);
 			ScreenFlip();
-			WaitTimer(16);
 			if (CheckHitKey(KEY_INPUT_ESCAPE) == 1) break;
 			if (ProcessMessage() == -1) break;
 		}

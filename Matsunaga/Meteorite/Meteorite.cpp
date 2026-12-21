@@ -22,12 +22,11 @@ void Meteorite::DeleteBaseModel()
 	}
 }
 
-Meteorite::Meteorite(double angle, int radius, Type type, int hp = -1, Vector2 earthPosition)
+Meteorite::Meteorite(double angle, int radius, Type type, Vector2 earthPosition, int hp)
 {
 	this->angleFromEarth = angle;
 	this->radius = radius;
 	this->type = type;
-	maxHp = hp;
 	
 	if (hp == -1)
 	{
@@ -35,18 +34,20 @@ Meteorite::Meteorite(double angle, int radius, Type type, int hp = -1, Vector2 e
 		{
 		case Type::Hard:
 			speed = 55;
-			hp = 3;
+			this->hp = 3;
 			break;
 		case Type::Normal:
 			speed = 55;
-			hp = 1;
+			this->hp = 1;
 			break;
 		case Type::Fast:
 			speed = 80;
-			hp = 1;
+			this->hp = 1;
 			break;
 		}
 	}
+
+	maxHp = this->hp;
 
 	double angleRadian = angleFromEarth * (DX_PI / 180.0);
 	position.x = earthPosition.x + std::cos(angleRadian) * 700;

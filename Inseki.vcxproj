@@ -168,6 +168,7 @@
     <ClCompile Include="Iwasaki\Time\Time.cpp" />
     <ClCompile Include="Iwasaki\Window.cpp" />
     <ClCompile Include="Kihara\earth-master\Earth.cpp" />
+    <ClCompile Include="Matsunaga\Debug\Debug.cpp" />
     <ClCompile Include="Matsunaga\Input\Input.cpp" />
     <ClCompile Include="Matsunaga\Meteorite\Effect\MeteoriteEffect.cpp" />
     <ClCompile Include="Matsunaga\Meteorite\Meteorite.cpp" />
@@ -194,6 +195,7 @@
     <ClInclude Include="Iwasaki\Time\Time.h" />
     <ClInclude Include="Iwasaki\Window.h" />
     <ClInclude Include="Kihara\earth-master\Earth.h" />
+    <ClInclude Include="Matsunaga\Debug\Debug.h" />
     <ClInclude Include="Matsunaga\Input\Input.h" />
     <ClInclude Include="Matsunaga\Meteorite\Effect\MeteoriteEffect.h" />
     <ClInclude Include="Matsunaga\Meteorite\Meteorite.h" />
@@ -208,6 +210,8 @@
     <Image Include="Image\Star-transparent.png" />
     <Image Include="Image\Win.png" />
     <Image Include="Starry-sky-in-space3.jpg" />
+    <Image Include="SupportUIMoveLeft.png" />
+    <Image Include="SupportUIMoveRight.png" />
     <Image Include="Turret.png" />
     <Image Include="画像\HPBar-transparent.png" />
     <Image Include="画像\HPBar_Window-transparent.png" />

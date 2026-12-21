@@ -133,6 +133,10 @@ int Earth::GetHp() const {
     return m_hp;
 }
 
+int Earth::GetMaxHp() const {
+    return m_maxHp;
+}
+
 bool Earth::IsDestroyed() const {
     return m_destroyEffectEnd;
 }

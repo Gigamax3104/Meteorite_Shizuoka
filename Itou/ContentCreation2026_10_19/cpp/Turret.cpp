@@ -2,6 +2,8 @@
 #include "Dxlib.h"
 #include "../../../Iwasaki/Time/Time.h"
 
+#include	"../../../Matsunaga/Debug/Debug.h"
+
 #include <cmath>
 
 using namespace std;
@@ -13,12 +15,13 @@ using namespace std;
 Turret::Turret() :
 	position_(0.0, 0.0), center_position_(0.0, 0.0), move_radius_(100.0), move_clockwise_(false),
 	move_counter_clockwise_(false), degree_(0), speed_(1.0), input_shoot_(false), is_turret_broken_(false), turret_broken_process_time_(0.0),
-	turret_repair_time_(3.0), turret_hit_radius_(10), turret_reloading_process_time_(0.0), turret_shoot_span_(0.7), is_turret_reloaded_(true),
+	turret_repair_time_(1.5), turret_hit_radius_(10), turret_reloading_process_time_(0.0), turret_shoot_span_(0.4), is_turret_reloaded_(true),
 	turret_graphic_handle(0){}
 
 ////////////////////////////////////////////////////////////////////
-void Turret::InitTurretPosition(const Vector2& window_pos) {
+void Turret::InitTurretPosition(const Vector2& window_pos, double earth_radius) {
 	center_position_ = Vector2(window_pos);
+	move_radius_ = earth_radius;
 	position_ = Vector2(center_position_.x, center_position_.y - move_radius_); //タレットの初期座標設定
 
 	degree_ = 90;
@@ -107,14 +110,16 @@ double Turret::GiveTurretDegree() {
 	return degree_;
 }
 
-void Turret::InputTurretShoot() {
+
+void Turret::InputTurretShoot(Tutorial* ptr_class_tutorial) {
 	//プレイヤーの発射入力を検知する
 	if (m_input.GetKeyDown(KEY_INPUT_SPACE) == 1 && is_turret_broken_ == false && is_turret_reloaded_ == true) {
 		is_turret_reloaded_ = false;
 		Ammo ammo(position_, degree_);
-		//2026/11/29追加分
 		ammo.InitAmmoGraphicHandle();
 		ammoes_.push_back(ammo);
+		is_turret_shoot_success = true;
+		if(ptr_class_tutorial != nullptr) ptr_class_tutorial->SetShootSuccessNum();
 	}
 }
 

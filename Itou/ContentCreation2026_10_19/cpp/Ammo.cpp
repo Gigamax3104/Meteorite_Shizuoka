@@ -13,7 +13,7 @@ Ammo::Ammo() : position_(0.0, 0.0), degree_(0.0), flag_(true),
 last_summon_ammo_id_(0), speed_(1.0), summon_span_(14.0), radius_(10.0) ,ammo_graphic_handle(0){}
 
 Ammo::Ammo(Vector2 position, double degree) : position_(position), degree_(degree), flag_(true),
-last_summon_ammo_id_(0), speed_(50.0), summon_span_(14.0), radius_(10.0),ammo_graphic_handle(0) {}
+last_summon_ammo_id_(0), speed_(100.0), summon_span_(14.0), radius_(10.0),ammo_graphic_handle(0) {}
 /////////////////////////////////////////////////////////////////////
 
 //弾の座標を更新する
