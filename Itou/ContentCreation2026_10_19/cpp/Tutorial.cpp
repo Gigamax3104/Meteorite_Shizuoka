@@ -76,6 +76,7 @@ void Tutorial::TutorialManager() {
 	case phaze_teach_hit:
 		TeachHit();
 		ShowHitProgress();
+		is_hit_tutorial_completed = CheckProgress(hit_success_num, how_much_hit_success_to_complete);
 		if (is_hit_tutorial_completed) {
 			SetTutorialPhaze(phaze_none);
 		}
@@ -205,10 +206,10 @@ void Tutorial::InitTutorialValue() {
 	phaze_change_wait_progress_time = 0.0;
 	phaze_change_time = 2.0;
 	is_phaze_changing = false;
-	draw_position_progress_message = Vector2(100, 135);
+	draw_position_progress_message = Vector2(150, 185);
 	how_much_hit_success_to_complete = 4;
 	hit_success_num = 0;
-	draw_tutorial_teach_position = Vector2(100, 600);
+	draw_tutorial_teach_position = Vector2(150, 450);
 	is_hit_tutorial_completed = false;
 }
 
@@ -245,4 +246,8 @@ void Tutorial::ShowHitProgress() {
 	else {
 		DrawFormatString(draw_position_progress_message.x + draw_width_hit_progress_message + 15, draw_position_progress_message.y + 15, 0xffffff, "%d 回 / %d 回", hit_success_num, how_much_hit_success_to_complete);
 	}
+}
+
+void Tutorial::SetHitSuccessNum() {
+	++hit_success_num;
 }
