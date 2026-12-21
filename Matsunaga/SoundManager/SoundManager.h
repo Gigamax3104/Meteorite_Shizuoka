@@ -7,7 +7,8 @@ namespace SoundManager
 		MeteoriteDestroy,
 		TurretShot,
 		EarthShieldBreak,
-		Count,
+		EarthDestroy,
+		Count
 	};
 
 	void Init(); // 初期化(音のロード)
