@@ -19,9 +19,8 @@ namespace SoundManager
 		{
 			soundHandles[i] = -1;
 		}
-		soundHandles[static_cast<int>(SoundID::MeteoriteDestroy)] = LoadSoundMem("");
-		// soundHandles[static_cast<int>(SoundID::)] = LoadSoundMem("");
-
+		soundHandles[static_cast<int>(SoundID::MeteoriteDestroy)] = LoadSoundMem("../Sounds/MeteoriteDestroy1.mp3");
+		// soundHandles[static_cast<int>(SoundID::)] = LoadSoundMem("../Sounds/");
 	}
 
 	void PlaySE(SoundID id)

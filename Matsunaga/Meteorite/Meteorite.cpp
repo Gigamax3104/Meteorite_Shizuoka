@@ -22,7 +22,7 @@ void Meteorite::DeleteBaseModel()
 	}
 }
 
-Meteorite::Meteorite(double angle, int radius, Type type, int hp = -1, Vector2 earthPosition)
+Meteorite::Meteorite(double angle, int radius, Type type, Vector2 earthPosition, int hp)
 {
 	this->angleFromEarth = angle;
 	this->radius = radius;
@@ -35,15 +35,15 @@ Meteorite::Meteorite(double angle, int radius, Type type, int hp = -1, Vector2 e
 		{
 		case Type::Hard:
 			speed = 55;
-			hp = 3;
+			this->hp = 3;
 			break;
 		case Type::Normal:
 			speed = 55;
-			hp = 1;
+			this->hp = 1;
 			break;
 		case Type::Fast:
 			speed = 80;
-			hp = 1;
+			this->hp = 1;
 			break;
 		}
 	}
@@ -61,6 +61,18 @@ Meteorite::Meteorite(double angle, int radius, Type type, int hp = -1, Vector2 e
 		LoadModel();
 	}
 
+	// 球体描画の色(デバッグ用)
+	switch (this->type)
+	{
+	case Hard:
+		sphereColor = 0xff0000;
+		break;
+	case Normal:
+		sphereColor = 0xff5500;
+		break;
+	case Fast:
+		sphereColor = 0x0000ff;
+	}
 	if (baseModelHandle != -1)
 	{
 		modelHandle = MV1DuplicateModel(baseModelHandle);
@@ -115,7 +127,7 @@ void Meteorite::Draw()
 
 	if (modelHandle != -1)
 	{
-		DrawSphere3D(VGet(drawPos3D.x, drawPos3D.y, drawPos3D.z), radius, 16, GetColor(255, 0, 0), GetColor(50, 0, 0), true);
+		DrawSphere3D(VGet(drawPos3D.x, drawPos3D.y, drawPos3D.z), radius, 16, sphereColor, GetColor(0, 0, 0), true);
 
 		// モデルのポリゴン数を取得（0なら空のデータ）
 		int meshNum = MV1GetMeshNum(modelHandle);
