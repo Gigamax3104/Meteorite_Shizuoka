@@ -228,6 +228,15 @@
   <ItemGroup>
     <None Include="Matsunaga\Meteorite\Meteorite.mv1" />
   </ItemGroup>
+  <ItemGroup>
+    <Media Include="Matsunaga\Sounds\EarthShieldCollision.wav" />
+    <Media Include="Matsunaga\Sounds\MeteoriteDestroy1.mp3" />
+    <Media Include="Matsunaga\Sounds\MeteoriteDestroy2.wav" />
+    <Media Include="Matsunaga\Sounds\MeteoriteDestroy3.wav" />
+    <Media Include="Matsunaga\Sounds\TurretShot1.wav" />
+    <Media Include="Matsunaga\Sounds\TurretShot2.wav" />
+    <Media Include="Matsunaga\Sounds\TurretShot3.wav" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

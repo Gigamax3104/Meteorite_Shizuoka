@@ -11,6 +11,25 @@
 
 using namespace std;
 
+GameState::GameState()
+	: m_count_font(CreateFontToHandle(NULL, 150, 7, DX_FONTTYPE_EDGE, -1, 8)),
+m_tutorial_meteorite(NULL){
+	m_system.LoadProgress();
+}
+void GameState::TurretOperate(bool shot_flag, Tutorial* tutorial) {
+	m_turret.InputTurretPosition(); //プレイヤーの入力処理による移動
+	
+	m_turret.TurretBrokenProcessTime(); //砲台が怯んだ時に修正するまでの時間を進める
+	m_turret.TurretReloadProcessTime(); //砲台が修正した時からの時間を進める
+
+	if(shot_flag) m_turret.InputTurretShoot(tutorial); //プレイヤーの入力処理による弾発射
+	m_turret.UpdateTurretPosition(Window::GetSize()); //砲台と弾の移動更新
+
+	m_turret.RenderTurretAndTurretCenterPoint(); //砲台と弾の描画処理
+
+	m_turret.RenderTurret(); //砲台の描画
+}
+
 void GameState::Enter() {
 	m_system.Init(); //システムの初期化
 	m_time.Init(Vector2(Window::GetSize().x / 2, 100), Vector2(1.5, 0.8)); //時間のUIの初期化
@@ -43,42 +62,38 @@ void GameState::Enter() {
 }
 
 StateBase* GameState::Loop() {
-	if (System::GetCurrentStage() == 1 && m_tutorial.GetPhase() != TeachPhase::phaze_null_terminate) {
-		m_system.BackGround_Show(); //背景描画
+	//if (System::GetCurrentStage() == 1 && m_tutorial.GetPhase() != TeachPhase::phaze_null_terminate) {
+	//	m_system.BackGround_Show(); //背景描画
 
-		m_earth.Update(); //地球の更新
+	//	m_earth.Update(); //地球の更新
 
-		m_turret.InputTurretPosition(); //プレイヤーの入力処理による移動
+	//	TurretOperate(true, &m_tutorial);
 
-		m_turret.InputTurretShoot(&m_tutorial); //プレイヤーの入力処理による弾発射
-		m_turret.UpdateTurretPosition(Window::GetSize()); //砲台と弾の移動更新
+	//	m_tutorial.TutorialManager();
 
-		m_turret.TurretReloadProcessTime(); //砲台が修正した時からの時間を進める
+	//	switch (m_tutorial.GetPhase()) {
+	//	case TeachPhase::phaze_teach_move:
+	//		break;
+	//	case TeachPhase::phaze_teach_shoot:
+	//		break;
+	//	case TeachPhase::phaze_teach_hit:
+	//		m_create_meteorite_time += Time::delta_time;
 
-		m_turret.RenderTurretAndTurretCenterPoint(); //砲台と弾の描画処理
+	//		if (m_create_meteorite_time >= 3) {
+	//			m_tutorial_meteorite.push_back(std::make_unique<Meteorite>(double(std::rand() % 360), 50.0, Meteorite::Type::Normal, m_earth.GetPos()));
+	//			m_create_meteorite_time = 0;
+	//		}
 
-		m_turret.RenderTurret(); //砲台の描画
+	//		for (auto meteoriteIt = m_tutorial_meteorite.begin(); meteoriteIt != m_tutorial_meteorite.end();) {
+	//			(*meteoriteIt)->Update();
+	//			(*meteoriteIt)->Draw();
+	//			meteoriteIt++;
+	//		}
+	//		break;
+	//	}
 
-		m_tutorial.TutorialManager();
-
-		switch (m_tutorial.GetPhase()) {
-		case TeachPhase::phaze_teach_move:
-			break;
-		case TeachPhase::phaze_teach_shoot:
-			break;
-		case TeachPhase::phaze_teach_hit:
-			m_create_meteorite_time += Time::delta_time;
-
-			if (m_create_meteorite_time >= 2) {
-				m_tutorial_meteorite.push_back(Meteorite(double(std::rand() % 360), 650.0, Meteorite::Type::Normal, m_earth.GetPos()));
-				m_create_meteorite_time = 0;
-			}
-
-			break;
-		}
-
-		return this;
-	}
+	//	return this;
+	//}
 
 	if (m_count > 0) {
 		m_system.BackGround_Show(); //背景描画
@@ -86,13 +101,7 @@ StateBase* GameState::Loop() {
 		m_earth.Update(); //地球の更新
 		m_hp.Update(double(m_earth.GetHp()) / double(m_earth.GetMaxHp())); //地球のHPのUIの更新
 
-		m_turret.InputTurretPosition(); //プレイヤーの入力処理による移動
-
-		m_turret.UpdateTurretPosition(Window::GetSize()); //砲台と弾の移動更新
-
-		m_turret.RenderTurretAndTurretCenterPoint(); //砲台と弾の描画処理
-
-		m_turret.RenderTurret(); //砲台の描画
+		TurretOperate(false);
 
 		DrawStringToHandle(Window::GetSize().x / 2 - 40, Window::GetSize().y / 2 - 75, std::to_string(int(m_count + 1)).c_str(), 0xffff00, m_count_font, 0x000000);
 
@@ -156,7 +165,6 @@ StateBase* GameState::Loop() {
 				meteoriteIt++;
 			}
 		}
-		m_turret.InputTurretPosition(); //プレイヤーの入力処理による移動
 
 		for (auto meteoriteIt = meteorites.begin(); meteoriteIt != meteorites.end(); ) {
 			//砲台と隕石の当たり判定
@@ -169,15 +177,7 @@ StateBase* GameState::Loop() {
 			}
 		}
 
-		m_turret.TurretBrokenProcessTime(); //砲台が怯んだ時に修正するまでの時間を進める
-		m_turret.TurretReloadProcessTime(); //砲台が修正した時からの時間を進める
-
-		m_turret.InputTurretShoot(nullptr); //プレイヤーの入力処理による弾発射
-		m_turret.UpdateTurretPosition(Window::GetSize()); //砲台と弾の移動更新
-
-		m_turret.RenderTurretAndTurretCenterPoint(); //砲台と弾の描画処理
-
-		m_turret.RenderTurret(); //砲台の描画
+		TurretOperate(true);
 
 		std::vector<Ammo>& ammos = m_turret.GiveAmmo(); //弾の取得
 
@@ -247,5 +247,5 @@ StateBase* GameState::Loop() {
 }
 
 void GameState::Exit() {
-	m_tutorial_meteorite
+	m_tutorial_meteorite.clear();
 }

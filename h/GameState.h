@@ -13,7 +13,7 @@
 
 class GameState : public StateBase {
 public:
-	GameState() : m_count_font(CreateFontToHandle(NULL, 150, 7, DX_FONTTYPE_EDGE, -1, 8)){ m_system.LoadProgress(); }
+	GameState();
 
 	void Enter() override;
 	StateBase* Loop() override;
@@ -26,7 +26,7 @@ private:
 	int m_count_font = NULL;
 
 	double m_create_meteorite_time = 0;
-	std::vector<Meteorite> m_tutorial_meteorite;
+	std::vector<std::unique_ptr<Meteorite>> m_tutorial_meteorite;
 
 	Turret m_turret; //砲台
 
@@ -40,4 +40,6 @@ private:
 	TimeBar m_time;
 
 	Tutorial m_tutorial;
+
+	void TurretOperate(bool shot_flag = true, Tutorial* tutorial = nullptr);
 };

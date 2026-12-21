@@ -4,6 +4,8 @@
 
 #include	"../../../Matsunaga/Debug/Debug.h"
 
+#include	"../../../Matsunaga/SoundManager/SoundManager.h"
+
 #include <cmath>
 
 using namespace std;
@@ -120,6 +122,8 @@ void Turret::InputTurretShoot(Tutorial* ptr_class_tutorial) {
 		ammoes_.push_back(ammo);
 		is_turret_shoot_success = true;
 		if(ptr_class_tutorial != nullptr) ptr_class_tutorial->SetShootSuccessNum();
+
+		SoundManager::PlaySE(SoundManager::SoundID::TurretShot);
 	}
 }
 
