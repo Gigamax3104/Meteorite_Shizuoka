@@ -172,6 +172,7 @@
     <ClCompile Include="Matsunaga\Input\Input.cpp" />
     <ClCompile Include="Matsunaga\Meteorite\Effect\MeteoriteEffect.cpp" />
     <ClCompile Include="Matsunaga\Meteorite\Meteorite.cpp" />
+    <ClCompile Include="Matsunaga\SoundManager\SoundManager.cpp" />
     <ClCompile Include="Matsunaga\Vector\Vector.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -199,6 +200,7 @@
     <ClInclude Include="Matsunaga\Input\Input.h" />
     <ClInclude Include="Matsunaga\Meteorite\Effect\MeteoriteEffect.h" />
     <ClInclude Include="Matsunaga\Meteorite\Meteorite.h" />
+    <ClInclude Include="Matsunaga\SoundManager\SoundManager.h" />
     <ClInclude Include="Matsunaga\Transform\Transform.h" />
     <ClInclude Include="Matsunaga\Vector\Vector.h" />
   </ItemGroup>

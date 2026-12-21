@@ -15,7 +15,7 @@ using namespace std;
 Turret::Turret() :
 	position_(0.0, 0.0), center_position_(0.0, 0.0), move_radius_(100.0), move_clockwise_(false),
 	move_counter_clockwise_(false), degree_(0), speed_(1.0), input_shoot_(false), is_turret_broken_(false), turret_broken_process_time_(0.0),
-	turret_repair_time_(1.5), turret_hit_radius_(10), turret_reloading_process_time_(0.0), turret_shoot_span_(0.4), is_turret_reloaded_(true),
+	turret_repair_time_(1.5), turret_hit_radius_(10), turret_reloading_process_time_(0.0), turret_shoot_span_(0.7), is_turret_reloaded_(true),
 	turret_graphic_handle(0){}
 
 ////////////////////////////////////////////////////////////////////

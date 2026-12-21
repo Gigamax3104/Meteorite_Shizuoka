@@ -43,21 +43,58 @@ void GameState::Enter() {
 }
 
 StateBase* GameState::Loop() {
+	if (System::GetCurrentStage() == 1 && m_tutorial.GetPhase() != TeachPhase::phaze_null_terminate) {
+		m_system.BackGround_Show(); //背景描画
+
+		m_earth.Update(); //地球の更新
+
+		m_turret.InputTurretPosition(); //プレイヤーの入力処理による移動
+
+		m_turret.InputTurretShoot(&m_tutorial); //プレイヤーの入力処理による弾発射
+		m_turret.UpdateTurretPosition(Window::GetSize()); //砲台と弾の移動更新
+
+		m_turret.TurretReloadProcessTime(); //砲台が修正した時からの時間を進める
+
+		m_turret.RenderTurretAndTurretCenterPoint(); //砲台と弾の描画処理
+
+		m_turret.RenderTurret(); //砲台の描画
+
+		m_tutorial.TutorialManager();
+
+		switch (m_tutorial.GetPhase()) {
+		case TeachPhase::phaze_teach_move:
+			break;
+		case TeachPhase::phaze_teach_shoot:
+			break;
+		case TeachPhase::phaze_teach_hit:
+			m_create_meteorite_time += Time::delta_time;
+
+			if (m_create_meteorite_time >= 2) {
+				m_tutorial_meteorite.push_back(Meteorite(double(std::rand() % 360), 650.0, Meteorite::Type::Normal, m_earth.GetPos()));
+				m_create_meteorite_time = 0;
+			}
+
+			break;
+		}
+
+		return this;
+	}
+
 	if (m_count > 0) {
 		m_system.BackGround_Show(); //背景描画
 
 		m_earth.Update(); //地球の更新
 		m_hp.Update(double(m_earth.GetHp()) / double(m_earth.GetMaxHp())); //地球のHPのUIの更新
 
-		m_turret.InputTurretShoot(&m_tutorial); //プレイヤーの入力処理による弾発射
+		m_turret.InputTurretPosition(); //プレイヤーの入力処理による移動
+
 		m_turret.UpdateTurretPosition(Window::GetSize()); //砲台と弾の移動更新
 
 		m_turret.RenderTurretAndTurretCenterPoint(); //砲台と弾の描画処理
 
 		m_turret.RenderTurret(); //砲台の描画
 
-		int font = CreateFontToHandle(NULL, 150, 7, DX_FONTTYPE_EDGE, -1, 8);
-		DrawStringToHandle(Window::GetSize().x / 2 - 40, Window::GetSize().y / 2 - 75, std::to_string(int(m_count + 1)).c_str(), 0xffff00, font, 0x000000);
+		DrawStringToHandle(Window::GetSize().x / 2 - 40, Window::GetSize().y / 2 - 75, std::to_string(int(m_count + 1)).c_str(), 0xffff00, m_count_font, 0x000000);
 
 		m_count -= Time::delta_time;
 		if (m_count < 0) m_count = 0;
@@ -86,8 +123,6 @@ StateBase* GameState::Loop() {
 		m_time.Update((m_system.GetMaxLimitTime() - m_system.GetLimitTime()) / m_system.GetMaxLimitTime()); //時間のUIの更新
 
 		std::vector<std::unique_ptr<Meteorite>>& meteorites = m_system.GetMeteorite(); //隕石の取得
-
-		if(System::GetCurrentStage()) m_tutorial.TutorialManager();
 
 		m_earth.Update(); //地球の更新
 		m_hp.Update(double(m_earth.GetHp()) / double(m_earth.GetMaxHp())); //地球のHPのUIの更新
@@ -137,7 +172,7 @@ StateBase* GameState::Loop() {
 		m_turret.TurretBrokenProcessTime(); //砲台が怯んだ時に修正するまでの時間を進める
 		m_turret.TurretReloadProcessTime(); //砲台が修正した時からの時間を進める
 
-		m_turret.InputTurretShoot(&m_tutorial); //プレイヤーの入力処理による弾発射
+		m_turret.InputTurretShoot(nullptr); //プレイヤーの入力処理による弾発射
 		m_turret.UpdateTurretPosition(Window::GetSize()); //砲台と弾の移動更新
 
 		m_turret.RenderTurretAndTurretCenterPoint(); //砲台と弾の描画処理
@@ -173,6 +208,8 @@ StateBase* GameState::Loop() {
 					//弾の消滅
 					ammo->DestroyAmmo();
 					ammo = ammos.erase(ammo);
+
+					m_tutorial.SetHitSuccessNum();
 
 					isCollision = true;
 					break;
@@ -210,5 +247,5 @@ StateBase* GameState::Loop() {
 }
 
 void GameState::Exit() {
-
+	m_tutorial_meteorite
 }

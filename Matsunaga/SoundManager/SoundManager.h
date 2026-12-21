@@ -12,5 +12,4 @@ namespace SoundManager
 	void PlaySE(SoundID id); // 効果音を鳴らす関数
 	void PlayBGM(SoundID id); // BGMを鳴らす関数
 	void StopBGM(); // 現在再生しているBGMを止める関数
-	void 
 }

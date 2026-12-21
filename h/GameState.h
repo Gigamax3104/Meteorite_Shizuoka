@@ -13,7 +13,7 @@
 
 class GameState : public StateBase {
 public:
-	GameState() { m_system.LoadProgress(); }
+	GameState() : m_count_font(CreateFontToHandle(NULL, 150, 7, DX_FONTTYPE_EDGE, -1, 8)){ m_system.LoadProgress(); }
 
 	void Enter() override;
 	StateBase* Loop() override;
@@ -23,6 +23,10 @@ private:
 	int m_blackout_time = 0; //フェードアウト時間
 
 	double m_count = 2.99;
+	int m_count_font = NULL;
+
+	double m_create_meteorite_time = 0;
+	std::vector<Meteorite> m_tutorial_meteorite;
 
 	Turret m_turret; //砲台
 

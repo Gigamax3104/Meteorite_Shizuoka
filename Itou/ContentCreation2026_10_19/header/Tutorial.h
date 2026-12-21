@@ -77,4 +77,7 @@ public:
 	void InitTutorialValue();//チュートリアルに使う変数全てを初期化する
 	void ShowShootProgress();//射撃に関する進捗の表示
 	void ShowHitProgress();//命中に関する進捗の表示
+	void SetHitSuccessNum();//命中数をカウントするセッター
+
+	TeachPhase GetPhase() const { return teach_phase; } //フェーズの取得
 };

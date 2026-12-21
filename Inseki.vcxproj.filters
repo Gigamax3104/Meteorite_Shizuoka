@@ -33,12 +33,6 @@
     <ClCompile Include="cpp\ResultState.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Itou\ContentCreation2026_10_19\Ammo.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Itou\ContentCreation2026_10_19\Turret.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
     <ClCompile Include="Kihara\earth-master\Earth.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
@@ -60,9 +54,6 @@
     <ClCompile Include="Iwasaki\Window.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Itou\ContentCreation2026_10_19\Itou_Attention.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
     <ClCompile Include="Iwasaki\Time\Time.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
@@ -79,6 +70,21 @@
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Cpp\ChoiceStageState.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Itou\ContentCreation2026_10_19\cpp\Ammo.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Itou\ContentCreation2026_10_19\cpp\Turret.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Itou\ContentCreation2026_10_19\cpp\Tutorial.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Matsunaga\Debug\Debug.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Matsunaga\SoundManager\SoundManager.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
   </ItemGroup>
@@ -108,12 +114,6 @@
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="h\Player.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="Itou\ContentCreation2026_10_19\Ammo.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="Itou\ContentCreation2026_10_19\Turret.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Kihara\earth-master\Earth.h">
@@ -150,6 +150,24 @@
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="h\ChoiceStageState.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Itou\ContentCreation2026_10_19\header\Ammo.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Itou\ContentCreation2026_10_19\header\Turret.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Itou\ContentCreation2026_10_19\header\Tutorial.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Matsunaga\Debug\Debug.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Matsunaga\Transform\Transform.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Matsunaga\SoundManager\SoundManager.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
   </ItemGroup>
@@ -197,6 +215,12 @@
       <Filter>リソース ファイル</Filter>
     </Image>
     <Image Include="画像\Win.png">
+      <Filter>リソース ファイル</Filter>
+    </Image>
+    <Image Include="SupportUIMoveLeft.png">
+      <Filter>リソース ファイル</Filter>
+    </Image>
+    <Image Include="SupportUIMoveRight.png">
       <Filter>リソース ファイル</Filter>
     </Image>
   </ItemGroup>
