@@ -229,7 +229,7 @@
     <None Include="Matsunaga\Meteorite\Meteorite.mv1" />
   </ItemGroup>
   <ItemGroup>
-    <Media Include="Matsunaga\Sounds\EarthShieldCollision.wav" />
+    <Media Include="Matsunaga\Sounds\EarthShieldCollision1.wav" />
     <Media Include="Matsunaga\Sounds\MeteoriteDestroy1.mp3" />
     <Media Include="Matsunaga\Sounds\MeteoriteDestroy2.wav" />
     <Media Include="Matsunaga\Sounds\MeteoriteDestroy3.wav" />

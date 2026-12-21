@@ -21,7 +21,7 @@ namespace SoundManager
 		}
 		soundHandles[static_cast<int>(SoundID::MeteoriteDestroy)] = LoadSoundMem("Matsunaga/Sounds/MeteoriteDestroy3.wav");
 		soundHandles[static_cast<int>(SoundID::TurretShot)] = LoadSoundMem("Matsunaga/Sounds/TurretShot2.wav");
-		soundHandles[static_cast<int>(SoundID::EarthShieldBreak)] = LoadSoundMem("Matsunaga/Sounds/EarthShieldCollision.wav");
+		soundHandles[static_cast<int>(SoundID::EarthShieldBreak)] = LoadSoundMem("Matsunaga/Sounds/EarthShieldCollision1.wav");
 		// soundHandles[static_cast<int>(SoundID::)] = LoadSoundMem("../Sounds/");
 	}
 
