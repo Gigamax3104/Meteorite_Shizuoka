@@ -51,4 +51,6 @@ private:
 	int attackDamage = 1;
 	int hp = 1;
 	int maxHp;
+
+	unsigned int sphereColor = 0xffffff;
 };

@@ -15,7 +15,7 @@ namespace MeteoriteEffect
     int imgCrossFlare = -1;
 
     // 誘爆用の小爆発を起こす内部関数（colorTypeを引き継ぐ）
-    void SpawnSubExplosion(Vector3 pos, float scale, Meteorite::Type speedType)
+    void SpawnSubExplosion(Vector3 pos, float scale, Meteorite::Type effectType)
     {
         // 小閃光
         Particle flash{};
@@ -24,7 +24,7 @@ namespace MeteoriteEffect
         flash.alpha = 255;
         flash.life = flash.maxLife = 6;
         flash.type = 4;
-        flash.speedType = speedType;
+        flash.effectType = effectType;
         flash.isActive = true;
         particles.push_back(flash);
 
@@ -49,7 +49,7 @@ namespace MeteoriteEffect
             fire.alpha = 240;
             fire.life = fire.maxLife = 25 + GetRand(15);
             fire.type = 3;
-            fire.speedType = speedType;
+            fire.effectType = effectType;
             fire.isActive = true;
             particles.push_back(fire);
         }
@@ -73,13 +73,13 @@ namespace MeteoriteEffect
             s.alpha = 255;
             s.life = s.maxLife = 15 + GetRand(15);
             s.type = 2;
-            s.speedType = speedType;
+            s.effectType = effectType;
             s.isActive = true;
             particles.push_back(s);
         }
     }
 
-    void SpawnMeteoriteExplosion(Vector3 centerPos, Meteorite::Type speedType)
+    void SpawnMeteoriteExplosion(Vector3 centerPos, Meteorite::Type effectType)
     {
         if (particles.size() > 800)
         {
@@ -95,7 +95,7 @@ namespace MeteoriteEffect
             flash.alpha = 255;
             flash.life = flash.maxLife = 10;
             flash.type = 4;
-            flash.speedType = speedType;
+            flash.effectType = effectType;
             flash.isActive = true;
             particles.push_back(flash);
 
@@ -106,7 +106,7 @@ namespace MeteoriteEffect
             flare.alpha = 255;
             flare.life = flare.maxLife = 12;
             flare.type = 4;
-            flare.speedType = speedType;
+            flare.effectType = effectType;
             flare.isActive = true;
             particles.push_back(flare);
         }
@@ -121,7 +121,7 @@ namespace MeteoriteEffect
             wave.life = wave.maxLife = 20 + i * 8;
             wave.type = 1;
             wave.rotSpeed = 38.0f - i * 10.0f;
-            wave.speedType = speedType;
+            wave.effectType = effectType;
             wave.isActive = true;
             particles.push_back(wave);
         }
@@ -147,7 +147,7 @@ namespace MeteoriteEffect
             smoke.alpha = 200;
             smoke.life = smoke.maxLife = 50 + GetRand(30);
             smoke.type = 5;
-            smoke.speedType = speedType;
+            smoke.effectType = effectType;
             smoke.isActive = true;
             particles.push_back(smoke);
         }
@@ -173,7 +173,7 @@ namespace MeteoriteEffect
             fire.alpha = 255;
             fire.life = fire.maxLife = 30 + GetRand(25);
             fire.type = 3;
-            fire.speedType = speedType;
+            fire.effectType = effectType;
             fire.isActive = true;
             particles.push_back(fire);
         }
@@ -197,7 +197,7 @@ namespace MeteoriteEffect
             p.alpha = 255;
             p.life = p.maxLife = 50 + GetRand(30);
             p.type = 0;
-            p.speedType = speedType;
+            p.effectType = effectType;
             p.isActive = true;
             particles.push_back(p);
         }
@@ -221,7 +221,7 @@ namespace MeteoriteEffect
             s.alpha = 255;
             s.life = s.maxLife = 20 + GetRand(25);
             s.type = 2;
-            s.speedType = speedType;
+            s.effectType = effectType;
             s.isActive = true;
             particles.push_back(s);
         }
@@ -239,7 +239,7 @@ namespace MeteoriteEffect
             seed.velocity = Vector3::zero;
             seed.life = seed.maxLife = 4 + i * 4;
             seed.type = 6;
-            seed.speedType = speedType; // 誘爆にも色を引き継ぐ
+            seed.effectType = effectType; // 誘爆にも色を引き継ぐ
             seed.isActive = true;
             particles.push_back(seed);
         }
@@ -258,7 +258,7 @@ namespace MeteoriteEffect
             {
                 if (p.type == 6)
                 {
-                    SpawnSubExplosion(p.position, 0.7f, p.speedType);
+                    SpawnSubExplosion(p.position, 0.7f, p.effectType);
                 }
                 p.isActive = false;
                 continue;
@@ -312,7 +312,7 @@ namespace MeteoriteEffect
                         trail.alpha = 140;
                         trail.life = trail.maxLife = 10;
                         trail.type = 5;
-                        trail.speedType = p.speedType;
+                        trail.effectType = p.effectType;
                         trail.isActive = true;
                         particles.push_back(trail);
                     }
@@ -439,10 +439,10 @@ namespace MeteoriteEffect
             if (!p.isActive || p.type == 0 || p.type == 5 || p.type == 6) continue;
 
             // 色が変わった時だけ SetDrawBright を呼ぶ
-            if (p.speedType != currentSpeedType)
+            if (p.effectType != currentSpeedType)
             {
-                currentSpeedType = p.speedType;
-                switch (p.speedType)
+                currentSpeedType = p.effectType;
+                switch (p.effectType)
                 {
                 case Meteorite::Type::Hard:   SetDrawBright(255, 45, 35);  break;
                 case Meteorite::Type::Normal: SetDrawBright(255, 165, 50); break;
