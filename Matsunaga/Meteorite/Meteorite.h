@@ -46,7 +46,7 @@ private:
 	Vector2 direction;
 	double angleFromEarth;
 	Type type;
-	double speed;
+	double speed = 0;
 	int radius;
 	int attackDamage = 1;
 	int hp = 1;
