@@ -63,6 +63,7 @@ public:
 	void TeachHit();//移動、射撃、命中までの流れを説明する
 	void CheckMove();//移動ができているか確認する
 	void SetShootSuccessNum();//射撃成功回数を加算するセッター
+	void SetShootSuccessNum(int value);//射撃成功回数を特定の値に変更するセッター
 	bool CheckProgress(double target_value,double border);//指定秒数を超過しているかチェックする
 	void SetSupportUIPosition(Vector2 turret_position,double turret_degree);//プレイヤーの移動方向を示すUIの位置を決定する
 	void DrawUIMoveSupport(double turret_degree,Vector2 turret_position);//プレイヤーの移動方向を示すUIを描画する
