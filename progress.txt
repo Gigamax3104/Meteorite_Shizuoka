@@ -1,3 +1,0 @@
-# ステージクリア進行状況 (0: 未クリア, 1: クリア済み)
-stage1_cleared=1
-stage2_cleared=0
