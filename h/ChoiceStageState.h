@@ -15,6 +15,8 @@ public:
 private:
 	int m_screen = NULL;
 
+	int m_font = NULL;
+
 	enum STAGE { BACKGROUND, STAGE_1, STAGE_2, STAGE_3, STAGE_4, STAGE_5, STAGE_SIZE };
 
 	Vector2 m_image_scale[STAGE::STAGE_SIZE] { Vector2(0.5, 0.36), Vector2(0.1, 0.1), Vector2(0.1, 0.1), Vector2(0.1, 0.1), Vector2(0.1, 0.1), Vector2(0.1, 0.1) };

@@ -1,4 +1,4 @@
-#include	"../h/TitleState.h"
+﻿#include	"../h/TitleState.h"
 #include	"../h/ChoiceStageState.h"
 #include	"../h/GameState.h"
 
@@ -7,7 +7,9 @@
 
 #include	"DxLib.h"
 
-ChoiceStageState::ChoiceStageState(int screen, StateBase* state) : m_before_state(state){ if (screen != NULL) m_screen = screen; }
+ChoiceStageState::ChoiceStageState(int screen, StateBase* state)
+	: m_before_state(state),m_font(CreateFontToHandle(NULL, 40, 4, DX_FONTTYPE_EDGE, -1, 3))
+{ if (screen != NULL) m_screen = screen; }
 
 void ChoiceStageState::Enter() {
 	m_system.Init();
@@ -70,5 +72,6 @@ StateBase* ChoiceStageState::Loop() {
 		}
 	}
 
+	DrawStringToHandle(10, 15, "戻る : Xキー or BackSpaceキー", 0x000000, m_font, 0xffffff);
 	return this;
 }
