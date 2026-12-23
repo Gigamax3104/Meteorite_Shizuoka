@@ -34,11 +34,11 @@ Meteorite::Meteorite(double angle, int radius, Type type, Vector2 earthPosition,
 		switch (type)
 		{
 		case Type::Hard:
-			speed = 55;
+			speed = 60;
 			this->hp = 3;
 			break;
 		case Type::Normal:
-			speed = 55;
+			speed = 60;
 			this->hp = 1;
 			break;
 		case Type::Fast:

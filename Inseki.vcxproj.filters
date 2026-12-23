@@ -247,5 +247,11 @@
     <Media Include="Matsunaga\Sounds\EarthShieldCollision1.wav">
       <Filter>リソース ファイル</Filter>
     </Media>
+    <Media Include="Matsunaga\Sounds\EarthShieldCollision2.wav">
+      <Filter>リソース ファイル</Filter>
+    </Media>
+    <Media Include="Matsunaga\Sounds\EarthDestroy.wav">
+      <Filter>リソース ファイル</Filter>
+    </Media>
   </ItemGroup>
 </Project>

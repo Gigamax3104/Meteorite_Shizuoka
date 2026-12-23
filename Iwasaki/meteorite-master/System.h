@@ -99,6 +99,8 @@ public:
 	// 残り制限時間を取得するゲッター
 	double GetLimitTime() const { return limitTime; }
 
+	int GetBackGround() const { return bgHandle != -1 ? bgHandle : NULL; }
+
     void BackGround_Show() {
         if (bgHandle != -1) DrawExtendGraph(0, 0, Window::GetSize().x, Window::GetSize().y, bgHandle, FALSE);
     }

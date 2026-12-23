@@ -24,7 +24,7 @@ StateBase* ResultState::Draw() {
 			m_image[RESULT::CHOICESTAGE].ExDraw_Scale(m_image_pos[RESULT::CHOICESTAGE], m_image_scale[RESULT::CHOICESTAGE]);
 			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 
-			if (((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)) return new ChoiceStageState(m_screen, new ResultState(m_resultFlag));
+			if (((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)) return new ChoiceStageState(m_system.GetBackGround(), new ResultState(m_resultFlag));
 		}
 		else if (Collision::PointAndRect(m_player.GetPos(), m_image_pos[RESULT::RETRY],
 			m_image[RESULT::RETRY].Get_ImageGraphSize() * m_image_scale[RESULT::RETRY])) {
@@ -57,8 +57,7 @@ StateBase* ResultState::Draw() {
 		}
 	}
 	else {
-		if(m_alpha != 255) DrawGraph(0, 0, m_screen, FALSE);
-		else m_system.BackGround_Show();
+		m_system.BackGround_Show();
 
 		m_image[RESULT::LOSE_BACKGROUND].ExDraw_Scale(m_image_pos[RESULT::LOSE_BACKGROUND], m_image_scale[RESULT::LOSE_BACKGROUND]);
 
@@ -75,7 +74,7 @@ StateBase* ResultState::Draw() {
 			m_image[RESULT::CHOICESTAGE].ExDraw_Scale(m_image_pos[RESULT::CHOICESTAGE], m_image_scale[RESULT::CHOICESTAGE]);
 			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 
-			if (((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)) return new ChoiceStageState(m_screen, new ResultState(m_resultFlag));
+			if (((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)) return new ChoiceStageState(m_system.GetBackGround(), new ResultState(m_resultFlag));
 		}
 		else if (Collision::PointAndRect(m_player.GetPos(), m_image_pos[RESULT::RETRY],
 			m_image[RESULT::RETRY].Get_ImageGraphSize() * m_image_scale[RESULT::RETRY])) {

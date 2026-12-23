@@ -16,6 +16,7 @@ GameState::GameState()
 m_tutorial_meteorite(NULL){
 	m_system.LoadProgress();
 }
+
 void GameState::TurretOperate(bool shot_flag, Tutorial* tutorial) {
 	m_turret.InputTurretPosition(); //プレイヤーの入力処理による移動
 	
@@ -62,38 +63,68 @@ void GameState::Enter() {
 }
 
 StateBase* GameState::Loop() {
-	//if (System::GetCurrentStage() == 1 && m_tutorial.GetPhase() != TeachPhase::phaze_null_terminate) {
-	//	m_system.BackGround_Show(); //背景描画
+	if (System::GetCurrentStage() == 1 && m_tutorial.GetPhase() != TeachPhase::phaze_null_terminate && !m_tutorialSkip_flag) {
+		m_system.BackGround_Show(); //背景描画
 
-	//	m_earth.Update(); //地球の更新
+		m_earth.Update(); //地球の更新
 
-	//	TurretOperate(true, &m_tutorial);
+		TurretOperate(true, &m_tutorial);
 
-	//	m_tutorial.TutorialManager();
+		m_tutorial.TutorialManager();
 
-	//	switch (m_tutorial.GetPhase()) {
-	//	case TeachPhase::phaze_teach_move:
-	//		break;
-	//	case TeachPhase::phaze_teach_shoot:
-	//		break;
-	//	case TeachPhase::phaze_teach_hit:
-	//		m_create_meteorite_time += Time::delta_time;
+		if (m_tutorial.GetPhase() == TeachPhase::phaze_teach_hit) {
+			m_create_meteorite_time += Time::delta_time;
 
-	//		if (m_create_meteorite_time >= 3) {
-	//			m_tutorial_meteorite.push_back(std::make_unique<Meteorite>(double(std::rand() % 360), 50.0, Meteorite::Type::Normal, m_earth.GetPos()));
-	//			m_create_meteorite_time = 0;
-	//		}
+			if (m_create_meteorite_time >= 3) {
+				m_tutorial_meteorite.push_back(std::make_unique<Meteorite>(double(std::rand() % 360), 30.0, Meteorite::Type::Normal, m_earth.GetPos()));
+				m_create_meteorite_time = 0;
+			}
 
-	//		for (auto meteoriteIt = m_tutorial_meteorite.begin(); meteoriteIt != m_tutorial_meteorite.end();) {
-	//			(*meteoriteIt)->Update();
-	//			(*meteoriteIt)->Draw();
-	//			meteoriteIt++;
-	//		}
-	//		break;
-	//	}
+			std::vector<std::unique_ptr<Meteorite>>& meteorites = m_tutorial_meteorite;
 
-	//	return this;
-	//}
+			for (auto meteoriteIt = meteorites.begin(); meteoriteIt != meteorites.end();) {
+				(*meteoriteIt)->Update();
+				(*meteoriteIt)->Draw();
+
+				if (Collision::CircleAndCircle(m_earth.GetPos(), m_earth.GetBarrierRadius(), (*meteoriteIt)->Position(), (*meteoriteIt)->Radius()))
+					meteoriteIt = meteorites.erase(meteoriteIt);
+				else meteoriteIt++;
+			}
+
+			for (auto ammo = m_turret.GiveAmmo().begin(); ammo != m_turret.GiveAmmo().end();) {
+				bool isCollision = false;
+
+				for (auto meteoriteIt = meteorites.begin(); meteoriteIt != meteorites.end();) {
+					if (Collision::CircleAndCircle((ammo)->Position(), (ammo)->Radius(), (*meteoriteIt)->Position(), (*meteoriteIt)->Radius())) {
+						(*meteoriteIt)->Destroy();
+						meteoriteIt = meteorites.erase(meteoriteIt);
+
+						ammo->DestroyAmmo();
+						ammo = m_turret.GiveAmmo().erase(ammo);
+
+						m_tutorial.SetHitSuccessNum();
+
+						isCollision = true;
+						break;
+					}
+					else meteoriteIt++;
+				}
+
+				if (!isCollision) ammo++;
+			}
+
+			MeteoriteEffect::UpdateParticles();
+			MeteoriteEffect::DrawParticles();
+		}
+
+		SetFontSize(40);
+		DrawString(Window::GetSize().x - GetFontSize() * 18, Window::GetSize().y - GetFontSize(), "チュートリアルスキップ : ENTERキー", 0xffffff);
+		SetFontSize(20);
+
+		if (m_turret.GiveInput().GetKeyDown(KEY_INPUT_RETURN)) m_tutorialSkip_flag = true;
+
+		return this;
+	}
 
 	if (m_count > 0) {
 		m_system.BackGround_Show(); //背景描画
@@ -209,8 +240,6 @@ StateBase* GameState::Loop() {
 					ammo->DestroyAmmo();
 					ammo = ammos.erase(ammo);
 
-					m_tutorial.SetHitSuccessNum();
-
 					isCollision = true;
 					break;
 				}
@@ -248,4 +277,6 @@ StateBase* GameState::Loop() {
 
 void GameState::Exit() {
 	m_tutorial_meteorite.clear();
+
+	MeteoriteEffect::ClearAll();
 }

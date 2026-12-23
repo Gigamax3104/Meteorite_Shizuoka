@@ -15,6 +15,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 	SetDrawScreen(DX_SCREEN_BACK);
 
+	std::srand(unsigned int(std::time(NULL)));
+
 	try {
 		StateBase* state = new TitleState;
 		state->Enter();
@@ -26,7 +28,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 			ClearDrawScreen();
 
-			StateBase* next = state->Loop();
+			StateBase* next = state;
+			if(GetActiveFlag() == TRUE) next = state->Loop();
 
 			if (state != next) {
 				state->Exit();
@@ -39,7 +42,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 			WaitTimer(1000 / 60);
 			ScreenFlip();
 			if (CheckHitKey(KEY_INPUT_ESCAPE) == 1) break;
-			if (ProcessMessage() == -1) break;
 		}
 	}
 	catch (ErrorMassage massage) {

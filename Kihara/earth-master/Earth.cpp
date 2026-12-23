@@ -171,6 +171,16 @@ void Earth::Update() {
             return;
         }
 
+        if (m_destroyTime >= 1.5f && !m_soundPlay_flag) {
+            SoundManager::PlaySE(SoundManager::SoundID::EarthDestroy);
+            m_soundPlay_flag = true;
+        }
+
+        if (m_destroyTime >= 4.0f && !m_soundPlay2_flag) {
+            SoundManager::PlaySE(SoundManager::SoundID::EarthDestroy);
+            m_soundPlay2_flag = true;
+        }
+
         DrawDestroyEffect();
         if (m_destroyTime < 1.2f) {
             DrawImpactParticles(now);
@@ -568,8 +578,9 @@ void Earth::OnHit(
     SoundManager::PlaySE(SoundManager::SoundID::EarthShieldBreak);
 
     // HPが0になったら崩壊開始
-    if (m_hp <= 0)
+    if (m_hp <= 0) {
         StartDestroyEffect();
+    }
 }
 
 // ========================================

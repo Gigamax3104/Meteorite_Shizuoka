@@ -794,4 +794,7 @@ public:
         int grHandle,
         float rotY
     );
+
+    bool m_soundPlay_flag = false;
+    bool m_soundPlay2_flag = false;
 };

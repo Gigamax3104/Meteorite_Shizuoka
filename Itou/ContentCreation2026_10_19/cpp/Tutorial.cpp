@@ -1,7 +1,6 @@
 ﻿#include "../header/Tutorial.h"
 
 
-
 const char* TUTORIAL_MESSAGE[] = {
 	"右への移動",//0
 	"左への移動",
@@ -48,8 +47,6 @@ void Tutorial::InitupportUI() {
 }
 
 void Tutorial::TutorialManager() {
-	DrawFormatString(0, 0, 0xffffff, "%d", teach_phase);
-
 	switch (teach_phase) {
 	case phaze_none:
 		break;
@@ -105,23 +102,23 @@ void Tutorial::SetTutorialPhaze(int whitch) {
 }
 
 void Tutorial::TeachMove() {
-	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + 15 * 0, 0xffffff, "%s", TUTORIAL_MESSAGE[5]);
-	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + 15 * 1, 0xffffff, "%s", TUTORIAL_MESSAGE[6]);
-	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + 15 * 2, 0xffffff, "%s", TUTORIAL_MESSAGE[7]);
-	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + 15 * 3, 0xffffff, "%s", TUTORIAL_MESSAGE[8]);
+	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + GetFontSize() * 0, 0xffffff, "%s", TUTORIAL_MESSAGE[5]);
+	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + GetFontSize() * 1, 0xffffff, "%s", TUTORIAL_MESSAGE[6]);
+	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + GetFontSize() * 2, 0xffffff, "%s", TUTORIAL_MESSAGE[7]);
+	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + GetFontSize() * 3, 0xffffff, "%s", TUTORIAL_MESSAGE[8]);
 }
 
 void Tutorial::TeachShoot() {
-	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + 15 * 0, 0xffffff, "%s", TUTORIAL_MESSAGE[9]);
-	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + 15 * 1, 0xffffff, "%s", TUTORIAL_MESSAGE[10]);
-	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + 15 * 2, 0xffffff, "%s", TUTORIAL_MESSAGE[11]);
-	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + 15 * 3, 0xffffff, "%s", TUTORIAL_MESSAGE[14]);
+	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + GetFontSize() * 0, 0xffffff, "%s", TUTORIAL_MESSAGE[9]);
+	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + GetFontSize() * 1, 0xffffff, "%s", TUTORIAL_MESSAGE[10]);
+	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + GetFontSize() * 2, 0xffffff, "%s", TUTORIAL_MESSAGE[11]);
+	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + GetFontSize() * 3, 0xffffff, "%s", TUTORIAL_MESSAGE[14]);
 }
 
 void Tutorial::TeachHit() {
-	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + 15 * 0, 0xffffff, "%s", TUTORIAL_MESSAGE[3]);
-	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + 15 * 1, 0xffffff, "%s", TUTORIAL_MESSAGE[13]);
-	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + 15 * 2, 0xffffff, "%s", TUTORIAL_MESSAGE[14]);
+	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + GetFontSize() * 0, 0xffffff, "%s", TUTORIAL_MESSAGE[3]);
+	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + GetFontSize() * 1, 0xffffff, "%s", TUTORIAL_MESSAGE[13]);
+	DrawFormatString(draw_tutorial_teach_position.x, draw_tutorial_teach_position.y + GetFontSize() * 2, 0xffffff, "%s", TUTORIAL_MESSAGE[14]);
 }
 
 void Tutorial::CheckMove() {
@@ -176,27 +173,27 @@ void Tutorial::ShowMoveProgress() {
 	DrawFormatString(draw_position_progress_message.x, draw_position_progress_message.y, 0xffffff, "%s", TUTORIAL_MESSAGE[5]);
 	if (is_move_left_completed && is_move_right_completed) {
 		draw_width_move_message = GetDrawFormatStringWidth("%s", TUTORIAL_MESSAGE[5]);
-		DrawFormatString(draw_position_progress_message.x + draw_width_move_message + 15, draw_position_progress_message.y, 0xffffff, "%s", TUTORIAL_MESSAGE[4]);
+		DrawFormatString(draw_position_progress_message.x + draw_width_move_message + GetFontSize(), draw_position_progress_message.y, 0xffffff, "%s", TUTORIAL_MESSAGE[4]);
 	}
 
 	//右移動のチュートリアルの進捗を確認する
-	DrawFormatString(draw_position_progress_message.x, draw_position_progress_message.y + 15, 0xffffff, "%s", TUTORIAL_MESSAGE[0]);
+	DrawFormatString(draw_position_progress_message.x, draw_position_progress_message.y + GetFontSize(), 0xffffff, "%s", TUTORIAL_MESSAGE[0]);
 	draw_width_move_right_message = GetDrawFormatStringWidth("%s", TUTORIAL_MESSAGE[0]);
 	if (is_move_right_completed) {
-		DrawFormatString(draw_position_progress_message.x + draw_width_move_right_message + 15, draw_position_progress_message.y + 15, 0xffffff, "%s", TUTORIAL_MESSAGE[4]);
+		DrawFormatString(draw_position_progress_message.x + draw_width_move_right_message + GetFontSize(), draw_position_progress_message.y + GetFontSize(), 0xffffff, "%s", TUTORIAL_MESSAGE[4]);
 	}
 	else {
-		DrawFormatString(draw_position_progress_message.x + draw_width_move_right_message + 15, draw_position_progress_message.y + 15, 0xffffff, "%.1f s / %d s", check_move_right_time, move_complete_seconds);
+		DrawFormatString(draw_position_progress_message.x + draw_width_move_right_message + GetFontSize(), draw_position_progress_message.y + GetFontSize(), 0xffffff, "%.1f s / %d s", check_move_right_time, move_complete_seconds);
 	}
 
 	//左移動のチュートリアルの進捗を確認する
-	DrawFormatString(draw_position_progress_message.x, draw_position_progress_message.y + 15 * 2, 0xffffff, "%s", TUTORIAL_MESSAGE[1]);
+	DrawFormatString(draw_position_progress_message.x, draw_position_progress_message.y + GetFontSize() * 2, 0xffffff, "%s", TUTORIAL_MESSAGE[1]);
 	draw_width_move_left_message = GetDrawFormatStringWidth("%s", TUTORIAL_MESSAGE[0]);
 	if (is_move_left_completed) {
-		DrawFormatString(draw_position_progress_message.x + draw_width_move_left_message + 15, draw_position_progress_message.y + 15 * 2, 0xffffff, "%s", TUTORIAL_MESSAGE[4]);
+		DrawFormatString(draw_position_progress_message.x + draw_width_move_left_message + GetFontSize(), draw_position_progress_message.y + GetFontSize() * 2, 0xffffff, "%s", TUTORIAL_MESSAGE[4]);
 	}
 	else {
-		DrawFormatString(draw_position_progress_message.x + draw_width_move_left_message + 15, draw_position_progress_message.y + 15 * 2, 0xffffff, "%.1f s / %d s", check_move_left_time, move_complete_seconds);
+		DrawFormatString(draw_position_progress_message.x + draw_width_move_left_message + GetFontSize(), draw_position_progress_message.y + GetFontSize() * 2, 0xffffff, "%.1f s / %d s", check_move_left_time, move_complete_seconds);
 	}
 }
 
@@ -223,15 +220,15 @@ void Tutorial::ShowShootProgress() {
 	DrawFormatString(draw_position_progress_message.x, draw_position_progress_message.y, 0xffffff, "%s", TUTORIAL_MESSAGE[9]);
 	if (is_shoot_tutorial_completed) {
 		draw_width_shoot_message = GetDrawFormatStringWidth("%s", TUTORIAL_MESSAGE[9]);
-		DrawFormatString(draw_position_progress_message.x + draw_width_shoot_message + 15, draw_position_progress_message.y, 0xffffff, "%s", TUTORIAL_MESSAGE[4]);
+		DrawFormatString(draw_position_progress_message.x + draw_width_shoot_message + GetFontSize(), draw_position_progress_message.y, 0xffffff, "%s", TUTORIAL_MESSAGE[4]);
 	}
-	DrawFormatString(draw_position_progress_message.x, draw_position_progress_message.y + 15, 0xffffff, "%s", TUTORIAL_MESSAGE[2]);
+	DrawFormatString(draw_position_progress_message.x, draw_position_progress_message.y + GetFontSize(), 0xffffff, "%s", TUTORIAL_MESSAGE[2]);
 	draw_width_shoot_progress_message = GetDrawFormatStringWidth("%s", TUTORIAL_MESSAGE[2]);
 	if (is_shoot_tutorial_completed) {
-		DrawFormatString(draw_position_progress_message.x + draw_width_shoot_progress_message + 15, draw_position_progress_message.y + 15, 0xffffff, "%s", TUTORIAL_MESSAGE[4]);
+		DrawFormatString(draw_position_progress_message.x + draw_width_shoot_progress_message + GetFontSize(), draw_position_progress_message.y + GetFontSize(), 0xffffff, "%s", TUTORIAL_MESSAGE[4]);
 	}
 	else {
-		DrawFormatString(draw_position_progress_message.x + draw_width_shoot_progress_message + 15, draw_position_progress_message.y + 15, 0xffffff, "%d 回 / %d 回", shoot_success_num, how_much_shoot_success_to_complete);
+		DrawFormatString(draw_position_progress_message.x + draw_width_shoot_progress_message + GetFontSize(), draw_position_progress_message.y + GetFontSize(), 0xffffff, "%d 回 / %d 回", shoot_success_num, how_much_shoot_success_to_complete);
 	}
 }
 
@@ -244,13 +241,13 @@ void Tutorial::ShowHitProgress() {
 	}
 
 	//命中のチュートリアルの進捗を表示する
-	DrawFormatString(draw_position_progress_message.x, draw_position_progress_message.y + 15, 0xffffff, "%s", TUTORIAL_MESSAGE[12]);
+	DrawFormatString(draw_position_progress_message.x, draw_position_progress_message.y + GetFontSize(), 0xffffff, "%s", TUTORIAL_MESSAGE[12]);
 	draw_width_hit_progress_message = GetDrawFormatStringWidth("%s", TUTORIAL_MESSAGE[12]);
 	if (is_hit_tutorial_completed) {
-		DrawFormatString(draw_position_progress_message.x + draw_width_hit_progress_message + 15, draw_position_progress_message.y + 15, 0xffffff, "%s", TUTORIAL_MESSAGE[4]);
+		DrawFormatString(draw_position_progress_message.x + draw_width_hit_progress_message + GetFontSize(), draw_position_progress_message.y + GetFontSize(), 0xffffff, "%s", TUTORIAL_MESSAGE[4]);
 	}
 	else {
-		DrawFormatString(draw_position_progress_message.x + draw_width_hit_progress_message + 15, draw_position_progress_message.y + 15, 0xffffff, "%d 回 / %d 回", hit_success_num, how_much_hit_success_to_complete);
+		DrawFormatString(draw_position_progress_message.x + draw_width_hit_progress_message + GetFontSize(), draw_position_progress_message.y + GetFontSize(), 0xffffff, "%d 回 / %d 回", hit_success_num, how_much_hit_success_to_complete);
 	}
 }
 

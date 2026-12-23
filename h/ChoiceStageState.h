@@ -6,7 +6,7 @@
 
 class ChoiceStageState : public StateBase{
 public:
-	ChoiceStageState(int title_screen = NULL,StateBase* state = nullptr);
+	ChoiceStageState(int screen = NULL,StateBase* state = nullptr);
 
 	void Enter() override;
 	StateBase* Loop() override;

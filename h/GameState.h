@@ -25,6 +25,7 @@ private:
 	double m_count = 2.99;
 	int m_count_font = NULL;
 
+	bool m_tutorialSkip_flag = false;
 	double m_create_meteorite_time = 0;
 	std::vector<std::unique_ptr<Meteorite>> m_tutorial_meteorite;
 

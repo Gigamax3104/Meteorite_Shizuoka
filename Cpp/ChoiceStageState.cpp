@@ -7,7 +7,7 @@
 
 #include	"DxLib.h"
 
-ChoiceStageState::ChoiceStageState(int title_screen, StateBase* state) : m_before_state(state){ if (title_screen != NULL) m_screen = title_screen; }
+ChoiceStageState::ChoiceStageState(int screen, StateBase* state) : m_before_state(state){ if (screen != NULL) m_screen = screen; }
 
 void ChoiceStageState::Enter() {
 	m_system.Init();
@@ -33,10 +33,8 @@ StateBase* ChoiceStageState::Loop() {
 	if (m_player.GetInput().GetKeyDown(KEY_INPUT_X) || m_player.GetInput().GetKeyDown(KEY_INPUT_BACK))
 		return m_before_state;
 
-
-
 	//背景描画(ここでタイトル画面をそのまま表示するようにする)
-	DrawGraph(0, 0, m_screen, FALSE);
+	DrawExtendGraph(0, 0, Window::GetSize().x, Window::GetSize().y, m_screen, FALSE);
 
 	//後ろ部分を少し透明にする
 	SetDrawBlendMode(DX_BLENDMODE_ALPHA, 130);
