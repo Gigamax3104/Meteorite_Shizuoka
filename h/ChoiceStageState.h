@@ -13,9 +13,9 @@ public:
 	void Exit() override { if (m_screen != -1 && m_screen != NULL) DeleteGraph(m_screen); }
 
 private:
-	int m_screen = NULL;
+	int m_screen = NULL; //背景
 
-	int m_font = NULL;
+	int m_font = NULL; //戻るボタンのフォント
 
 	enum STAGE { BACKGROUND, STAGE_1, STAGE_2, STAGE_3, STAGE_4, STAGE_5, STAGE_SIZE };
 

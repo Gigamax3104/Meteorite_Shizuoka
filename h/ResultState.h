@@ -14,12 +14,12 @@ public:
 	void Exit() override;
 
 private:
-	int m_alpha = 0;
-	double m_alpha_speed = 0;
+	int m_alpha = 0; //透明度管理
+	double m_alpha_speed = 0; //透明にする速さ
 
-	int m_screen = NULL;
+	int m_screen = NULL; //背景
 
-	bool m_resultFlag = true;
+	bool m_resultFlag = true; //ゲームクリア or ゲームオーバー
 
 	enum RESULT { WIN_BACKGROUND, LOSE_BACKGROUND, CHOICESTAGE, RETRY, NEXTSTAGE, RESULT_SIZE };
 

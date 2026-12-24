@@ -121,8 +121,11 @@ void Turret::InputTurretShoot(Tutorial* ptr_class_tutorial) {
 		ammo.InitAmmoGraphicHandle();
 		ammoes_.push_back(ammo);
 		is_turret_shoot_success = true;
-		if(ptr_class_tutorial != nullptr && ptr_class_tutorial->GetPhase() != TeachPhase::phaze_teach_move) ptr_class_tutorial->SetShootSuccessNum();
 
+		//もし、チュートリアルで動き以外だったら発射のチュートリアルを進める
+		if(ptr_class_tutorial != nullptr && ptr_class_tutorial->GetPhase() != TeachPhase::phaze_teach_move) ptr_class_tutorial->SetShootSuccessNum();
+		 
+		//弾発射音
 		SoundManager::PlaySE(SoundManager::SoundID::TurretShot);
 	}
 }

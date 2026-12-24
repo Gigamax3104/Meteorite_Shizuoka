@@ -4,11 +4,12 @@
 #include	"../Iwasaki/Time/Time.h"
 
 void TitleState::Enter() {
-	m_system.Init();
+	m_system.Init(); //システムの初期化
 
-	m_earth.Initialize(Vector2(Window::GetSize().x / 2, -100), Window::GetSize().x / 2.5, 0);
+	m_earth.Initialize(Vector2(Window::GetSize().x / 2, -100), Window::GetSize().x / 2.5, 0); //地球の初期化
 
-	m_turret.InitTurretPosition(Vector2(m_earth.GetPos().x, Window::GetSize().y), m_earth.GetSize());
+	//砲台の初期化
+	m_turret.InitTurretPosition(Vector2(m_earth.GetPos().x, Window::GetSize().y), m_earth.GetSize()); 
 	m_turret.InitTurretGraphicHandle();
 }
 

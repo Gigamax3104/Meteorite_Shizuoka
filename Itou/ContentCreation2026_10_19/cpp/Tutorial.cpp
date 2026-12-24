@@ -252,5 +252,5 @@ void Tutorial::ShowHitProgress() {
 }
 
 
-
+//発射回数を進める
 void Tutorial::SetHitSuccessNum() { ++hit_success_num; }

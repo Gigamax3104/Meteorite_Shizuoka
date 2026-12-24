@@ -95,11 +95,6 @@ public:
 	void InitTurretGraphicHandle();
 	void RenderTurret();
 
-	bool GetTurretShootSuccess() {
-		if (is_turret_shoot_success) {
-			int a = 0;
-		}
-		return is_turret_shoot_success;
-	}//タレットの射撃成功を取得するゲッター
+	bool GetTurretShootSuccess() { return is_turret_shoot_success; }//タレットの射撃成功を取得するゲッター
 	void SetTurretShootSuccessFlagDown() { is_turret_shoot_success = false; }//タレットの射撃成功フラグを下ろすセッター
 };

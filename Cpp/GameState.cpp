@@ -17,6 +17,7 @@ m_tutorial_meteorite(NULL){
 	m_system.LoadProgress();
 }
 
+//砲台の処理をひとまとめに
 void GameState::TurretOperate(bool shot_flag, Tutorial* tutorial) {
 	m_turret.InputTurretPosition(); //プレイヤーの入力処理による移動
 	
@@ -56,6 +57,7 @@ void GameState::Enter() {
 
 	m_turret.InitTurretGraphicHandle();
 
+	//もし、ステージ1を選んだらチュートリアルをセットする
 	if (System::GetCurrentStage() == 1) {
 		m_tutorial.InitTutorial();
 		m_tutorial.SetSupportUIPosition(m_turret.GiveTurretPosition(), m_turret.GiveTurretDegree());
@@ -68,10 +70,11 @@ StateBase* GameState::Loop() {
 
 		m_earth.Update(); //地球の更新
 
-		TurretOperate(true, &m_tutorial);
+		TurretOperate(true, &m_tutorial); //砲台の処理
 
 		m_tutorial.TutorialManager();
 
+		//もし、チュートリアルの進み具合が隕石を壊すところまできたら、隕石を3秒毎に生成。
 		if (m_tutorial.GetPhase() == TeachPhase::phaze_teach_hit) {
 			m_create_meteorite_time += Time::delta_time;
 
@@ -121,11 +124,13 @@ StateBase* GameState::Loop() {
 		DrawString(Window::GetSize().x - GetFontSize() * 18, Window::GetSize().y - GetFontSize(), "チュートリアルスキップ : ENTERキー", 0xffffff);
 		SetFontSize(20);
 
+		//チュートリアルスキップ
 		if (m_turret.GiveInput().GetKeyDown(KEY_INPUT_RETURN)) m_tutorialSkip_flag = true;
 
 		return this;
 	}
 
+	//最初のカウントダウン
 	if (m_count > 0) {
 		m_system.BackGround_Show(); //背景描画
 
