@@ -87,6 +87,9 @@
     <ClCompile Include="Matsunaga\SoundManager\SoundManager.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
+    <ClCompile Include="Matsunaga\BlinkController\BlinkController.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="h\Color.h">
@@ -164,10 +167,10 @@
     <ClInclude Include="Matsunaga\Debug\Debug.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Matsunaga\Transform\Transform.h">
+    <ClInclude Include="Matsunaga\SoundManager\SoundManager.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Matsunaga\SoundManager\SoundManager.h">
+    <ClInclude Include="Matsunaga\BlinkController\BlinkController.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
   </ItemGroup>

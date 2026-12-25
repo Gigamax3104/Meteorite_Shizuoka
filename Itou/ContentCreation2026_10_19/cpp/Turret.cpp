@@ -16,8 +16,8 @@ using namespace std;
 //コンストラクタ
 Turret::Turret() :
 	position_(0.0, 0.0), center_position_(0.0, 0.0), move_radius_(100.0), move_clockwise_(false),
-	move_counter_clockwise_(false), degree_(0), speed_(1.0), input_shoot_(false), is_turret_broken_(false), turret_broken_process_time_(0.0),
-	turret_repair_time_(1.5), turret_hit_radius_(10), turret_reloading_process_time_(0.0), turret_shoot_span_(0.4), is_turret_reloaded_(true),
+	move_counter_clockwise_(false), degree_(0), speed_(72.0), input_shoot_(false), is_turret_broken_(false), turret_broken_process_time_(0.0),
+	turret_repair_time_(3.0), turret_hit_radius_(10), turret_reloading_process_time_(0.0), turret_shoot_span_(0.4), is_turret_reloaded_(true),
 	turret_graphic_handle(0){}
 
 ////////////////////////////////////////////////////////////////////
@@ -41,17 +41,18 @@ void Turret::InputTurretPosition() {
 
 void Turret::UpdateTurretPosition(const Vector2& window_pos) {
 	m_input.Update();
+	blinkController_.Update();
 
 	if (move_clockwise_) {
-		degree_ -= 72 * Time::delta_time;
+		degree_ -= speed_ * Time::delta_time;
 		move_clockwise_ = false;
 	}
 	if (move_counter_clockwise_) {
-		degree_ += 72 * Time::delta_time;
+		degree_ += speed_ * Time::delta_time;
 		move_counter_clockwise_ = false;
 	}
 
-	double radian = cos(degree_ / 180 * 3.141592 * speed_), radian2 = sin(degree_ / 180 * 3.141592 * speed_);
+	double radian = cos(degree_ / 180 * 3.141592), radian2 = sin(degree_ / 180 * 3.141592);
 
 	position_.x = (radian * move_radius_ + center_position_.x);
 	position_.y = (-radian2 * move_radius_ + center_position_.y);
@@ -163,7 +164,10 @@ void Turret::RenderTurretAndTurretCenterPoint() {
 
 //タレットが被弾した時に呼ぶ関数、タレットを発射不能にする
 void Turret::SetTurretBroken() {
+	speed_ = 10.0;
 	is_turret_broken_ = true;
+
+	blinkController_.StartTwoStage(turret_repair_time_, turret_repair_time_ - 1.0, { 0.3, 0.3 }, { 0.15, 0.15 });
 }
 
 //タレットが被弾してからの経過時間を計算する関数
@@ -171,6 +175,7 @@ void Turret::TurretBrokenProcessTime() {
 	if (is_turret_broken_ == true) {
 		turret_broken_process_time_ += Time::delta_time;
 		if (turret_broken_process_time_ >= turret_repair_time_) {
+			speed_ = 72.0;
 			is_turret_broken_ = false;
 			turret_broken_process_time_ = 0;
 		}
@@ -199,6 +204,7 @@ void Turret::InitTurretGraphicHandle() {
 }
 
 void Turret::RenderTurret() {
+	if(blinkController_.IsVisible())
 	DrawRotaGraph(position_.x, position_.y, 0.2, ( - degree_  + 90)/ 180 * 3.141592, turret_graphic_handle, TRUE, FALSE);
 }
 //以上2026/11/28追加分

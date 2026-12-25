@@ -168,6 +168,7 @@
     <ClCompile Include="Iwasaki\Time\Time.cpp" />
     <ClCompile Include="Iwasaki\Window.cpp" />
     <ClCompile Include="Kihara\earth-master\Earth.cpp" />
+    <ClCompile Include="Matsunaga\BlinkController\BlinkController.cpp" />
     <ClCompile Include="Matsunaga\Debug\Debug.cpp" />
     <ClCompile Include="Matsunaga\Input\Input.cpp" />
     <ClCompile Include="Matsunaga\Meteorite\Effect\MeteoriteEffect.cpp" />
@@ -196,12 +197,12 @@
     <ClInclude Include="Iwasaki\Time\Time.h" />
     <ClInclude Include="Iwasaki\Window.h" />
     <ClInclude Include="Kihara\earth-master\Earth.h" />
+    <ClInclude Include="Matsunaga\BlinkController\BlinkController.h" />
     <ClInclude Include="Matsunaga\Debug\Debug.h" />
     <ClInclude Include="Matsunaga\Input\Input.h" />
     <ClInclude Include="Matsunaga\Meteorite\Effect\MeteoriteEffect.h" />
     <ClInclude Include="Matsunaga\Meteorite\Meteorite.h" />
     <ClInclude Include="Matsunaga\SoundManager\SoundManager.h" />
-    <ClInclude Include="Matsunaga\Transform\Transform.h" />
     <ClInclude Include="Matsunaga\Vector\Vector.h" />
   </ItemGroup>
   <ItemGroup>

@@ -45,12 +45,12 @@ namespace {
 	}
 
 	std::unique_ptr<Meteorite> MakeMeteoriteFromInfo(const MeteorSpawnInfo& info) {
-		const double radian = info.angleDeg * PI / 180.0;
-		Vector2 spawnPos;
-		spawnPos.x = CENTER_X + std::cos(radian) * info.distance;
-		spawnPos.y = CENTER_Y + std::sin(radian) * info.distance;
-		const Vector2 centerPos(CENTER_X, CENTER_Y);
-		return std::make_unique<Meteorite>(spawnPos.x, info.radius, Meteorite::Type::Normal, centerPos);
+		//const double radian = info.angleDeg * PI / 180.0;
+		//Vector2 spawnPos;
+		//spawnPos.x = CENTER_X + std::cos(radian) * info.distance;
+		//spawnPos.y = CENTER_Y + std::sin(radian) * info.distance;
+		//const Vector2 centerPos(CENTER_X, CENTER_Y);
+		return std::make_unique<Meteorite>(info.angleDeg, info.radius, Meteorite::Type::Hard, Vector2(CENTER_X, CENTER_Y));
 	}
 }
 

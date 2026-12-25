@@ -34,7 +34,7 @@ void GameState::TurretOperate(bool shot_flag, Tutorial* tutorial) {
 
 void GameState::Enter() {
 	m_system.Init(); //システムの初期化
-	m_time.Init(Vector2(Window::GetSize().x / 2, 100), Vector2(1.5, 0.8)); //時間のUIの初期化
+	m_time.Init(Vector2(Window::GetSize().x / 2, 100), Vector2(0.8, 0.5)); //時間のUIの初期化
 
 	m_hps.clear(); //隕石のHPを一旦削除
 	m_hps.reserve(64); 
@@ -205,7 +205,15 @@ StateBase* GameState::Loop() {
 		for (auto meteoriteIt = meteorites.begin(); meteoriteIt != meteorites.end(); ) {
 			//砲台と隕石の当たり判定
 			if (Collision::CircleAndCircle(m_turret.GiveTurretPosition(), m_turret.GetTurretHitRadius(), (*meteoriteIt)->Position(), (*meteoriteIt)->Radius())) {
-				m_turret.SetTurretBroken(); break; //砲台が怯む
+				m_turret.SetTurretBroken();
+
+				size_t index = size_t(std::distance(meteorites.begin(), meteoriteIt));
+				for (int i = index; i < m_hps.size() - 1; i++) m_hps[i].Set(m_hps[i + 1].GetPos());
+				//隕石の消滅
+				meteoriteIt = meteorites.erase(meteoriteIt);
+
+				//隕石のHPの数を減らす
+				m_hps.resize(meteorites.size());
 			}
 			else
 			{

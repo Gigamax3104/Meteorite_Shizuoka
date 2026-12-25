@@ -3,6 +3,7 @@
 #include	"../../../Matsunaga/Input/Input.h"
 #include	"Ammo.h"
 #include	"../../../Matsunaga/Vector/Vector.h"
+#include	"../../../Matsunaga/BlinkController/BlinkController.h"
 
 #include    "Tutorial.h"
 //クラス名、関数名はアッパーキャメルケース、変数名はローワースネークケース、ただし、グローバル変数はアッパースネークケース
@@ -52,6 +53,8 @@ private:
 
 	//タレット画像はItou\ContentCreation2026_10_19\Turret.pngとなるように配置すること
 	int turret_graphic_handle;
+
+	BlinkController blinkController_;
 public:
 	//コンストラクタ
 	Turret();
@@ -97,4 +100,6 @@ public:
 
 	bool GetTurretShootSuccess() { return is_turret_shoot_success; }//タレットの射撃成功を取得するゲッター
 	void SetTurretShootSuccessFlagDown() { is_turret_shoot_success = false; }//タレットの射撃成功フラグを下ろすセッター
+
+	bool GetTurretBrokenFlag() { return is_turret_broken_; }
 };
