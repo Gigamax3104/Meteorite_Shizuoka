@@ -3,6 +3,7 @@
 
 #include	"../Iwasaki/Time/Time.h"
 
+#include	"../Matsunaga/SoundManager/SoundManager.h"
 void TitleState::Enter() {
 	m_system.Init(); //システムの初期化
 
@@ -11,6 +12,8 @@ void TitleState::Enter() {
 	//砲台の初期化
 	m_turret.InitTurretPosition(Vector2(m_earth.GetPos().x, Window::GetSize().y), m_earth.GetSize()); 
 	m_turret.InitTurretGraphicHandle();
+
+	SoundManager::PlayBGM(SoundManager::SoundID::Title);
 }
 
 StateBase* TitleState::Loop() {
@@ -48,4 +51,5 @@ StateBase* TitleState::Loop() {
 }
 
 void TitleState::Exit() {
+	SoundManager::StopBGM();
 }

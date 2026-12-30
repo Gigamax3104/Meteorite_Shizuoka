@@ -256,5 +256,14 @@
     <Media Include="Matsunaga\Sounds\EarthDestroy.wav">
       <Filter>リソース ファイル</Filter>
     </Media>
+    <Media Include="Matsunaga\Sounds\MeteoriteDamage.wav">
+      <Filter>リソース ファイル</Filter>
+    </Media>
+    <Media Include="Matsunaga\Sounds\TitleBGM.wav">
+      <Filter>リソース ファイル</Filter>
+    </Media>
+    <Media Include="Matsunaga\Sounds\Game1.mp3" />
+    <Media Include="Matsunaga\Sounds\Game2.mp3" />
+    <Media Include="Matsunaga\Sounds\GameOver.mp3" />
   </ItemGroup>
 </Project>

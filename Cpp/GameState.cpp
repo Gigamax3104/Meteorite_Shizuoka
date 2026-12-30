@@ -4,6 +4,7 @@
 
 #include	"../Matsunaga/Meteorite/Effect/MeteoriteEffect.h"
 #include	"../Matsunaga/Debug/Debug.h"
+#include	"../Matsunaga/SoundManager/SoundManager.h"
 
 #include	"../Iwasaki/Time/Time.h"
 #include	"../Iwasaki/Collision/Collision.h"
@@ -142,7 +143,12 @@ StateBase* GameState::Loop() {
 		DrawStringToHandle(Window::GetSize().x / 2 - 40, Window::GetSize().y / 2 - 75, std::to_string(int(m_count + 1)).c_str(), 0xffff00, m_count_font, 0x000000);
 
 		m_count -= Time::delta_time;
-		if (m_count < 0) m_count = 0;
+		if (m_count <= 0) {
+			m_count = 0;
+
+			SoundManager::PlayBGM(SoundManager::SoundID::Game);
+			SoundManager::FadeBGM(80, 0);
+		}
 
 		return this;
 	}
@@ -160,6 +166,7 @@ StateBase* GameState::Loop() {
 				return new ResultState(false, screen, 0.4);
 			}
 
+			SoundManager::FadeBGM(0, 1.3);
 			return this;
 		}
 
@@ -292,4 +299,6 @@ void GameState::Exit() {
 	m_tutorial_meteorite.clear();
 
 	MeteoriteEffect::ClearAll();
+
+	SoundManager::FadeBGM(0, 0.8);
 }

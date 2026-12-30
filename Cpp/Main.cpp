@@ -18,15 +18,17 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	std::srand(unsigned int(std::time(NULL)));
 
 	try {
+		SoundManager::Init();
+
 		StateBase* state = new TitleState;
 		state->Enter();
-
-		SoundManager::Init();
 
 		while (1) {
 			Time::Update();
 
 			ClearDrawScreen();
+
+			SoundManager::Update();
 
 			StateBase* next = state;
 			if(GetActiveFlag() == TRUE) next = state->Loop();

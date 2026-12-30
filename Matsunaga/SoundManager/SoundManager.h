@@ -4,10 +4,14 @@ namespace SoundManager
 	enum class SoundID
 	{
 		// ここに音を入れていく
+		Title,
+		Game,
+		MeteoriteDamage,
 		MeteoriteDestroy,
 		TurretShot,
 		EarthShieldBreak,
 		EarthDestroy,
+		GameOver,
 		Count
 	};
 

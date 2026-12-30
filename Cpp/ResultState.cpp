@@ -4,6 +4,7 @@
 
 #include	"../Iwasaki/Collision/Collision.h"
 
+#include	"../Matsunaga/SoundManager/SoundManager.h"
 StateBase* ResultState::Draw() {
 	if (m_resultFlag) {
 		m_system.BackGround_Show(); //背景の表示
@@ -36,7 +37,11 @@ StateBase* ResultState::Draw() {
 			m_image[RESULT::RETRY].ExDraw_Scale(m_image_pos[RESULT::RETRY], m_image_scale[RESULT::RETRY]);
 			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 
-			if (((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)) return new GameState;
+			if (((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)) {
+				SoundManager::StopBGM();
+
+				return new GameState;
+			}
 		}
 		else if (Collision::PointAndRect(m_player.GetPos(), m_image_pos[RESULT::NEXTSTAGE],
 			m_image[RESULT::NEXTSTAGE].Get_ImageGraphSize() * m_image_scale[RESULT::NEXTSTAGE])) {
@@ -46,6 +51,9 @@ StateBase* ResultState::Draw() {
 
 			if (((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)) {
 				System::SetCurrentStage(System::GetCurrentStage() + 1);
+
+				SoundManager::StopBGM();
+
 				return new GameState;
 			}
 		}
@@ -90,7 +98,11 @@ StateBase* ResultState::Draw() {
 			m_image[RESULT::RETRY].ExDraw_Scale(m_image_pos[RESULT::RETRY], m_image_scale[RESULT::RETRY]);
 			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 
-			if (((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)) return new GameState;
+			if (((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)) {
+				SoundManager::StopBGM();
+
+				return new GameState;
+			}
 		}
 
 		if (m_alpha_speed != 0) {
@@ -119,6 +131,11 @@ void ResultState::Enter() {
 	m_image[RESULT::NEXTSTAGE].SetImage("../Image/NextStage.png");
 
 	m_system.Init();
+
+	if (!m_resultFlag) {
+		SoundManager::FadeBGM(120, 0);
+		SoundManager::PlayBGM(SoundManager::SoundID::GameOver);
+	}
 }
 
 StateBase* ResultState::Loop() {

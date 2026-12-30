@@ -23,11 +23,18 @@ namespace SoundManager
 		{
 			soundHandles[i] = -1;
 		}
-		soundHandles[static_cast<int>(SoundID::MeteoriteDestroy)] = LoadSoundMem("Matsunaga/Sounds/MeteoriteDestroy1.mp3");
-		soundHandles[static_cast<int>(SoundID::TurretShot)] = LoadSoundMem("Matsunaga/Sounds/TurretShot2.wav");
-		soundHandles[static_cast<int>(SoundID::EarthShieldBreak)] = LoadSoundMem("Matsunaga/Sounds/EarthShieldCollision2.wav");
+		soundHandles[static_cast<int>(SoundID::Title)] = LoadSoundMem("Matsunaga/Sounds/TitleBGM.wav");
+		soundHandles[static_cast<int>(SoundID::Game)] = LoadSoundMem("Matsunaga/Sounds/Game1.mp3");
 
+		soundHandles[static_cast<int>(SoundID::MeteoriteDamage)] = LoadSoundMem("Matsunaga/Sounds/MeteoriteDamage.wav");
+		soundHandles[static_cast<int>(SoundID::MeteoriteDestroy)] = LoadSoundMem("Matsunaga/Sounds/MeteoriteDestroy1.mp3");
+
+		soundHandles[static_cast<int>(SoundID::TurretShot)] = LoadSoundMem("Matsunaga/Sounds/TurretShot2.wav");
+
+		soundHandles[static_cast<int>(SoundID::EarthShieldBreak)] = LoadSoundMem("Matsunaga/Sounds/EarthShieldCollision2.wav");
 		soundHandles[static_cast<int>(SoundID::EarthDestroy)] = LoadSoundMem("Matsunaga/Sounds/EarthDestroy.wav");
+
+		soundHandles[static_cast<int>(SoundID::GameOver)] = LoadSoundMem("Matsunaga/Sounds/GameOver.mp3");
 		// soundHandles[static_cast<int>(SoundID::)] = LoadSoundMem("../Sounds/");
 	}
 

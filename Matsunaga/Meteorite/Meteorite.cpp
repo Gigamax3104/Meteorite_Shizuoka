@@ -164,9 +164,12 @@ int Meteorite::GetDamage() const
 void Meteorite::TakeDamage(int value)
 {
 	hp -= value;
-	if (hp < 0)
+	if (hp <= 0)
 	{
 		hp = 0;
+	}
+	else {
+		SoundManager::PlaySE(SoundManager::SoundID::MeteoriteDamage);
 	}
 }
 
