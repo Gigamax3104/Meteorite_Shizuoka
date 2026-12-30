@@ -1,4 +1,4 @@
-﻿#include "DxLib.h"
+#include "DxLib.h"
 #include "Meteorite.h"
 #include	"../SoundManager/SoundManager.h"
 #include "../../Iwasaki/Time/Time.h"
@@ -57,13 +57,13 @@ Meteorite::Meteorite(double angle, int radius, Type type, Vector2 earthPosition,
 	Vector2 distance = earthPosition - position;
 	direction = distance.Normalized();
 
-	// 縺ｾ縺壹Δ繝・Ν縺ｮ隱ｭ縺ｿ霎ｼ縺ｿ縺ｨ隍・｣ｽ繧定｡後≧
+	// まだベースモデルが読み込まれていない場合は読み込む
 	if (baseModelHandle == -1)
 	{
 		LoadModel();
 	}
 
-	// 逅・ｽ捺緒逕ｻ縺ｮ濶ｲ(繝・ヰ繝・げ逕ｨ)
+	// タイプごとの色設定(デバッグ用)(赤:Hard,橙:Normal,青:Fast)
 	switch (this->type)
 	{
 	case Hard:
@@ -81,7 +81,7 @@ Meteorite::Meteorite(double angle, int radius, Type type, Vector2 earthPosition,
 		double scale = radius * 0.01f;
 		MV1SetScale(modelHandle, VGet(scale, scale, scale));
 
-		// 繝｢繝・Ν隍・｣ｽ蠕後↓蝗櫁ｻ｢繧定ｨ育ｮ励・驕ｩ逕ｨ縺吶ｋ
+		// モデルの向きを地球に向ける
 		double dx = earthPosition.x - position.x;
 		double dy = earthPosition.y - position.y;
 
@@ -89,14 +89,14 @@ Meteorite::Meteorite(double angle, int radius, Type type, Vector2 earthPosition,
 
 		rotation.z = atan2f(dx, dy) + (offset * (DX_PI / 180.0f));
 
-		// 繝｢繝・Ν縺ｮ蝗櫁ｻ｢繧定ｨｭ螳・
+		// モデルの回転を設定
 		MV1SetRotationXYZ(modelHandle, VGet(0.0f, 0.0f, rotation.z));
 	}
 }
 
 Meteorite::~Meteorite()
 {
-	// 隍・｣ｽ縺励◆蛟倶ｽ鍋畑繝｢繝・Ν縺ｮ隗｣謾ｾ
+	// モデルの解放
 	if (modelHandle != -1)
 	{
 		MV1DeleteModel(modelHandle);
@@ -108,14 +108,14 @@ Meteorite::~Meteorite()
 
 void Meteorite::Update()
 {
-	//遘ｻ蜍募・逅・
+	// 位置の更新
 	position += direction * speed * Time::delta_time;
 
-	// 蝗櫁ｻ｢騾溷ｺｦ
+	// モデルの回転の更新
 	double spinSpeed = 90 * DX_PI / 180.0f;
 	rotation.x += spinSpeed * Time::delta_time;
 
-	// 2ﾏ繧定ｶ・∴縺溘ｉ謌ｻ縺・
+	// 2πを超えたら0に戻す
 	if (rotation.x > DX_TWO_PI)
 	{
 		rotation.x -= DX_TWO_PI;
@@ -131,19 +131,19 @@ void Meteorite::Draw()
 	{
 		DrawSphere3D(VGet(drawPos3D.x, drawPos3D.y, drawPos3D.z), radius, 16, sphereColor, GetColor(0, 0, 0), true);
 
-		// 繝｢繝・Ν縺ｮ繝昴Μ繧ｴ繝ｳ謨ｰ繧貞叙蠕暦ｼ・縺ｪ繧臥ｩｺ縺ｮ繝・・繧ｿ・・
+		// モデルのメッシュ数を取得
 		int meshNum = MV1GetMeshNum(modelHandle);
 
-		// 繝昴Μ繧ｴ繝ｳ縺ｮ陬剰｡ｨ繧堤┌隕悶＠縺ｦ荳｡髱｢謠冗判縺ｫ縺吶ｋ・郁｣剰ｿ斐▲縺ｦ隕九∴縺ｪ縺・樟雎｡縺ｮ蟇ｾ遲厄ｼ・
+		// メッシュの裏面を描画するように設定
 		for (int i = 0; i < meshNum; i++)
 		{
 			MV1SetMeshBackCulling(modelHandle, i, DX_CULLING_NONE);
 		}
 
-		// 荳埼乗・蠎ｦ繧貞ｼｷ蛻ｶ逧・↓100%縺ｫ縺吶ｋ・磯乗・險ｭ螳壹↓縺ｪ縺｣縺ｦ縺・ｋ迴ｾ雎｡縺ｮ蟇ｾ遲厄ｼ・
+		// モデルの透明度を設定（1.0fで不透明、0.0fで完全透明）
 		MV1SetOpacityRate(modelHandle, 1.0f);
 
-		// 繝ｩ繧､繝・ぅ繝ｳ繧ｰ繧貞・縺｣縺ｦ逵溘▲鮟偵↓縺ｪ繧九・繧帝亟縺・
+		// ライティングを無効化してモデルを描画
 		SetUseLighting(FALSE);
 
 		MV1SetPosition(modelHandle, VGet(drawPos3D.x, drawPos3D.y, drawPos3D.z));
@@ -151,7 +151,7 @@ void Meteorite::Draw()
 
 		SetUseLighting(TRUE);
 
-		// 逕ｻ髱｢蟾ｦ荳翫↓繝・ヰ繝・げ諠・ｱ繧定｡ｨ遉ｺ
+		// 描画確認用のデバッグ表示
 		//DrawFormatString(10, 10, GetColor(255, 255, 255), "MeshNum: %d / Pos: %.1f, %.1f, %.1f", meshNum, drawPos3D.x, drawPos3D.y, drawPos3D.z);
 	}
 }
