@@ -1,12 +1,16 @@
 #include "SoundManager.h"
 #include "DxLib.h"
+#include "../../Iwasaki/Time/Time.h"
+#include <algorithm>
 
 namespace
 {
 	int soundHandles[static_cast<int>(SoundManager::SoundID::Count)];
 	int currentBgmHandle = -1;
-	int seVolume = 255;
-	int bgmVolume = 255;
+	double seVolume = 255;
+	double bgmVolume = 255;
+	double targetVolume = 0;
+	double fadeSpeed = 0;
 }
 
 namespace SoundManager
@@ -27,6 +31,27 @@ namespace SoundManager
 		// soundHandles[static_cast<int>(SoundID::)] = LoadSoundMem("../Sounds/");
 	}
 
+	void Update()
+	{
+		if (currentBgmHandle == -1 || bgmVolume == targetVolume)
+		{
+			return;
+		}
+		bgmVolume += fadeSpeed * Time::delta_time;
+		if ((fadeSpeed < 0.0 && bgmVolume <= targetVolume) || (fadeSpeed > 0.0 && bgmVolume >= targetVolume))
+		{
+			bgmVolume = targetVolume;
+			fadeSpeed = 0.0;
+		}
+
+		ChangeVolumeSoundMem(static_cast<int>(bgmVolume), currentBgmHandle);
+
+		if (bgmVolume <= 0.0)
+		{
+			StopBGM();
+		}
+
+	}
 	void PlaySE(SoundID id)
 	{
 		int handle = soundHandles[static_cast<int>(id)];
@@ -60,6 +85,24 @@ namespace SoundManager
 		}
 	}
 	
+	void FadeBGM(int target, double duration)
+	{
+		targetVolume = static_cast<double>(std::clamp(target, 0, 255));
+
+		if (duration <= 0.0)
+		{
+			bgmVolume = targetVolume;
+			fadeSpeed = 0.0;
+			if (currentBgmHandle != -1)
+			{
+				ChangeVolumeSoundMem(bgmVolume, currentBgmHandle);
+			}
+		}
+		else
+		{
+			fadeSpeed = (targetVolume - bgmVolume) / duration;
+		}
+	}
 
 
 }
