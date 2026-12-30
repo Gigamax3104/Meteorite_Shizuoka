@@ -92,7 +92,7 @@ namespace SoundManager
 		}
 	}
 	
-	void FadeBGM(int target, double duration)
+	void SetBGMVolume(int target, double duration)
 	{
 		targetVolume = static_cast<double>(std::clamp(target, 0, 255));
 
@@ -108,6 +108,15 @@ namespace SoundManager
 		else
 		{
 			fadeSpeed = (targetVolume - bgmVolume) / duration;
+		}
+	}
+
+	void SetBgmVolume(double volume)
+	{
+		bgmVolume = std::clamp(volume, 0.0, 255.0);
+		if (currentBgmHandle != -1)
+		{
+			ChangeVolumeSoundMem(static_cast<int>(bgmVolume), currentBgmHandle);
 		}
 	}
 
