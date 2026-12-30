@@ -7,7 +7,7 @@
 class ResultState : public StateBase {
 public:
 	ResultState() {}
-	ResultState(bool flag, int result_screen = NULL, double speed = 0.0) : m_resultFlag(flag), m_alpha_speed(speed), m_alpha(255) { if (result_screen != NULL) m_screen = result_screen; }
+	ResultState(bool flag, bool sound_flag = true, int result_screen = NULL, double speed = 0.0);
 
 	void Enter() override;
 	StateBase* Loop() override;

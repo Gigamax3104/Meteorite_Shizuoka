@@ -5,6 +5,8 @@
 #include	"../Iwasaki/Window.h"
 #include	"../Iwasaki/Collision/Collision.h"
 
+#include	"../Matsunaga/SoundManager/SoundManager.h"
+
 #include	"DxLib.h"
 
 ChoiceStageState::ChoiceStageState(int screen, StateBase* state)
@@ -66,6 +68,9 @@ StateBase* ChoiceStageState::Loop() {
 
 			if (((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)) {
 				System::SetCurrentStage(i);
+
+				SoundManager::StopBGM();
+
 				return new GameState;
 			}
 

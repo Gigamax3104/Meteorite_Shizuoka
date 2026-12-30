@@ -23,8 +23,12 @@ namespace SoundManager
 		{
 			soundHandles[i] = -1;
 		}
+
 		soundHandles[static_cast<int>(SoundID::Title)] = LoadSoundMem("Matsunaga/Sounds/TitleBGM.wav");
-		soundHandles[static_cast<int>(SoundID::Game)] = LoadSoundMem("Matsunaga/Sounds/Game1.mp3");
+
+		soundHandles[static_cast<int>(SoundID::Stage1BGM)] = LoadSoundMem("Matsunaga/Sounds/Stage1.mp3");
+		soundHandles[static_cast<int>(SoundID::Stage2BGM)] = LoadSoundMem("Matsunaga/Sounds/Stage2.mp3");
+		soundHandles[static_cast<int>(SoundID::Tutorial)] = LoadSoundMem("Matsunaga/Sounds/TutorialBGM.wav");
 
 		soundHandles[static_cast<int>(SoundID::MeteoriteDamage)] = LoadSoundMem("Matsunaga/Sounds/MeteoriteDamage.wav");
 		soundHandles[static_cast<int>(SoundID::MeteoriteDestroy)] = LoadSoundMem("Matsunaga/Sounds/MeteoriteDestroy1.mp3");
@@ -56,6 +60,8 @@ namespace SoundManager
 		if (bgmVolume <= 0.0)
 		{
 			StopBGM();
+			fadeSpeed = 0.0;
+			bgmVolume = targetVolume;
 		}
 
 	}
@@ -110,15 +116,4 @@ namespace SoundManager
 			fadeSpeed = (targetVolume - bgmVolume) / duration;
 		}
 	}
-
-	void SetBgmVolume(double volume)
-	{
-		bgmVolume = std::clamp(volume, 0.0, 255.0);
-		if (currentBgmHandle != -1)
-		{
-			ChangeVolumeSoundMem(static_cast<int>(bgmVolume), currentBgmHandle);
-		}
-	}
-
-
 }

@@ -5,6 +5,19 @@
 #include	"../Iwasaki/Collision/Collision.h"
 
 #include	"../Matsunaga/SoundManager/SoundManager.h"
+
+ResultState::ResultState(bool flag, bool sound_flag, int result_screen, double speed)
+	: m_resultFlag(flag), m_alpha_speed(speed), m_alpha(255) {
+	if (result_screen != NULL) m_screen = result_screen;
+
+	if (sound_flag) {
+		if (!m_resultFlag) {
+			SoundManager::PlayBGM(SoundManager::SoundID::GameOver);
+			SoundManager::SetBGMVolume(200);
+		}
+	}
+}
+
 StateBase* ResultState::Draw() {
 	if (m_resultFlag) {
 		m_system.BackGround_Show(); //背景の表示
@@ -29,7 +42,7 @@ StateBase* ResultState::Draw() {
 			m_image[RESULT::CHOICESTAGE].ExDraw_Scale(m_image_pos[RESULT::CHOICESTAGE], m_image_scale[RESULT::CHOICESTAGE]);
 			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 
-			if (((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)) return new ChoiceStageState(m_system.GetBackGround(), new ResultState(m_resultFlag));
+			if (((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)) return new ChoiceStageState(m_system.GetBackGround(), new ResultState(m_resultFlag, false));
 		}
 		else if (Collision::PointAndRect(m_player.GetPos(), m_image_pos[RESULT::RETRY],
 			m_image[RESULT::RETRY].Get_ImageGraphSize() * m_image_scale[RESULT::RETRY])) {
@@ -90,7 +103,7 @@ StateBase* ResultState::Draw() {
 			m_image[RESULT::CHOICESTAGE].ExDraw_Scale(m_image_pos[RESULT::CHOICESTAGE], m_image_scale[RESULT::CHOICESTAGE]);
 			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 
-			if (((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)) return new ChoiceStageState(m_system.GetBackGround(), new ResultState(m_resultFlag));
+			if (((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)) return new ChoiceStageState(m_system.GetBackGround(), new ResultState(m_resultFlag, false));
 		}
 		else if (Collision::PointAndRect(m_player.GetPos(), m_image_pos[RESULT::RETRY],
 			m_image[RESULT::RETRY].Get_ImageGraphSize() * m_image_scale[RESULT::RETRY])) {
@@ -131,11 +144,6 @@ void ResultState::Enter() {
 	m_image[RESULT::NEXTSTAGE].SetImage("../Image/NextStage.png");
 
 	m_system.Init();
-
-	if (!m_resultFlag) {
-		SoundManager::FadeBGM(120, 0);
-		SoundManager::PlayBGM(SoundManager::SoundID::GameOver);
-	}
 }
 
 StateBase* ResultState::Loop() {

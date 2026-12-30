@@ -79,5 +79,7 @@ public:
 	void ShowHitProgress();//命中に関する進捗の表示
 	void SetHitSuccessNum();//命中数をカウントするセッター
 
+	int GetHitSuccessNum() const { return hit_success_num; }
+
 	TeachPhase GetPhase() const { return teach_phase; } //フェーズの取得
 };

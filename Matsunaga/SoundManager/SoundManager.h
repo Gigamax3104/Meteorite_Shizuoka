@@ -5,7 +5,9 @@ namespace SoundManager
 	{
 		// ここに音を入れていく
 		Title,
-		Game,
+		Stage1BGM,
+		Stage2BGM,
+		Tutorial,
 		MeteoriteDamage,
 		MeteoriteDestroy,
 		TurretShot,

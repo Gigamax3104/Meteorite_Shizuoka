@@ -233,17 +233,18 @@
     <Media Include="Matsunaga\Sounds\EarthDestroy.wav" />
     <Media Include="Matsunaga\Sounds\EarthShieldCollision1.wav" />
     <Media Include="Matsunaga\Sounds\EarthShieldCollision2.wav" />
-    <Media Include="Matsunaga\Sounds\Game1.mp3" />
-    <Media Include="Matsunaga\Sounds\Game2.mp3" />
     <Media Include="Matsunaga\Sounds\GameOver.mp3" />
     <Media Include="Matsunaga\Sounds\MeteoriteDamage.wav" />
     <Media Include="Matsunaga\Sounds\MeteoriteDestroy1.mp3" />
     <Media Include="Matsunaga\Sounds\MeteoriteDestroy2.wav" />
     <Media Include="Matsunaga\Sounds\MeteoriteDestroy3.wav" />
+    <Media Include="Matsunaga\Sounds\Stage1.mp3" />
+    <Media Include="Matsunaga\Sounds\Stage2.mp3" />
     <Media Include="Matsunaga\Sounds\TitleBGM.wav" />
     <Media Include="Matsunaga\Sounds\TurretShot1.wav" />
     <Media Include="Matsunaga\Sounds\TurretShot2.wav" />
     <Media Include="Matsunaga\Sounds\TurretShot3.wav" />
+    <Media Include="Matsunaga\Sounds\TutorialBGM.wav" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -262,8 +262,11 @@
     <Media Include="Matsunaga\Sounds\TitleBGM.wav">
       <Filter>リソース ファイル</Filter>
     </Media>
-    <Media Include="Matsunaga\Sounds\Game1.mp3" />
-    <Media Include="Matsunaga\Sounds\Game2.mp3" />
     <Media Include="Matsunaga\Sounds\GameOver.mp3" />
+    <Media Include="Matsunaga\Sounds\Stage1.mp3" />
+    <Media Include="Matsunaga\Sounds\Stage2.mp3" />
+    <Media Include="Matsunaga\Sounds\TutorialBGM.wav">
+      <Filter>リソース ファイル</Filter>
+    </Media>
   </ItemGroup>
 </Project>

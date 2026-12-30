@@ -26,8 +26,8 @@ private:
 	int m_count_font = NULL; //カウントダウンのフォント
 
 	bool m_tutorialSkip_flag = false; //チュートリアルスキップのフラグメント
-	double m_create_meteorite_time = 0; //隕石の生成時間の管理
-	std::vector<std::unique_ptr<Meteorite>> m_tutorial_meteorite; //チュートリアル用の隕石
+	double m_create_meteorite_time = 0.0; //隕石の生成時間の管理
+	Meteorite* m_tutorial_meteorite = nullptr; //チュートリアル用の隕石
 
 	Turret m_turret; //砲台
 
